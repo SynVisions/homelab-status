@@ -97,7 +97,12 @@ How we get from § Current state to the proposed design without breaking what's 
 
 ### End-to-end walkthroughs
 
-At least one concrete narrative story of the system in action — a realistic scenario walked through from start to finish, naming the components from § Architecture as they participate. Walkthroughs are the cheapest way to surface gaps that bullet-list architecture sections hide. Add walkthroughs for the obvious failure cases too if they're non-trivial.
+Provide **two labeled kinds** of walkthrough — the second is required whenever this design changes a human-facing surface:
+
+1. **Machine-verification walkthrough** — a concrete narrative of the system in action, naming the components from § Architecture as they participate, proving the mechanism works end-to-end. Add one for each non-trivial failure case too.
+2. **Operator-usage walkthrough** — how a *human uses the thing after the bundle ships*, from their entry point: what they run, what they see, how they accomplish their goal. This is a **user story, not a machine story**. Writing it forces you to model how the operator actually lives with the change. A human-facing-surface design with a missing or weak operator-usage walkthrough is a `concern` at `/sdlc:review-design` (the `operator-experience` adversary scrutinizes this one).
+
+Walkthroughs are the cheapest way to surface gaps that bullet-list architecture sections hide.
 
 ## Why this design
 

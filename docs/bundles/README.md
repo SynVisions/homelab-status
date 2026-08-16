@@ -90,19 +90,19 @@ for each child bundle:
 
 ### Parallel-agent-safe flow
 
-**Closeout** for every bundle — `/exec-task`-driven and `/exec-bundle`-driven alike — runs `bundle-merge --teardown` from inside the worktree. The helper acquires a workstation-local flock on the primary `.git/bundle-merge.lock`, rebases the branch onto local `main`, atomically advances `main` via `git update-ref` compare-and-swap, removes the worktree, and deletes the branch — all under the same lock. The orchestrator (or the user, for `/exec-task`) then calls `ExitWorktree` to re-anchor the session, and the run summary prints. The operator never runs `git checkout main && git merge --ff-only && git push origin main` manually; `bundle-merge` does not push to `origin`, so push cadence is the user's call.
+**Closeout** for every bundle — `/exec-task`-driven and `/exec-bundle`-driven alike — runs `bundle-merge --teardown` from inside the worktree. The helper acquires a workstation-local flock on the primary `.git/bundle-merge.lock`, rebases the branch onto the configured trunk branch (default `main`), atomically advances the trunk via `git update-ref` compare-and-swap, removes the worktree, and deletes the branch — all under the same lock. The orchestrator (or the user, for `/exec-task`) then calls `ExitWorktree` to re-anchor the session, and the run summary prints. The operator never runs `git checkout <trunk> && git merge --ff-only && git push origin <trunk>` manually; `bundle-merge` does not push to `origin`, so push cadence is the user's call.
 
 **Drafting and acceptance** also run through `bundle-merge`:
 
 - **Drafting** happens in `bundle/draft-<slug>` worktrees at `.claude/worktrees/draft-<slug>/`. The bundle directory is `docs/bundles/draft-<slug>/` and the frontmatter omits `number:` until first acceptance. `/create-design` and `/create-plan` create the `draft-<slug>` worktree and directory automatically.
-- **First acceptance** (design or plan flipping from `draft` to `accepted` / `active`) calls `bundle-merge` in **rename mode**: allocates the next free `NNNN`, renames the bundle directory (`draft-<slug>` → `NNNN-<slug>`) and the branch (`bundle/draft-<slug>` → `bundle/NNNN-<slug>`), and lands the accepted file on `main`. Subsequent acceptances (e.g., plan after design) run `bundle-merge` in **direct mode** (no rename — bundle is already numbered).
+- **First acceptance** (design or plan flipping from `draft` to `accepted` / `active`) calls `bundle-merge` in **rename mode**: allocates the next free `NNNN`, renames the bundle directory (`draft-<slug>` → `NNNN-<slug>`) and the branch (`bundle/draft-<slug>` → `bundle/NNNN-<slug>`), and lands the accepted file on the trunk. Subsequent acceptances (e.g., plan after design) run `bundle-merge` in **direct mode** (no rename — bundle is already numbered).
 - **Umbrella designs** accept via `bundle-merge --umbrella <child-slug-1> <child-slug-2> ... --teardown`. The helper atomically allocates the parent number plus N consecutive child numbers, writes child stub directories under `docs/bundles/`, and rewrites all `[child-slug]` references in the parent design body to `NNNN-<child-slug>`.
 
 An eligible bundle (frontmatter `autonomous_eligible: true`, see § Status →
 `autonomous_eligible` for the criteria) can be driven end-to-end by `/exec-bundle <NNNN>`
 instead of running `/exec-task` per task. The orchestrator spawns per-task executors,
 routes deviations through `triage-deviation` without nesting, runs the mandatory
-`advisor()` call inline, fast-forward merges to `main`, and tears down the worktree.
+`advisor()` call inline, fast-forward merges to the trunk, and tears down the worktree.
 Two entry points: invoke `/sdlc:exec-bundle <NNNN>` from inside Claude Code, or run
 the plugin-shipped `exec-bundle <NNNN>` shim (or `claude-schedule "<time>" --worktree
 <NNNN> -- --model opus --effort xhigh "/sdlc:exec-bundle <NNNN>"` for scheduled runs)
@@ -111,7 +111,7 @@ from a shell. The `--worktree <NNNN>` flag tells `claude-schedule` to call
 `.claude/worktrees/<NNNN-slug>`, which the orchestrator's pre-flight requires.
 `/sdlc:exec-bundle` enforces a per-task watchdog (`--task-timeout`, `--no-progress-window`; defaults `25m` / `12m`) that terminates a runaway executor cleanly. See the `exec-bundle` skill in the plugin for the full flag reference.
 
-`/create-plan` may pause partway through drafting if it proposes a task list with N > 6 tasks (the hard sizing gate). At that point the user picks one of two paths: confirm-and-proceed (the awkward, supported path) or split-via-umbrella (the default — re-invoke `/create-design` with an umbrella shape that spawns two or more child bundles). See § "What makes a good implementation plan" → `### Bundle sizing` for the rubric drafters use *before* the gate fires.
+`/create-plan` may pause partway through drafting if it proposes a task list with N > 6 tasks (the reason-and-act sizing checkpoint). At that point `/create-plan` reasons about decomposability and then asks the user to pick one of two paths: proceed as one bundle, or split in place — promoting the current bundle to an umbrella and spawning child bundles without re-invoking `/create-design`. See § "What makes a good implementation plan" → `### Bundle sizing` for the rubric drafters use *before* the checkpoint fires.
 
 For a simple single-bundle case, skip the design phase: `/create-plan` → `/review-plan` (optional) → `/exec-task`.
 
@@ -207,7 +207,7 @@ A `design.md` articulates the proposed architecture for a complex bundle and rea
 - **Why this design** — short prose (a few paragraphs) defending the chosen shape. Lead with the property of the problem that makes this shape fit. Reference § Goals where you make a tradeoff. Don't refight alternatives here.
 - **Alternatives considered** — *appendix.* One paragraph per alternative: name, sketch, one-line reason it lost. The point is the audit trail, not exhaustive comparison. If a design genuinely has no alternative worth recording, a single sentence saying so is fine. Strawmanning alternatives to look thorough is worse than omitting the section.
 - **Implementation plans this design will spawn** — name(s) and scope(s) of the `implementation-plan.md` files that will derive from this design. Single-bundle case: one plan in this same directory. Umbrella case: enumerate the new bundle numbers/slugs that will be created, each with its own bundle linking back via `derived_from_design`.
-- **Bundle sizing surface (umbrella designs)** — if a design will spawn a single plan implying > 6 tasks, or an umbrella with N children where one child clearly carries > 6 tasks, surface that during design review. The hard sizing gate lives downstream in `/create-plan`; design phase is the cheapest place to notice and split. See § "What makes a good implementation plan" → `### Bundle sizing` for the rubric.
+- **Bundle sizing surface (umbrella designs)** — if a design will spawn a single plan implying > 6 tasks, or an umbrella with N children where one child clearly carries > 6 tasks, surface that during design review. The reason-and-act sizing checkpoint lives downstream in `/create-plan`; design phase is the cheapest place to notice and split. See § "What makes a good implementation plan" → `### Bundle sizing` for the rubric.
 
 `design-open-questions.md` is for tradeoffs the **user** has to decide — not for architectural choices the agent should be making. If a load-bearing decision lives in a Q, it's unresolved architecture; the agent's job is to fold the recommendation into § Design and only leave the user-facing tradeoff in the question.
 
@@ -218,7 +218,7 @@ A design becomes `accepted` only when the user has agreed to the design **and** 
 When task execution diverges from the plan (a bug surfaces, a step skipped, a verification surprise, an out-of-band recovery), three things happen in sequence:
 
 1. **The executor investigates enough to brief.** Just enough to identify root cause, name the affected file/code paths, and (if it took a recovery action) describe what it ran. The executor does not classify the deviation itself — that's the next step.
-2. **The executor invokes the `triage-deviation` subagent.** Invocation is via the Agent tool (`Agent(subagent_type: "triage-deviation", ...)`), never as a slash command — slash-invoking it would inject the triage instructions into the executor's own conversation and stall execution. The subagent runs on a strong model (Opus 4.7, xhigh effort) in fresh isolated context, reads the bundle's plan and remaining work-tasks on its own, and returns a verdict: `fix-in-flight`, `workaround+followup`, or `graduate-to-new-bundle`. See the `triage-deviation` agent in the plugin.
+2. **The executor invokes the `triage-deviation` subagent.** Invocation is via the Agent tool (`Agent(subagent_type: "sdlc:triage-deviation", ...)` — the `sdlc:` plugin-namespace prefix is required for the type to resolve), never as a slash command — slash-invoking it would inject the triage instructions into the executor's own conversation and stall execution. The subagent runs on a strong model (Opus, high effort) in fresh isolated context, reads the bundle's plan and remaining work-tasks on its own, and returns a verdict: `fix-in-flight`, `workaround+followup`, `graduate-to-new-bundle`, or `workaround+graduate`. There are now two graduation verdicts: `graduate-to-new-bundle` is blocking (stops the current work-task) and `workaround+graduate` is non-blocking (applies an in-task workaround and continues). See the `triage-deviation` agent in the plugin.
 3. **The executor records the verdict.** Two places, two shapes:
    - **`tasks/task-NN-<slug>.md` § Deviations** — structured table row, one per deviation, with `Status` (set from the triage verdict: `fixed | workaround | not-a-bug | open`) and a `Follow-up` pointer (`paired with F<N>` for `workaround` rows; `—` otherwise — `fixed` rides the per-task commit). Audit trail a reviewer or closeout sweep can grep.
    - **`worklogs/task-NN-<slug>.md` § Deviations** — narrative prose under `### D<M> — <title>` headings: what happened, root cause, commands run, triage decision, action taken. The version a future operator reads to learn what *actually* happened.
@@ -236,7 +236,7 @@ Open questions are tracked in a phase-specific file inside the bundle:
 
 Each question carries a recommendation, a `### User Feedback` stub the user fills in, a `**Resolution:**` block the agent writes once the user has weighed in, and a `STATUS: OPEN | RESOLVED` marker. The drafting agent never types into `User Feedback`; the user does. The processing agent (typically `/review-design`, `/review-plan`, or just the next conversation turn) treats filled-in feedback as input, writes the resolution, flips the status, and folds the answer into the design or plan body so a future reader doesn't need to cross-reference.
 
-**Interactive-first.** Drafting and review skills call `AskUserQuestion` in the same turn they write a question to the file, batching up to 4 questions per call. The recommendation appears as option 1 ("Recommended"), 1–2 alternatives drawn from the `**Why this and not the alternative(s):**` line follow, plus a "Defer to file" option for users who want to handle the question asynchronously in their editor; the auto-added "Other" lets the user reply with free-form prose. The file write is not optional — it is the durable audit trail. When the user answers in chat, the agent copies the chat decision into `### User Feedback` and writes the `**Resolution:**` block in the same turn. See the plugin's `open-questions.md` template for the canonical shape.
+**Interactive-first.** Drafting and review skills call `AskUserQuestion` in the same turn they write a question to the file, batching up to 4 questions per call. Each question's slate is: the recommendation (option 1, "Recommended"), the strongest alternative drawn from the `**Why this and not the alternative(s):**` line, and a "Defer to file" option for users who want to handle the question asynchronously in their editor. The auto-added "Other" lets the user reply with free-form prose — including asking the agent to re-frame the question with more background on the next turn. The file write is not optional — it is the durable audit trail. When the user answers in chat, the agent copies the chat decision into `### User Feedback` and writes the `**Resolution:**` block in the same turn. See the plugin's `open-questions.md` template for the canonical shape.
 
 ## What makes a good implementation plan
 
@@ -248,9 +248,9 @@ Good plans have minimal to no human interaction required. When adding a step tha
 
 ### Bundle sizing
 
-Bundles work best at **≤ 6 tasks (excluding closeout)**. The sdlc plugin's skill suite is calibrated for that scale: drafting and review skills hold the whole bundle in a single context window, and large bundles produce visible context rot — reviewers miss the big picture, plans need many iteration cycles before they're executable, and tangents accumulate.
+Bundles work best at **≤ 6 tasks (excluding closeout)**. The sdlc plugin's skill suite is calibrated for that scale: drafting and review skills hold the whole bundle in a single context window, and large bundles carry real costs — reviewers miss the big picture, plans need many iteration cycles before they're executable, tangents accumulate, and orchestrator state and blast radius grow with N.
 
-`/create-plan` carries a **hard sizing gate at N > 6** that pauses drafting and forces an explicit choice between confirm-and-proceed and split-via-umbrella. Treat the gate as the backstop, not the primary signal — the rubric below is what you reach for *before* drafting begins:
+`/create-plan` carries a **reason-and-act sizing checkpoint at N > 6** that pauses drafting, reasons about decomposability, and offers an in-session choice: split in place (promote to umbrella + spawn children) or proceed as one bundle. Treat the checkpoint as the backstop, not the primary signal — the rubric below is what you reach for *before* drafting begins:
 
 - **Target N ≤ 6 tasks (plus closeout) for a single bundle.** Closeout is always its own task and is not counted against the budget.
 - **Prefer an awkward split over a single 8+ task bundle.** Splitting cost (cross-bundle coordination, sequencing, status-table duplication) is real but smaller than the cost of large-bundle context rot. If the only way to keep all related work in one bundle is to draft 10 tasks, split it.
@@ -349,7 +349,7 @@ Status changes only update the frontmatter; **never move the directory between s
 - **Persistent project artifacts** (things the project should durably keep): live in their natural location within the repo.
 - **Bundle-scoped artifact that should be deployed *while the bundle is active***: lives in the bundle (`docs/bundles/<NNNN-slug>/scripts/`, `docs/bundles/<NNNN-slug>/configs/`, etc.) and is exposed to the broader project via a symlink from its natural location into the bundle. For example, a helper script shipped from `docs/bundles/<NNNN-slug>/scripts/<name>.sh` is symlinked from wherever the project expects to find it.
 
-When the bundle closes (`implementation_status: completed` or `archived`), remove the symlink. If the artifact is now meant to persist, `git mv` the underlying file out of the bundle into its permanent location instead of leaving the symlink.
+When the bundle closes (`implementation_status: completed`, `archived`, or `abandoned`), remove the symlink. If the artifact is now meant to persist, `git mv` the underlying file out of the bundle into its permanent location instead of leaving the symlink.
 
 ### Secrets in bundles
 

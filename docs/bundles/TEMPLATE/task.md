@@ -2,7 +2,7 @@
 
 > Delete this template's prose-style guidance once the real content lands.
 >
-> **This file holds one task's executable steps and nothing else.** No frontmatter — task-level status lives in `../task-status.md`, the single source of truth. Cross-task decisions (failure-handling contract, dispatch shape, module pins) live in the plan-level `../implementation-plan.md` and are referenced from here, not restated.
+> **This file holds one task's executable steps and nothing else.** Optional frontmatter (recognized keys only) — task-level status lives in `../task-status.md`, the single source of truth. Cross-task decisions (failure-handling contract, dispatch shape, module pins) live in the plan-level `../implementation-plan.md` and are referenced from here, not restated.
 >
 > Save as `tasks/task-NN-<slug>.md` inside the bundle. The closeout task uses the same shape — see the "Closeout task" note at the bottom of this template.
 
@@ -51,12 +51,12 @@ Steps are checkboxes. Each step is one concrete action with a verification. Upda
 > **Status values** (set by the `triage-deviation` subagent's verdict, recorded by the executor):
 >
 > - `fixed` — code change landed in this task's branch (the per-task commit; no separate sha needed in the pointer column — write `—`). Terminal happy state.
-> - `workaround` — recovered out-of-band (MCP call, manual edit, one-shot script run) without a code fix. **Always paired with an `F<N>` follow-up row in `../task-status.md`**; the pointer column carries the F-id (e.g. `paired with F1`). The follow-up must reach `completed` in `../task-status.md` before bundle closeout flips.
+> - `workaround` — recovered out-of-band (MCP call, manual edit, one-shot script run) without a code fix. The pointer column carries either an in-bundle follow-up reference (e.g. `paired with F1`, from a `workaround+followup` verdict) or a cross-bundle graduation reference (e.g. `→ draft-<grad-slug>/`, from a `workaround+graduate` verdict). For in-bundle follow-ups: **always paired with an `F<N>` row in `../task-status.md`** that must reach `completed` before bundle closeout flips. For cross-bundle graduations: the graduation **bundle directory** (`draft-<grad-slug>/`, a sibling under `<bundles_dir>/` with `bundle.yml`+`placeholder.md`) is the durable artifact and is terminal-for-closeout (see `../README.md` § "Deviations, triage, and follow-ups").
 > - `not-a-bug` — investigated and intentional. One-sentence rationale required in the worklog.
 > - `open` — under active investigation in this task (executor briefing or triage in flight). Must move to a terminal state above before this work-task's row in `../task-status.md` flips to `completed`.
 > - `graduated` — the deviation has been graduated to a follow-up bundle via `triage-deviation`'s `graduate-to-new-bundle` verdict. The pointer column carries a forward back-reference to the graduation bundle directory (`→ draft-<grad-slug>/`); the reverse link (`derived_from_graduation: <origin-NNNN>:<task-NN>:D<N>`) lives in that graduation bundle's own `bundle.yml`. Terminal-for-closeout (the graduation bundle directory is the durable artifact; its own `implementation_status` lifecycle is tracked separately and not gated on by this bundle's closeout — see `../README.md` § "Deviations, triage, and follow-ups").
 
-(Note: the `triage-deviation` subagent may also return a `graduate-to-new-bundle` verdict for surprises that exceed bundle scope. That verdict stops execution and surfaces to the user — the executor never graduates autonomously. While the user decides, the row stays `open`.)
+(Note: `triage-deviation` may return one of two graduation verdicts for work that exceeds bundle scope. `graduate-to-new-bundle` is blocking: the executor scaffolds a sibling graduation **bundle directory** (`draft-<grad-slug>/` with `bundle.yml`+`placeholder.md`), sets the deviation row to `Status: graduated` with pointer `→ draft-<grad-slug>/`, flips the work-task to `blocked`, and surfaces the directory path to the user. `workaround+graduate` is non-blocking: a workaround is applied, the executor scaffolds the same graduation bundle directory, sets the deviation row to `Status: workaround` with pointer `→ draft-<grad-slug>/`, and execution continues. In both cases the executor never allocates a new NNNN — `bundle-merge` numbers the graduation directory at the originating bundle's closeout.)
 
 | #   | Title                                            | Status     | Follow-up      |
 | --- | ------------------------------------------------ | ---------- | -------------- |

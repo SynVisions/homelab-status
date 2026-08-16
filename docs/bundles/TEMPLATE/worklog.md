@@ -24,6 +24,8 @@ Two-file split: this file carries the **narrative** (what happened, root cause, 
 
 Real-time update rule: add the D-row to the task file *and* the matching narrative section here in the same turn the deviation occurs. Never batch deviations to the end of the task.
 
+*Atomic helper:* `bundle-task worklog <bundle-dir> NN --step N --title "<step title>" --body @file` inserts a step section in this worklog or appends the body to an existing one; `bundle-task deviation <bundle-dir> NN --title … --status … [--narrative @file]` writes both the Deviations row and the narrative section atomically. Manual same-turn `Edit` is the fail-soft fallback when these verbs are unavailable.
+
 Recovery via MCP, manual edit, or other out-of-band action is `workaround` status, not `fixed`. A `workaround` deviation must be paired with a `deferred` row that points at a follow-up bundle (`docs/bundles/<NNNN-<slug>>/`) before the task can flip to `completed`. See `docs/bundles/TEMPLATE/task.md` § Deviations for the full status enum.
 
 ### D1 — <one-line title>
