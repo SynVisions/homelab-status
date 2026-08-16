@@ -1,2 +1,5 @@
 .claude/
 .idea
+
+# sdlc-fleet / converge-templates lock (machine-local, never committed)
+.claude-sdlc-converge.lock
