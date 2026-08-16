@@ -28,6 +28,8 @@
 
 ## Q1. <One-line question title>
 
+**Problem statement:** a self-contained question the user can read cold without opening any other file. Plain language; no internal slugs, bundle numbers, section references, or jargon from the draft. By convention, phrase as a question. This is the string the agent passes to `webpage-escalation` as the per-question `problem_statement` and to `AskUserQuestion` as the chat-side `question` text — the helper rejects empty values, but does not enforce content quality, so getting the framing right at write time is the only safety net the user will see.
+
 **Recommendation:** the agent's recommended answer in 1–3 sentences. Be opinionated — the recommendation should be defensible against the obvious alternatives. If the question is genuinely a coin flip, say so explicitly.
 
 **Why this and not the alternative(s):** one or two sentences naming the next-best option(s) and why the recommendation wins. This protects against the user reading just the recommendation and missing that there *are* tradeoffs.

@@ -9,13 +9,32 @@ implementation_status: none    # advances to active once an implementation-plan.
 
 > Delete this template's prose-style guidance once the real content lands. Sections may be reordered if it improves readability, but every section below should be present (or explicitly marked "N/A" with a one-line reason).
 >
+> **Identity and lifecycle state live in `bundle.yml`, not here.** This document is pure content — it carries no frontmatter. The bundle's `number`, `slug`, `design_status`, `implementation_status`, `autonomous_eligible`, and the `derived_from_*` relations are recorded in the sibling `bundle.yml` (see `docs/bundles/README.md` § Status). Skills resolve identity from `bundle.yml` plus the directory path.
+>
 > **The body of this document is `## Design`.** That's where the architecture, lifecycle, failure modes, and walkthroughs live. The earlier sections (Problem / Goals / Requirements / Current state) frame what's being designed; the later sections (Why this design / Alternatives considered) defend the chosen shape after the fact. If you find yourself spending most of your effort in `## Alternatives considered`, you are writing an option-selection memo, not a design — stop and shift the weight.
 >
 > **Be ruthless about tangents.** Only material that informs or articulates the design belongs here. Past-considered-and-discarded ideas, parallel tracks, and "for completeness" prose are noise; cut them. Git history is the audit trail for rejected options — the design body is not.
 
+## Original user prompt
+
+> _REQUIRED — replace this entire blockquote with the verbatim text of the user's `/create-design` invocation message, blockquote-prefixed (each line starts with `> `). For graduation-pickup mode (`derived_from_graduation:` is set in the bundle's `bundle.yml`), append a single-line blockquote pointer below the message (e.g. `> Picked up from graduation file <relative path>`). Do NOT paraphrase, summarise, or "interpret" — that is what `## Problem statement` and `## Goals` are for._
+
 ## Problem statement
 
 What are we trying to solve, and why now? State the success criteria concretely — a future reader should be able to tell whether the implementation worked just by reading this paragraph.
+
+## Before you approve
+
+<!--
+REQUIRED — the honest-compromise digest; if you only read one section before deciding, read this one.
+Replace this comment with a ~30-second-scannable digest (target ≤ ~150 words / ≤ ~6 bullets) of this
+design's BIGGEST compromises, hard tradeoffs, and DEFERRED / deliberately-not-done items — each stated
+as RESIDUAL, NOT dissolved into "mitigated by X". The drafter authors it; the compromise-auditor adversary
+validates it at /sdlc:review-design and folds in any material item you missed. Leaving it empty BLOCKS
+acceptance (bin/validate-digest). A genuinely compromise-free design uses the one-line honest escape:
+"No material compromises because <reason>." Do NOT delete the heading. When this design changes a
+human-facing surface, add the operator-experience delta as one bullet (surface / today → after / regret).
+-->
 
 ## Goals
 
@@ -36,6 +55,24 @@ What are we trying to solve, and why now? State the success criteria concretely 
 
 Snapshot of how the relevant parts of the system work today — only enough for the reader to understand the gap the design closes. Link out to deeper references rather than restating them.
 
+## Premise ledger
+
+> **Ledger load-bearing live-state claims here** — counts, topology, "X has no backup", "verified <date>" stamps — as re-verifiable entries instead of prose, so the pipeline mechanically re-checks them at every downstream gate (review acceptance, `/exec-bundle` admission and resume, edit-time refresh) instead of an executor hitting a stale assertion live. **Write `none` (the default below) if this design asserts no live-state facts** — a plugin-content edit, a pure refactor, anything with no live infrastructure to read; a `none` body is a clean no-op at every venue under every mode.
+>
+> Each entry is a flat-keyed map in one fenced ` ```yaml ` block: `id` (kebab slug, unique within this ledger), `claim` (the prose assertion), `probe` (one **read-only** shell line — a probe is never an apply; the helper's fixed deny-lint refuses mutating probes and never runs them), `expect` (a predicate: `exit:<N>` | `eq:<str>` | `regex:<pat>` | `!regex:<pat>` | `int:<op><N>` where `op ∈ == != < <= > >=`), an optional `timeout:` (seconds), and the helper-written `observed` / `observed_at` (never hand-typed — `verify-premises stamp` writes them). Express an **absence** claim ("no backup exists") as a positive count probe with `int:==0`, never an empty-string match. Steer `ssh`/`pvesh`/`curl` probes to fail fast (`-o BatchMode=yes` and the analogues) so a missing credential times out instead of prompting.
+>
+> When `premise_gate ≠ off`, the authoring step runs `verify-premises stamp` to execute the probes and write the observations; fix any `DRIFT` (correct the claim **and** the `expect` predicate, then re-stamp — stamp never rewrites `expect`) before committing the draft. Full contract — grammar, predicates, venue table, deny-table, exit codes — is `plugins/sdlc/references/premise-ledger.md` in the plugin source. Replace the `none` below with a fenced yaml list when this design has claims, e.g.:
+>
+> ```yaml
+> - id: fleet-host-count
+>   claim: "the apply targets exactly 27 hosts"
+>   probe: "ansible all --list-hosts -i inventory/ | tail -n +2 | wc -l"
+>   expect: "int:==27"
+>   observed: "27"
+>   observed_at: "2026-01-01T00:00:00Z"
+> ```
+
+none
 ## Design
 
 **This is the body of the document.** Describe the architecture you are committing to, in enough detail that an implementation-plan drafter could draft from this section alone, without re-reading the appendix. Use the subsections below; add others as needed; mark a subsection N/A with a one-line reason if it genuinely doesn't apply (e.g. a pure-greenfield design has no migration path).

@@ -48,6 +48,230 @@
       "decision": "accept-absence",
       "hunk_preview": "- If a bundle needs encrypted secrets in its own bundle, use the project's encrypted-secrets pattern (e.g. SOPS-encrypted YAML, age-encrypted files). Extend the project's encrypted-file matcher if the",
       "recorded_at": "2026-08-16T19:37:33Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/design.md",
+      "direction": "absence",
+      "hash": "47844a33ddb6ec39",
+      "decision": "accept-absence",
+      "hunk_preview": "Provide **two labeled kinds** of walkthrough \u2014 the second is required whenever this design changes a human-facing surface:\n\n1. **Machine-verification walkthrough** \u2014 a concrete narrative of the system",
+      "recorded_at": "2026-08-16T19:43:34Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/design.md",
+      "direction": "absence",
+      "hash": "9d7fbd4a360f7455",
+      "decision": "accept-absence",
+      "hunk_preview": "- **Umbrella case:** enumerate the new task numbers and slugs that will be created, each with its own bundle linking back via `derived_from_design: NNNN` in that bundle's `bundle.yml`. Briefly describ",
+      "recorded_at": "2026-08-16T19:43:36Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/implementation-plan.md",
+      "direction": "absence",
+      "hash": "b0c5f41ddb01419e",
+      "decision": "accept-absence",
+      "hunk_preview": "The **closeout task** (last entry in `task-status.md`) carries the gates that flip `implementation_status: active \u2192 completed` in `bundle.yml`: all earlier task rows marked `completed`, every bundle-s",
+      "recorded_at": "2026-08-16T19:43:43Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/open-questions.md",
+      "direction": "absence",
+      "hash": "c3f86340236768b2",
+      "decision": "accept-absence",
+      "hunk_preview": "> 1. The drafting agent (`/create-design` or `/create-plan`) writes each question to this file with a `**Problem statement:**` line first (a self-contained question the user can read cold), then a rec",
+      "recorded_at": "2026-08-16T19:43:44Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/open-questions.md",
+      "direction": "absence",
+      "hash": "87453bdb1a7f8edc",
+      "decision": "accept-absence",
+      "hunk_preview": "> 4. When an interactive answer comes back, or in the next agent turn after the user has filled in `User Feedback`, the agent treats the answer as authoritative input, writes a `**Resolution:**` block",
+      "recorded_at": "2026-08-16T19:43:45Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/open-questions.md",
+      "direction": "absence",
+      "hash": "71608312d6040f94",
+      "decision": "accept-absence",
+      "hunk_preview": "**Resolution:** the agent's summary of the decision plus the concrete change made (e.g. \"design body \u00a7 4 updated to choose option B; earlier plan's first step now uses the API key path\").\n",
+      "recorded_at": "2026-08-16T19:43:48Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/task.md",
+      "direction": "absence",
+      "hash": "beb6aa95d9101a3c",
+      "decision": "accept-absence",
+      "hunk_preview": "> **This file holds one task's executable steps and nothing else.** Optional frontmatter (recognized keys only) \u2014 task-level status lives in `../task-status.md`, the single source of truth. Cross-task",
+      "recorded_at": "2026-08-16T19:43:51Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/task.md",
+      "direction": "absence",
+      "hash": "a8aed811713cd25c",
+      "decision": "accept-absence",
+      "hunk_preview": "> **Closeout task shape.** The last task in every plan implements the bundle's closeout \u2014 the gates that flip `implementation_status: active \u2192 completed`. The body splits into two regions separated by",
+      "recorded_at": "2026-08-16T19:43:56Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/task.md",
+      "direction": "absence",
+      "hash": "f3cb5cc1b463cea7",
+      "decision": "accept-absence",
+      "hunk_preview": "> ## Steps\n>\n> - [ ] **Step 1 \u2014 Verify every row in `../task-status.md` is `completed`.** Concrete check: `grep -E '^\\| (0[0-9]|[1-9][0-9]|F[0-9]+) ' ../task-status.md | grep -vE '\\|\\s*completed\\s*\\|'",
+      "recorded_at": "2026-08-16T19:43:57Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "f427522e7088fc34",
+      "decision": "accept-absence",
+      "hunk_preview": "**Closeout** for every bundle \u2014 `/exec-task`-driven and `/exec-bundle`-driven alike \u2014 runs `bundle-merge --teardown` from inside the worktree. The helper acquires a workstation-local flock on the prim",
+      "recorded_at": "2026-08-16T19:43:59Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "56627a268f8e3ecb",
+      "decision": "accept-absence",
+      "hunk_preview": "- **First acceptance** (design or plan flipping from `draft` to `accepted` / `active`) calls `bundle-merge` in **rename mode**: allocates the next free `NNNN`, renames the bundle directory (`draft-<sl",
+      "recorded_at": "2026-08-16T19:44:00Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "3cc464a4515e8b79",
+      "decision": "accept-absence",
+      "hunk_preview": "`advisor()` call inline, fast-forward merges to the trunk, and tears down the worktree.\n",
+      "recorded_at": "2026-08-16T19:44:02Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "5c9551f78aa1e0a6",
+      "decision": "accept-absence",
+      "hunk_preview": "<NNNN> -- --model opus --effort high \"/sdlc:exec-bundle <NNNN>\"` for scheduled runs)\n",
+      "recorded_at": "2026-08-16T19:44:04Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "fc9a6332c8d4213c",
+      "decision": "accept-absence",
+      "hunk_preview": "`/create-plan` may pause partway through drafting if it proposes a task list with N > 6 tasks (the reason-and-act sizing checkpoint). At that point `/create-plan` reasons about decomposability and the",
+      "recorded_at": "2026-08-16T19:44:06Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "85d7999653c1b481",
+      "decision": "accept-absence",
+      "hunk_preview": "- **Bundle sizing surface (umbrella designs)** \u2014 if a design will spawn a single plan implying > 6 tasks, or an umbrella with N children where one child clearly carries > 6 tasks, surface that during ",
+      "recorded_at": "2026-08-16T19:44:10Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "879d97fbb26b98df",
+      "decision": "accept-absence",
+      "hunk_preview": "2. **The executor invokes the `triage-deviation` subagent.** Invocation is via the Agent tool (`Agent(subagent_type: \"sdlc:triage-deviation\", ...)` \u2014 the `sdlc:` plugin-namespace prefix is required fo",
+      "recorded_at": "2026-08-16T19:44:11Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "43430155a5b24d11",
+      "decision": "accept-absence",
+      "hunk_preview": "**Interactive-first.** Drafting and review skills call `AskUserQuestion` in the same turn they write a question to the file, batching up to 4 questions per call. Each question's slate is: the recommen",
+      "recorded_at": "2026-08-16T19:44:14Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "a999b5b91fcac09b",
+      "decision": "accept-absence",
+      "hunk_preview": "Bundles work best at **\u2264 6 tasks (excluding closeout)**. The sdlc plugin's skill suite is calibrated for that scale: drafting and review skills hold the whole bundle in a single context window, and la",
+      "recorded_at": "2026-08-16T19:44:14Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "b28c6a1e2607cd72",
+      "decision": "accept-absence",
+      "hunk_preview": "`/create-plan` carries a **reason-and-act sizing checkpoint at N > 6** that pauses drafting, reasons about decomposability, and offers an in-session choice: split in place (promote to umbrella + spawn",
+      "recorded_at": "2026-08-16T19:44:15Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "7858a94c696623bb",
+      "decision": "accept-absence",
+      "hunk_preview": "A bundle's lifecycle is tracked by two independent fields \u2014 `design_status` (the design phase) and `implementation_status` (the implementation phase). Both live in the bundle's **`bundle.yml`** manife",
+      "recorded_at": "2026-08-16T19:44:16Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "ab0901693680b455",
+      "decision": "accept-absence",
+      "hunk_preview": "design_status: none             # one of: none | draft | accepted | superseded | discarded\nimplementation_status: active   # one of: none | draft | active | umbrella | completed | abandoned | archived",
+      "recorded_at": "2026-08-16T19:44:17Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "541a810b1ce92bd3",
+      "decision": "accept-absence",
+      "hunk_preview": "When a bundle's implementation plan derives from a design that lives in a *different* bundle (umbrella case), the bundle's `bundle.yml` sets `derived_from_design` to the design's bundle number:\n",
+      "recorded_at": "2026-08-16T19:44:17Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "4d30d7ae36449b27",
+      "decision": "accept-absence",
+      "hunk_preview": "derived_from_design: 0001\n",
+      "recorded_at": "2026-08-16T19:44:18Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "79d0020e98d29e30",
+      "decision": "accept-absence",
+      "hunk_preview": "This field is also surfaced by `/sdlc:survey-bundles` as the `derived_from` dimension so umbrella relationships are visible in the survey view \u2014 the child's own `design_status` typically reads `accept",
+      "recorded_at": "2026-08-16T19:44:18Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "57dde6171c0f4d3c",
+      "decision": "accept-absence",
+      "hunk_preview": "Status changes only update `bundle.yml`; **never move the directory between status tiers**. This keeps numbering stable and avoids breaking inbound links.\n\n### `depends_on`\n\nAn **optional scalar** fie",
+      "recorded_at": "2026-08-16T19:44:18Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "e6cbd4ec90af47a4",
+      "decision": "accept-absence",
+      "hunk_preview": "When the bundle closes (`implementation_status: completed`, `archived`, or `abandoned`), remove the symlink. If the artifact is now meant to persist, `git mv` the underlying file out of the bundle int",
+      "recorded_at": "2026-08-16T19:44:18Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "d9c0769bd2f58315",
+      "decision": "accept-absence",
+      "hunk_preview": "## Bundle manifest (`bundle.yml`)\n",
+      "recorded_at": "2026-08-16T19:44:18Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "02769eb767ebc794",
+      "decision": "accept-absence",
+      "hunk_preview": "Each bundle directory contains a `bundle.yml` file that carries the bundle's identity and lifecycle state: `slug`, `number`, `design_status`, `implementation_status`, `autonomous_eligible`, and option",
+      "recorded_at": "2026-08-16T19:44:18Z"
     }
   ]
 }

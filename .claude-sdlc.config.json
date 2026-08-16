@@ -1,9 +1,23 @@
 {
+  "//": "Optional settings for this project are documented in docs/reference/config-settings.md \u2014 each one's default when absent and what it controls. A key absent from this file is at its default; add a key here only to change a behavior away from that default. This line is maintained by /sdlc:migrate-config and may be re-added on a future migration run; your own keys are never touched.",
   "secret_scanner": "gitleaks",
   "secret_scanner_invocation": "gitleaks detect --source",
   "secret_scanner_history_invocation": "gitleaks detect --log-opts=--all --source",
   "project_archetype": "application-node",
   "has_host_concept": false,
   "commit_mode": "agent_commits",
-  "main_branch": "master"
+  "main_branch": "master",
+  "closeout_policy": "auto",
+  "dashboard_reporting": "on",
+  "deviation_resume": "on",
+  "executor_model": "sonnet",
+  "goal_gate": "advisory",
+  "premise_gate": "advisory",
+  "push_policy": "auto",
+  "question_gates": "enforce",
+  "review_rework_authority": "owns",
+  "schema_version": 41,
+  "surface_coordination": "enforce",
+  "survey_autoupgrade": true,
+  "trunk_self_heal": "persist"
 }

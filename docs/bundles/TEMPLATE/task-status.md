@@ -5,6 +5,8 @@
 > **Status values:** `not_started | in_progress | blocked | completed`.
 > **Pickup rule:** the executing agent picks the first row whose status is not `completed` (and is not `blocked` without explicit user direction). If multiple rows are `in_progress`, that's a state-sync bug — surface it to the user before continuing.
 > **Real-time update rule:** when a task changes state, the agent updates that row in this file *in the same turn* it ticks the step checkboxes in the work-task or follow-up file. Both, not either.
+>
+> *Atomic helper:* `bundle-task tick <bundle-dir> NN <step> [--status <state>]` flips the step checkbox in the task file and the row in this table atomically. Manual same-turn `Edit` is the fail-soft fallback when this verb is unavailable.
 
 This table holds **two row types**:
 

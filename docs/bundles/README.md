@@ -119,6 +119,50 @@ For a simple single-bundle case, skip the design phase: `/create-plan` → `/rev
 
 `/create-*` skills never flip status themselves. They draft, surface a recommendation, write a stub `*-open-questions.md` for the user to fill in, and stop. Acceptance is always a separate explicit step (review or edit), so the user is never surprised by an auto-accept.
 
+## Bundle state survey
+
+`/sdlc:survey-bundles` opens a persistent browser tab showing the live state of every
+bundle in the project as a **unified numbered timeline**: bundles ordered oldest-first,
+each umbrella's children collapsible beneath it, with the oldest open bundles surfaced at
+the top and the completed bulk folded behind a single toggle. Each row carries a per-row
+status badge reflecting the bundle's current lifecycle status. The tab auto-refreshes
+automatically — a background thread re-scans on a fixed interval and a client-side poller
+reloads only when the underlying state changes (re-invoking the skill restarts the server
+if the process was stopped). The server survives shell exit, terminal close, and machine
+reboot via a macOS launchd LaunchAgent.
+
+**Available on macOS only (v1).** The server uses `launchctl` for lifecycle management.
+Consumers on Linux or Windows will see a clean error on first invocation and can wait for
+a follow-on bundle that adds cross-platform support.
+
+Use `/sdlc:cleanup-worktrees` to act on stale-worktree bundles that the survey surfaces —
+the survey shows them; cleanup removes the dangling worktree state.
+
+### Status buckets
+
+The survey reads existing-shape files (frontmatter in `implementation-plan.md` and
+`design.md`, `task-status.md`, `placeholder.md`, the branch name in `refs/heads/`) and
+classifies every bundle into exactly one of the following statuses, shown as a per-row
+badge in the timeline. No new files are required.
+
+| Bucket | Description |
+|--------|-------------|
+| `placeholder-only` | A `placeholder.md` exists but no design or plan has been started yet; the bundle is waiting for a fresh session to pick it up via `/sdlc:create-design` or `/sdlc:create-plan`. |
+| `umbrella-child-stub` | A child bundle created by `bundle-merge --umbrella` whose own `implementation-plan.md` has not been drafted yet (`implementation_status: none`). |
+| `pending-design-acceptance` | A `design.md` exists at `design_status: draft` with at least one `OPEN` question, or the design is `draft` and hasn't been accepted yet. |
+| `pending-plan-creation` | Design is `accepted` but no `implementation-plan.md` exists (`implementation_status: none`). |
+| `pending-plan-acceptance` | An `implementation-plan.md` exists at `implementation_status: draft`; the plan hasn't been reviewed and accepted yet. |
+| `active` | `implementation_status: active` — work is ongoing. |
+| `umbrella` | `implementation_status: umbrella` — an accepted umbrella design that intentionally has no plan of its own; work lives in child bundles. |
+| `completed` | `implementation_status: completed` — the closeout task passed all gates and the bundle is done. |
+| `archived` | `implementation_status: archived` — historical or superseded; will not run again. |
+| `discarded` | `design_status: discarded` — the user decided not to pursue this design; no successor design is planned. |
+| `superseded` | `design_status: superseded` — a later design replaces this one. |
+| `abandoned` | `implementation_status: abandoned` — execution started but was halted and will not resume. |
+| `stale-worktree` | The bundle's worktree directory exists under `.claude/worktrees/` but the corresponding git branch has been deleted — leftover state from an incomplete teardown. |
+| `stale-worktree-broken` | The bundle's worktree directory exists but `git worktree list` reports it as broken (locked or prunable). |
+| `unclassified` | None of the above predicates match — the bundle is in an unexpected state. Review the bundle directory manually. |
+
 ## When does a bundle need a design phase?
 
 **Default to skipping `design.md`.** Add it (and pause for user agreement before drafting the implementation plan) only when **one or more** of the following apply:
@@ -129,6 +173,26 @@ For a simple single-bundle case, skip the design phase: `/create-plan` → `/rev
 - **Hard-to-reverse choices.** Data migration, irreversible topology changes, vendor or technology lock-in.
 
 If none apply, a short "scope of this bundle" paragraph at the top of `implementation-plan.md` is sufficient context — no separate design needed.
+
+## Placeholder bundles
+
+A **placeholder bundle** captures a context-saturated session's findings so a
+*fresh* session can resume them. When a working session uncovers a problem
+worth a future bundle but its context window is heavily consumed,
+`/sdlc:create-placeholder [slug]` writes the findings into a structured
+`placeholder.md` handoff document on a new `bundle/draft-<slug>` branch —
+without drafting a design or plan. It is the general-session analogue of a
+graduation file (which captures deviations discovered *inside* an executing
+bundle).
+
+A fresh session resumes by running `/sdlc:create-design <slug>` or
+`/sdlc:create-plan <slug>`: the skill detects the `placeholder.md`, folds its
+content into the new design or plan, removes the `placeholder.md`, and drafts
+from a clean context window. From there the bundle is an ordinary draft.
+
+An un-picked-up placeholder bundle is harmless — it persists on its draft
+branch like any un-advanced draft until you reclaim it with
+`git branch -D bundle/draft-<slug>`.
 
 ## What makes a good design
 
@@ -160,6 +224,8 @@ When task execution diverges from the plan (a bug surfaces, a step skipped, a ve
    - **`worklogs/task-NN-<slug>.md` § Deviations** — narrative prose under `### D<M> — <title>` headings: what happened, root cause, commands run, triage decision, action taken. The version a future operator reads to learn what *actually* happened.
 
 The two are cross-linked by D-number. Real-time update rule: when a deviation occurs, both the table row and the narrative section land in the same turn — never batch.
+
+When triage returns a graduation verdict, the executor additionally scaffolds a sibling graduation **bundle directory** — `<bundles_dir>/draft-<grad-slug>/` born on the originating bundle's branch — carrying a `bundle.yml` (with `derived_from_graduation: <origin-NNNN>:<task-NN>:D<N>`, `recommended_lifecycle`, `design_status` per the lifecycle hint, `implementation_status: none`) and a `placeholder.md` narrative populated from the triage payload's structured fields (`proposed_slug`, `proposed_scope`, `success_criteria`, `recommended_lifecycle`, `affected_surfaces`). For the **blocking** variant (`graduate-to-new-bundle`): the deviation row is updated to `Status: graduated` with pointer `→ draft-<grad-slug>/`, and the work-task's `task-status.md` row is flipped to `blocked`. For the **non-blocking** variant (`workaround+graduate`): the executor applies the workaround, sets the deviation row to `Status: workaround` with pointer `→ draft-<grad-slug>/`, and execution continues. In both cases the graduation bundle starts at `implementation_status: none` and is terminal-for-closeout — the originating bundle can close without the graduation being acted on, and `bundle-merge` numbers the `draft-<grad-slug>/` directory (allocating its `NNNN`) at the originating bundle's closeout. To spawn the follow-up bundle later, run `/sdlc:create-design <grad-slug>` (or `/sdlc:create-plan <grad-slug>`); those skills detect the existing bundle directory + `bundle.yml` and resume it as ordinary placeholder continuation.
 
 ## Open questions and the iteration loop
 
@@ -203,6 +269,26 @@ In split-layout plans, choosing the right task boundaries is what makes the per-
 - **Cross-task notes live in the plan, not the tasks.** Failure-handling contracts, dispatch shapes, load-bearing module pins go in `implementation-plan.md` § "Structural notes" or § "Failure-handling contract" once. Per-task files reference them.
 - **Status is single-sourced.** `task-status.md` is the only place task-level status is recorded; per-task files have no `status:` frontmatter, so there is nothing to drift.
 
+**Real-apply steps use `sdlc-apply`.** Any task step that runs a real (non-dry-run) deployment-apply command should be authored as `sdlc-apply [--host <h>]… [--artifact <glob>]… -- <apply cmd>`. The wrapper enforces apply-time freshness against `origin/<main>` and a per-host mutex. The `--check --diff` dry-run runs as a separate, earlier step and is never wrapped. The full convention (flag meanings, exit codes `3`/`4`, and the no-inline-secrets rule) is documented in `plugins/sdlc/references/apply-command-convention.md` in the plugin source.
+
+## Premise ledger
+
+A bundle's `design.md` and/or `implementation-plan.md` may carry a `## Premise ledger` section: load-bearing **live-state claims** (counts, topology, "X has no backup", freshness stamps) recorded as machine-re-verifiable entries instead of unfalsifiable prose. The `verify-premises` helper re-runs each entry's read-only probe and diffs observed-vs-expected at every downstream venue — review acceptance, `/exec-bundle` admission and resume, and edit-time trunk refresh — so a stated fact that has rotted is caught mechanically, in deterministic seconds, instead of by an executor hitting it live.
+
+**Absent / `none` ⇒ no-op.** A document with no `## Premise ledger` section, an empty fenced block, or a section body of the single token `none` is a clean no-op at every venue under every mode. Plugin-content and pure-refactor bundles (no live infrastructure to read) pay nothing — write `none`.
+
+Each entry is a flat-keyed map in one fenced ` ```yaml ` block:
+
+| Key | Required | Meaning |
+| --- | --- | --- |
+| `id` | yes | Kebab slug, unique within its own ledger. A plan may re-declare a design entry under the same `id`; the plan's copy is authoritative at venues that check both. |
+| `claim` | yes | The prose live-state assertion. |
+| `probe` | yes | One **read-only** shell command line. A probe is never an apply — the helper's fixed deny-lint refuses mutating probes (`terraform apply`, `ansible-playbook` applies, `kubectl` mutations, …) and never executes them, in any mode. |
+| `expect` | yes | A predicate: `exit:<N>` \| `eq:<str>` \| `regex:<pat>` \| `!regex:<pat>` \| `int:<op><N>` (`op ∈ == != < <= > >=`). Express an absence claim as a positive count probe with `int:==0`. |
+| `timeout` | no | Per-probe timeout override in seconds (may lower, never raise the global budget). |
+| `observed` / `observed_at` | no | Written **only** by `verify-premises stamp`; hand-edited values are overwritten on the next stamp. |
+
+**Gate behavior.** The `premise_gate` config key (`off | advisory | enforce`, **absent ⇒ `off`**) controls whether a `DRIFT` blocks a lifecycle flip (`enforce`), warns-and-proceeds (`advisory`), or the whole track is skipped (`off`). Grammar/safety defects (`MALFORMED`, `DENIED`, stray bare-prose `(verified`) block acceptance under both `advisory` and `enforce`; `UNREACHABLE` (timeout, agentless session, budget-exhausted) warns loudly but never blocks at any venue. The full contract — entry grammar, predicate forms, the deny-table, exit codes, and which venue runs which mode — is `plugins/sdlc/references/premise-ledger.md` in the plugin source.
 ## Status
 
 Status lives in YAML frontmatter at the top of `implementation-plan.md` (or at the top of `design.md` while no implementation plan exists yet). Two independent fields track the design and implementation phases:
@@ -222,6 +308,7 @@ implementation_status: active   # one of: none | draft | active | umbrella | com
 - `draft` — `design.md` exists, not yet user-agreed. Set by `/create-design`. Cannot advance to `accepted` while any entry in `design-open-questions.md` is `OPEN`.
 - `accepted` — user has signed off on the design and every open question is `RESOLVED`. Set by `/review-design` after user sign-off (or by `/edit-design` if the user explicitly skips the review step). Implementation plan(s) may now be written.
 - `superseded` — a later design replaces this one; record the successor in the design body.
+- `discarded` — terminal state for a design the user has decided not to pursue, with no successor design picking up the work. Distinct from `superseded` (a later design replaces this one). Set by `/sdlc:edit-design` via the explicit `draft → discarded` or `accepted → discarded` flip, which refuses to land without a non-empty `## Discard reason` section in the design body. Treated as terminal — to resume the work, supersede with a fresh design rather than re-labelling the discarded one. For triage purposes, index alongside `superseded`.
 
 ### `implementation_status`
 
@@ -230,6 +317,7 @@ implementation_status: active   # one of: none | draft | active | umbrella | com
 - `active` — work is ongoing. Set by `/review-plan` after user sign-off (or by `/edit-plan` if the user explicitly skips the review step).
 - `umbrella` — terminal state for an accepted **umbrella design** that spawns child bundles in *other* numbered directories and will never have its own `implementation-plan.md`. Set by `/review-design` or `/edit-design` at the moment the umbrella's `bundle-merge --umbrella ...` call lands (i.e. simultaneously with `design_status: draft → accepted`). Distinguishes "intentionally done — work lives in the children" from `none` ("plan still owed") at scan-time. Once children are spawned, the umbrella itself is not edited or executed; index it like a `completed` bundle for triage purposes.
 - `completed` — set by the closeout task once its gates pass: every earlier task in `task-status.md` is `completed` (split layout) or every checkbox in `implementation-plan.md` is checked (monolithic), every bundle-scoped symlink pointing into the bundle is resolved (removed if temporary; underlying file `git mv`'d to its permanent location if it must persist), and the project's secret-redaction tool reports clean over the bundle (see "Secrets in bundles" below).
+- `abandoned` — terminal state for a plan whose execution started but was halted partway through and will not resume. Distinct from `archived` (plan that never started) and `completed` (closeout passed). Set by `/edit-plan` via the explicit `active → abandoned` or `draft → abandoned` flip, which refuses to land without a non-empty `## Abandonment reason` section in the plan body. Treated as terminal — to resume the work, supersede with a fresh bundle. For triage purposes, index alongside `archived`.
 - `archived` — historical or superseded; will not run again.
 
 ### `autonomous_eligible`

@@ -6,6 +6,18 @@
 >
 > Save as `tasks/task-NN-<slug>.md` inside the bundle. The closeout task uses the same shape — see the "Closeout task" note at the bottom of this template.
 
+> **Optional frontmatter — recognized keys only.** A per-task file may carry a YAML frontmatter block that overrides bundle/project defaults for this task's wall-clock budget and/or the executor subagent's model. Only the three recognized keys are permitted:
+>
+> ```yaml
+> ---
+> task_timeout_minutes: 45   # optional; positive integer; overrides project + hardcoded default
+> no_progress_minutes: 25    # optional; positive integer; overrides project + hardcoded default
+> executor_model: opus       # optional; one of sonnet | opus | haiku; overrides project + hardcoded default (sonnet)
+> ---
+> ```
+>
+> All three fields are optional; the block may be omitted entirely (current default). Status-like keys (`status:`, `slug:`, etc.) remain forbidden — task-level status lives in `../task-status.md`. `/review-plan` rejects status-like keys, validates the two timeout keys as positive integers, validates `executor_model` against the literal enum `sonnet | opus | haiku`, and emits a one-line warning for any unrecognized non-status key (the orchestrator's frontmatter probe ignores unrecognized keys silently). See [`executor-model-selection.md`](../../references/executor-model-selection.md) for when each model is the right pick.
+
 ## Goal
 
 One or two sentences: what this task accomplishes and how it advances the plan. The goal should make verification self-evident — a future reader should be able to tell if this task succeeded just by reading this paragraph.
@@ -34,12 +46,15 @@ Steps are checkboxes. Each step is one concrete action with a verification. Upda
 >
 > **Real-time update rule:** when a deviation occurs, add the row to this table in the same turn the narrative goes into the worklog. Never batch deviations to the end of the task.
 >
+> *Atomic helper:* `bundle-task deviation <bundle-dir> NN --title … --status … [--narrative @file]` writes the Deviations row in the task file and the narrative section in the worklog in one call; `bundle-manifest set <bundle-dir> <field> <value>` handles manifest field mutations atomically. Manual same-turn `Edit` is the fail-soft fallback when these verbs are unavailable.
+>
 > **Status values** (set by the `triage-deviation` subagent's verdict, recorded by the executor):
 >
 > - `fixed` — code change landed in this task's branch (the per-task commit; no separate sha needed in the pointer column — write `—`). Terminal happy state.
 > - `workaround` — recovered out-of-band (MCP call, manual edit, one-shot script run) without a code fix. **Always paired with an `F<N>` follow-up row in `../task-status.md`**; the pointer column carries the F-id (e.g. `paired with F1`). The follow-up must reach `completed` in `../task-status.md` before bundle closeout flips.
 > - `not-a-bug` — investigated and intentional. One-sentence rationale required in the worklog.
 > - `open` — under active investigation in this task (executor briefing or triage in flight). Must move to a terminal state above before this work-task's row in `../task-status.md` flips to `completed`.
+> - `graduated` — the deviation has been graduated to a follow-up bundle via `triage-deviation`'s `graduate-to-new-bundle` verdict. The pointer column carries a forward back-reference to the graduation bundle directory (`→ draft-<grad-slug>/`); the reverse link (`derived_from_graduation: <origin-NNNN>:<task-NN>:D<N>`) lives in that graduation bundle's own `bundle.yml`. Terminal-for-closeout (the graduation bundle directory is the durable artifact; its own `implementation_status` lifecycle is tracked separately and not gated on by this bundle's closeout — see `../README.md` § "Deviations, triage, and follow-ups").
 
 (Note: the `triage-deviation` subagent may also return a `graduate-to-new-bundle` verdict for surprises that exceed bundle scope. That verdict stops execution and surfaces to the user — the executor never graduates autonomously. While the user decides, the row stays `open`.)
 
