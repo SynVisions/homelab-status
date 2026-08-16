@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "overrides": [
+    {
+      "file": "docs/bundles/TEMPLATE/task.md",
+      "direction": "absence",
+      "hash": "c96bf226c6d47c70",
+      "decision": "accept-absence",
+      "hunk_preview": "> - `workaround` \u2014 recovered out-of-band (MCP call, manual edit, one-shot SSH command) without a code fix. The pointer column carries either an in-bundle follow-up reference (e.g. `paired with F1`, fr",
+      "recorded_at": "2026-08-16T19:37:25Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/task.md",
+      "direction": "absence",
+      "hash": "c223c82c84287f22",
+      "decision": "accept-absence",
+      "hunk_preview": "(Note: `triage-deviation` may return one of two graduation verdicts for work that exceeds bundle scope. `graduate-to-new-bundle` is blocking: the executor scaffolds a sibling graduation **bundle direc",
+      "recorded_at": "2026-08-16T19:37:26Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/worklog.md",
+      "direction": "absence",
+      "hash": "e629dc4cffc66026",
+      "decision": "accept-absence",
+      "hunk_preview": "*Atomic helper:* `bundle-task worklog <bundle-dir> NN --step N --title \"<step title>\" --body @file` inserts a step section in this worklog or appends the body to an existing one; `bundle-task deviatio",
+      "recorded_at": "2026-08-16T19:37:27Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "a1b42ce1e05a501b",
+      "decision": "accept-absence",
+      "hunk_preview": "The most important thing to do in order to get to a good plan is to resolve all open questions with the user before plan execution. Where possible, provide a recommended answer rather than putting all",
+      "recorded_at": "2026-08-16T19:37:29Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "ff6e37c0ae2aa3b3",
+      "decision": "accept-absence",
+      "hunk_preview": "- **Touches live infrastructure or shared systems:** any task runs a deployment-apply command in non-dry-run mode (e.g., `ansible-playbook` without `--check`, `terraform apply`, `kubectl apply` to a l",
+      "recorded_at": "2026-08-16T19:37:31Z"
+    },
+    {
+      "file": "docs/bundles/README.md",
+      "direction": "absence",
+      "hash": "07802c9962dcba42",
+      "decision": "accept-absence",
+      "hunk_preview": "- If a bundle needs encrypted secrets in its own bundle, use the project's encrypted-secrets pattern (e.g. SOPS-encrypted YAML, age-encrypted files). Extend the project's encrypted-file matcher if the",
+      "recorded_at": "2026-08-16T19:37:33Z"
+    }
+  ]
+}
