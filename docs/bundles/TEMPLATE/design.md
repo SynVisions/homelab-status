@@ -1,10 +1,3 @@
----
-number: NNNN
-slug: short-hyphenated-slug
-design_status: draft           # draft → accepted (or superseded)
-implementation_status: none    # advances to active once an implementation-plan.md is written; flips to `umbrella` at acceptance for umbrella designs that spawn child bundles
----
-
 # NNNN — <Human-readable title>: design
 
 > Delete this template's prose-style guidance once the real content lands. Sections may be reordered if it improves readability, but every section below should be present (or explicitly marked "N/A" with a one-line reason).

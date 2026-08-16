@@ -1,11 +1,3 @@
----
-number: 0001
-slug: pushover-alert-debounce
-design_status: none
-implementation_status: completed
-autonomous_eligible: false
----
-
 # Pushover alert debounce: implementation plan
 
 ## Scope of this bundle

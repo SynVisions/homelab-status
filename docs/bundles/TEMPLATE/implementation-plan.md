@@ -1,12 +1,3 @@
----
-number: NNNN
-slug: short-hyphenated-slug
-design_status: none            # none if this task skipped the design phase; otherwise accepted
-implementation_status: draft   # draft → active (via /review-plan or /edit-plan) → completed
-autonomous_eligible: false     # false → supervised mode; true → autonomous mode; see docs/bundles/README.md § Status for criteria
-# derived_from_design: NNNN    # uncomment if this plan derives from a design in a different bundle
----
-
 # NNNN — <Human-readable title>: implementation plan
 
 > Delete this template's prose-style guidance once the real content lands.
