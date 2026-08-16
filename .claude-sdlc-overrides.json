@@ -288,6 +288,14 @@
       "decision": "accept-absence",
       "hunk_preview": "Each bundle directory contains a `bundle.yml` file that carries the bundle's identity and lifecycle state: `slug`, `number`, `design_status`, `implementation_status`, `autonomous_eligible`, and option",
       "recorded_at": "2026-08-16T20:09:31Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/task.md",
+      "direction": "absence",
+      "hash": "aaf7aca8266b782e",
+      "decision": "accept-absence",
+      "hunk_preview": "> - [ ] **Step 4 \u2014 Secret-redaction scan over the bundle.** Manually review the bundle for plaintext secrets before flipping to `completed`. Consider adding a secret scanner (e.g. gitleaks, detect-sec",
+      "recorded_at": "2026-08-16T20:11:05Z"
     }
   ]
 }

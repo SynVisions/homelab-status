@@ -342,6 +342,95 @@ This field is also surfaced by `/sdlc:survey-bundles` as the `derived_from` dime
 
 Status changes only update `bundle.yml`; **never move the directory between status tiers**. This keeps numbering stable and avoids breaking inbound links.
 
+### `depends_on`
+
+An **optional scalar** field that lists sibling bundle numbers that must reach a terminal state before this bundle starts. The encoding is a **comma-joined** string of 4-digit sibling bundle numbers:
+
+```yaml
+depends_on: 0042,0043
+```
+
+`depends_on` is **sibling-scoped**: every target number must be a child of the same umbrella as this bundle. The field is absent by default; only umbrella children that have an explicit sequencing dependency set it.
+
+Authoring-time validation is performed by `bin/validate-depends-on` (run automatically during `/create-plan` and surface in `/review-plan`). The validator rejects:
+
+- **Self-edges** — a bundle that lists its own number.
+- **Missing or cross-subtree targets** — a bundle number that doesn't exist or belongs to a different umbrella.
+- **Cycles** — a dependency graph that contains a directed cycle.
+
+The field is authored via `/create-plan` — see § "What makes a good implementation plan" for the authoring guidance. The survey renders the resulting blocked/ready state for each child bundle based on this field (cross-reference: survey rendering ships in a separate child bundle).
+
+### touches
+
+An **optional scalar** field that lists the surfaces (hosts, resources, roles, playbooks, files) this bundle mutates. The encoding is a **semicolon-delimited** string of `<kind>:<id>` tokens:
+
+```yaml
+touches: host:fade;role:wazuh-agent;resource:udm-pro
+```
+
+Token kinds and their Gate-A surface rules (as registered in `bin/surfaces.tsv`):
+
+| Kind        | Rule                  | Example                     |
+| ----------- | --------------------- | --------------------------- |
+| `host:`     | `exclusive,fresh-apply` | `host:fade`               |
+| `resource:` | `exclusive`           | `resource:udm-pro`          |
+| `role:`     | `advisory`            | `role:wazuh-agent`          |
+| `playbook:` | `advisory`            | `playbook:site.yml`         |
+| `file:`     | `advisory`            | `file:group_vars/all.yml`   |
+
+**Absent by default.** The field is entirely optional; a bundle with no `touches:` declaration runs without any surface claim and is never blocked by Gate A. This preserves backwards compatibility for all existing bundles (FR5).
+
+**Gate A** (the `/exec-bundle` admission gate) acts only on `exclusive`-rule surfaces (`host:` and `resource:`). When two concurrent bundles both declare an exclusive surface token, the second to reach Gate 3 is refused until the first merges. `advisory`-kind tokens (`role:`, `playbook:`, `file:`) are reported in the plan-time overlap warning but never drive exclusion — git merge handles those collisions.
+
+**Fail-open at runtime.** Any unparseable `touches:` value, missing helper, or `sdlc-surface` error degrades to "this bundle declares nothing / runs unguarded" with a warning — never a hard block (NFR5).
+
+Authoring-time validation is performed by `bin/validate-touches` (invoked automatically during `/create-plan` and surfaced in `/review-plan`). The validator accepts any well-formed semicolon-delimited scalar and rejects:
+
+- **Unknown kind prefix** — a kind not in `{host, resource, role, playbook, file}`.
+- **Empty id** — a `<kind>:` token with nothing after the colon.
+
+An absent or empty field is always valid.
+
+### goals
+
+An **optional scalar** field that declares the primary-goal dispositions for this bundle. The encoding is a **semicolon-delimited** string of `<goal-slug>:<disposition>` tokens:
+
+```yaml
+goals: perf-budget:achieved_by:task-03;auth-rework:deferred:blocked-by-upstream
+```
+
+Valid disposition classes:
+
+| Disposition | Meaning |
+| ----------- | ------- |
+| `achieved_by:task-NN` | Goal is satisfied by a specific task completing. |
+| `achieved_by:task-NN+task-MM` | Goal requires multiple tasks. |
+| `deferred:blocked-by-upstream` | Legitimately deferred — external dependency. |
+| `deferred:descoped` | Legitimately deferred — consciously moved out of scope. |
+| `deferred:split-to-followup` | Legitimately deferred — tracked in a follow-up bundle. |
+| `deferred:suspect` | Deferred with no legitimate classification (triggers a gate block under `enforce`). |
+
+**Absent by default.** The field is entirely optional; a bundle with no `goals:` declaration is never blocked by the goal gate. This preserves backwards compatibility for all existing bundles.
+
+**Goal gate.** The `goal_gate` config key controls whether `validate-goals` blocks lifecycle flips (`enforce`), warns-and-proceeds (`advisory`), or is skipped entirely (`off`). Absent from config ⇒ `advisory` at runtime.
+
+**`goals_ratified:`** — a parallel optional scalar field. A deferred goal whose `<goal-slug>:<disposition>` token appears in `goals_ratified:` is treated as explicitly ratified by the user and satisfies the gate even under `enforce`.
+
+**Review panel tiering.** The `review_panel_tiering` config key controls whether `/review-plan`'s persona panel is risk-tiered to reduce the number of reviewers on low-risk plans (`on`) or always runs the full eight-persona panel (`off`). Absent from config ⇒ `off` at runtime (full eight-persona panel, identical to pre-tiering behavior). When `on`, the `plan-risk-profile` classifier determines the tier; a non-reducible floor and fail-closed escalation ensure high-risk plans always receive the full panel. See `plugins/sdlc/references/review-personas.md` § "Panel tiering dispatch contract" for the full contract.
+
+### `pipeline_policy`
+
+An **optional scalar** field that controls how the Flow Conductor handles acceptance gates for this bundle. Valid values:
+
+- `stop` (default when absent) — the Conductor surfaces every acceptance gate (plan-acceptance, design-acceptance) and waits for an explicit keypress. Absent ⇒ byte-identical to today's stop-at-every-gate behavior.
+- `auto` — the Conductor auto-advances an eligible `plan-acceptance` gate when the open-question floor is clear and no blocking finding is present.
+
+**Flow-Conductor-only.** This field is read exclusively by `/sdlc:flow`'s Conductor logic (`bin/flow-gate-policy`). It is inert for `/exec-task`, `/review-plan`, `/exec-bundle`, and every other skill.
+
+**Absent ⇒ stop.** A bundle with no `pipeline_policy:` declaration behaves byte-identically to `pipeline_policy: stop` — no existing bundle is affected by the field's introduction.
+
+Full contract — eligible-set, structural always-stop floor, fail-closed semantics — in the plugin's `references/pipeline-gates.md`.
+
 ## Persistent vs. bundle-scoped files
 
 - **Persistent project artifacts** (things the project should durably keep): live in their natural location within the repo.
