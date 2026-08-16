@@ -89,7 +89,7 @@ worklogs/
 └── ...
 ```
 
-The **closeout task** (last entry in `task-status.md`) carries the gates that flip `implementation_status: active → completed`: all earlier task rows marked `completed`, every bundle-scoped symlink under the project's runtime/config tree resolved, gitleaks clean over the bundle, `docs/bundles/INDEX.md` updated, and frontmatter flipped here. See `TEMPLATE/task.md` for the closeout-task shape.
+The **closeout task** (last entry in `task-status.md`) carries the gates that flip `implementation_status: active → completed`: all earlier task rows marked `completed`, every bundle-scoped symlink under the project's runtime/config tree resolved, gitleaks clean over the bundle, and `implementation_status` flipped to `completed` in the bundle's `bundle.yml`. See `TEMPLATE/task.md` for the closeout-task shape.
 
 ## Worklog
 

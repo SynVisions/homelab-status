@@ -291,15 +291,13 @@ Each entry is a flat-keyed map in one fenced ` ```yaml ` block:
 **Gate behavior.** The `premise_gate` config key (`off | advisory | enforce`, **absent ⇒ `off`**) controls whether a `DRIFT` blocks a lifecycle flip (`enforce`), warns-and-proceeds (`advisory`), or the whole track is skipped (`off`). Grammar/safety defects (`MALFORMED`, `DENIED`, stray bare-prose `(verified`) block acceptance under both `advisory` and `enforce`; `UNREACHABLE` (timeout, agentless session, budget-exhausted) warns loudly but never blocks at any venue. The full contract — entry grammar, predicate forms, the deny-table, exit codes, and which venue runs which mode — is `plugins/sdlc/references/premise-ledger.md` in the plugin source.
 ## Status
 
-Status lives in YAML frontmatter at the top of `implementation-plan.md` (or at the top of `design.md` while no implementation plan exists yet). Two independent fields track the design and implementation phases:
+A bundle's lifecycle is tracked by two independent fields — `design_status` (the design phase) and `implementation_status` (the implementation phase). Both live in the bundle's **`bundle.yml`** manifest (see § "Bundle manifest (`bundle.yml`)" for the file that holds them); the content documents (`design.md`, `implementation-plan.md`, `placeholder.md`) carry no status frontmatter. This section documents the lifecycle *values*; `bundle.yml` is where they are stored. The two fields look like this in the manifest (a flat, scalar-only document — plain `key: value` lines, no `---` fence):
 
 ```yaml
----
 number: 0001
 slug: example-bundle
-design_status: none      # one of: none | draft | accepted | superseded
-implementation_status: active   # one of: none | draft | active | umbrella | completed | archived
----
+design_status: none             # one of: none | draft | accepted | superseded | discarded
+implementation_status: active   # one of: none | draft | active | umbrella | completed | abandoned | archived
 ```
 
 ### `design_status`
@@ -334,15 +332,15 @@ Bundles that pass all three checks are eligible. Eligibility is a deliberate jud
 
 ### `derived_from_design`
 
-When an implementation plan derives from a design that lives in a *different* bundle (umbrella case), the implementation plan adds a third frontmatter field pointing back at the design's bundle number:
+When a bundle's implementation plan derives from a design that lives in a *different* bundle (umbrella case), the bundle's `bundle.yml` sets `derived_from_design` to the design's bundle number:
 
 ```yaml
 derived_from_design: 0017
 ```
 
-This field is also surfaced in the index table's `derived_from` column (see § Index) so an at-a-glance read of the table makes umbrella relationships visible — the child's own `design_status` typically reads `accepted` (inherited from the parent per the `/create-plan` umbrella-child convention), and the `derived_from` column points the reader at the bundle whose `design.md` is the actual source. Stub child bundles created by `bundle-merge --umbrella` carry the column entry from the moment the parent design is accepted, even before their own `implementation-plan.md` is drafted; for those, `design_status` reads `none` until the child's `/create-plan` writes the inherited value into frontmatter.
+This field is also surfaced by `/sdlc:survey-bundles` as the `derived_from` dimension so umbrella relationships are visible in the survey view — the child's own `design_status` typically reads `accepted` (inherited from the parent per the `/create-plan` umbrella-child convention), and the `derived_from_design` field in the child's `bundle.yml` points at the bundle whose `design.md` is the actual source. Stub child bundles created by `bundle-merge --umbrella` carry the field from the moment the parent design is accepted, even before their own `implementation-plan.md` is drafted; for those, `design_status` reads `none` until the child's `/create-plan` writes the inherited value into `bundle.yml`.
 
-Status changes only update the frontmatter; **never move the directory between status tiers**. This keeps numbering stable and avoids breaking inbound links.
+Status changes only update `bundle.yml`; **never move the directory between status tiers**. This keeps numbering stable and avoids breaking inbound links.
 
 ## Persistent vs. bundle-scoped files
 
@@ -359,6 +357,6 @@ When the bundle closes (`implementation_status: completed`, `archived`, or `aban
 - A bundle moving to `implementation_status: completed` requires the project's secret-redaction tool to report clean over the bundle's contents, in both working-tree and full-history (`--git`) scopes. The pre-commit hook handles the staged-file case on every commit; the closeout requires the unscoped working-tree and full-history runs to verify nothing slipped past.
 - A bundle-scoped script that the broader project sources via an env-file or runtime config cannot move to `completed` until either (a) the project-side reference is removed and the symlink under the persistent tree is `git rm`'d, or (b) the script graduates into its permanent location.
 
-## Index
+## Bundle manifest (`bundle.yml`)
 
-The bundle index lives in [`INDEX.md`](INDEX.md). `bundle-merge` appends a row to it at first-acceptance and umbrella-acceptance.
+Each bundle directory contains a `bundle.yml` file that carries the bundle's identity and lifecycle state: `slug`, `number`, `design_status`, `implementation_status`, `autonomous_eligible`, and optional `derived_from_design` / `derived_from_graduation` / `depends_on` / `touches` / `goals` fields. This is the authoritative source file for bundle status — skills, agents, and `bundle-merge` read and write it (the lifecycle *values* the `design_status` / `implementation_status` fields take are documented in § "Status" above). Use `/sdlc:survey-bundles` for an at-a-glance view of all bundle statuses.
