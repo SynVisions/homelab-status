@@ -272,6 +272,22 @@
       "decision": "accept-absence",
       "hunk_preview": "Each bundle directory contains a `bundle.yml` file that carries the bundle's identity and lifecycle state: `slug`, `number`, `design_status`, `implementation_status`, `autonomous_eligible`, and option",
       "recorded_at": "2026-08-16T19:44:18Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/open-questions.md",
+      "direction": "absence",
+      "hash": "05a5ee41033ab58b",
+      "decision": "accept-absence",
+      "hunk_preview": "> 2. **Interactive-first.** In the same turn it writes the questions to this file, the drafting/review agent calls `AskUserQuestion` (batched up to 4 questions per call) so the user can resolve in-ses",
+      "recorded_at": "2026-08-16T19:56:53Z"
+    },
+    {
+      "file": "docs/bundles/TEMPLATE/worklog.md",
+      "direction": "absence",
+      "hash": "7875a1c3e9193313",
+      "decision": "accept-absence",
+      "hunk_preview": "Recovery via MCP, ad-hoc SSH, or other out-of-band action is `workaround` status, not `fixed`. A `workaround` deviation must be paired with a `deferred` row that points at a follow-up bundle (`docs/bu",
+      "recorded_at": "2026-08-16T19:56:53Z"
     }
   ]
 }
