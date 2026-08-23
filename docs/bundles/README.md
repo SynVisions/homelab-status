@@ -149,6 +149,7 @@ badge in the timeline. No new files are required.
 |--------|-------------|
 | `placeholder-only` | A `placeholder.md` exists but no design or plan has been started yet; the bundle is waiting for a fresh session to pick it up via `/sdlc:create-design` or `/sdlc:create-plan`. |
 | `umbrella-child-stub` | A child bundle created by `bundle-merge --umbrella` whose own `implementation-plan.md` has not been drafted yet (`implementation_status: none`). |
+| `placeholder-only` | Legacy. Current plugin versions never emit this bucket — a placeholder is now bucketed by its `recommended_lifecycle` as `pending-design-creation` or `pending-plan-creation`. Listed because a payload from an older plugin can still carry it. |
 | `pending-design-acceptance` | A `design.md` exists at `design_status: draft` with at least one `OPEN` question, or the design is `draft` and hasn't been accepted yet. |
 | `pending-plan-creation` | Design is `accepted` but no `implementation-plan.md` exists (`implementation_status: none`). |
 | `pending-plan-acceptance` | An `implementation-plan.md` exists at `implementation_status: draft`; the plan hasn't been reviewed and accepted yet. |
