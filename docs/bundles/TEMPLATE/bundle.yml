@@ -3,6 +3,7 @@ number:
 design_status: draft                 # none | draft | accepted | superseded | discarded
 implementation_status: none          # none | draft | active | umbrella | completed | abandoned | archived
 autonomous_eligible: false           # false → supervised; true → autonomous (opt-in, justified at drafting, ratified at review)
+# note: when the project's autonomy_policy is set to autonomous, /sdlc:exec-bundle does not read this field at all
 # derived_from_design:                 # NNNN of the design's bundle when this plan derives from a design in a different bundle (umbrella child)
 # derived_from_graduation:             # NNNN of the originating bundle when this bundle was graduated from a deviation
 # recommended_lifecycle:               # design+plan | plan-only — hint for a graduated/placeholder bundle's next phase (not a gate)

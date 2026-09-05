@@ -331,6 +331,8 @@ A bundle is **disqualified** from autonomous execution if any of the following a
 
 Bundles that pass all three checks are eligible. Eligibility is a deliberate judgment made at drafting (`/create-plan`) and ratified at acceptance (`/review-plan`). It is not a heuristic scan; it is a decision the strong-model drafter / reviewer makes once, with their reasoning recorded in the "Scope of this bundle" paragraph of `implementation-plan.md`.
 
+A project may set `autonomy_policy: autonomous`, in which case `/sdlc:exec-bundle` does not read this field at all — the criteria above still decide what the field should honestly say, regardless.
+
 ### `derived_from_design`
 
 When a bundle's implementation plan derives from a design that lives in a *different* bundle (umbrella case), the bundle's `bundle.yml` sets `derived_from_design` to the design's bundle number:
