@@ -361,6 +361,10 @@ Authoring-time validation is performed by `bin/validate-depends-on` (run automat
 
 The field is authored via `/create-plan` — see § "What makes a good implementation plan" for the authoring guidance. The survey renders the resulting blocked/ready state for each child bundle based on this field (cross-reference: survey rendering ships in a separate child bundle).
 
+#### Scope — repo-wide
+
+A `depends_on` target can name any bundle in the repository, not just one that shares a parent grouping with this bundle. The two bundles involved don't need a common umbrella, and either one can stand on its own with no `derived_from_design` at all. Some wording higher in this section may still describe the field as sibling-scoped — that restriction has been lifted, and this subsection states the current rule. Self-edges, missing targets, and cycles are still refused, and the cycle search now spans the whole repository rather than one umbrella's subtree.
+
 ### touches
 
 An **optional scalar** field that lists the surfaces (hosts, resources, roles, playbooks, files) this bundle mutates. The encoding is a **semicolon-delimited** string of `<kind>:<id>` tokens:
