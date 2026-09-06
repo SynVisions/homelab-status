@@ -145,6 +145,7 @@ files are required.
 
 | Bucket | Description |
 |--------|-------------|
+| `pending-fix` | A `placeholder.md` exists and `recommended_lifecycle` is `fix` — a filed bug report waiting to be picked up with `sdlc-bug fix <slug>`. |
 | `pending-design-creation` | A `placeholder.md` exists, no `design.md` or `implementation-plan.md` has been drafted yet, and `recommended_lifecycle` is not `plan-only`; the bundle is waiting for a fresh session to pick it up via `/sdlc:create-design`. |
 | `umbrella-child-stub` | A child bundle created by `bundle-merge --umbrella` whose own `implementation-plan.md` has not been drafted yet (`implementation_status: none`). |
 | `placeholder-only` | Legacy. Current plugin versions never emit this bucket — a placeholder is now bucketed by its `recommended_lifecycle` as `pending-design-creation` or `pending-plan-creation`. Listed because a payload from an older plugin can still carry it. |
@@ -192,6 +193,39 @@ from a clean context window. From there the bundle is an ordinary draft.
 An un-picked-up placeholder bundle is harmless — it persists on its draft
 branch like any un-advanced draft until you reclaim it with
 `git branch -D bundle/draft-<slug>`.
+
+## Bug reports
+
+A **bug report** is an ordinary placeholder bundle on the trunk — a
+`draft-<slug>/` directory holding a `bundle.yml` whose `recommended_lifecycle`
+is `fix`, and a generated `placeholder.md` — with no branch and no worktree of
+its own. It is readable and editable with the same tools as any other bundle
+directory; no separate tooling is required to look at one.
+
+File one with `sdlc-bug file --title "<one-line title>"`. Filing needs no
+branch and no worktree: the record lands straight on the trunk.
+
+A report gets one of three dispositions:
+
+- **Fix it** — `sdlc-bug fix <slug>` creates a `fix/<slug>` branch and its
+  worktree for the fix itself.
+- **Hand it to the plan lifecycle** — `sdlc-bug bundle <slug> --lifecycle
+  plan-only` (or `--lifecycle design+plan`) turns it into an ordinary draft
+  bundle that `/sdlc:create-plan` or `/sdlc:create-design` picks up.
+- **Decline it** — `sdlc-bug wontfix <slug> --reason "<why>"` closes it with
+  a reason on record.
+
+A fix lands like any other change: commit the fix with a `Fixes-Bug: <slug>`
+commit trailer and merge the branch normally. The merge reads the trailer and
+marks the report fixed on the same trunk advance.
+
+The bundle state survey buckets an open report as `pending-fix`, so it shows
+up as open work alongside every other in-flight bundle.
+
+`sdlc-bug lint` reports backlog hygiene findings — duplicate titles, reports
+gone stale, a fix that landed without its trailer, and an abandoned fix
+worktree — and prints the exact command to resolve each. Nothing prunes a
+report on its own; `lint --prune` is a separate, confirmed step.
 
 ## What makes a good design
 
