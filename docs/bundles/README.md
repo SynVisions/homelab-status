@@ -2,7 +2,7 @@
 
 Each bundle is a self-contained directory: `docs/bundles/<NNNN-slug>/`. A bundle captures one unit of work end to end — optionally beginning with a high-level **design** that gets agreement with the user, then proceeding to an **implementation plan** that the agent executes step by step.
 
-Most bundles contain only an `implementation-plan.md`. Complex bundles add a `design.md` first. The skills that draft, review, and execute these bundles ship as the **`sdlc` Claude Code plugin** (`SynVisions/synvisions-agentic-sdlc`); invoke them via the prefixed slash form (`/sdlc:create-design`, `/sdlc:create-plan`, `/sdlc:review-plan`, `/sdlc:exec-task`, `/sdlc:exec-bundle`, etc.).
+Most bundles contain only an `implementation-plan.md`. Complex bundles add a `design.md` first. The skills that draft, review, and execute these bundles ship as the **`sdlc` Claude Code plugin** (`syntheticvisions/synvisions-agentic-sdlc`); invoke them via the prefixed slash form (`/sdlc:create-design`, `/sdlc:create-plan`, `/sdlc:review-plan`, `/sdlc:exec-task`, `/sdlc:exec-bundle`, etc.).
 
 ## Layout of a bundle
 
@@ -121,37 +121,35 @@ For a simple single-bundle case, skip the design phase: `/create-plan` → `/rev
 
 ## Bundle state survey
 
-`/sdlc:survey-bundles` opens a persistent browser tab showing the live state of every
-bundle in the project as a **unified numbered timeline**: bundles ordered oldest-first,
-each umbrella's children collapsible beneath it, with the oldest open bundles surfaced at
-the top and the completed bulk folded behind a single toggle. Each row carries a per-row
-status badge reflecting the bundle's current lifecycle status. The tab auto-refreshes
-automatically — a background thread re-scans on a fixed interval and a client-side poller
-reloads only when the underlying state changes (re-invoking the skill restarts the server
-if the process was stopped). The server survives shell exit, terminal close, and machine
-reboot via a macOS launchd LaunchAgent.
+`bundle-survey scan` classifies every bundle in the project into one of the
+lifecycle status buckets below, ordered oldest-first with umbrella children
+grouped under their parent. It is a read-only, one-shot scan of on-disk
+state — no server, no background process. A glance-able rendering of that
+classification across the repo is the sdlc-dashboard Hub's job; see
+`docs/reference/sdlc-dashboard-architecture-2026-08-01/README.md` for how a
+Hub is commissioned.
 
-**Available on macOS only (v1).** The server uses `launchctl` for lifecycle management.
-Consumers on Linux or Windows will see a clean error on first invocation and can wait for
-a follow-on bundle that adds cross-platform support.
+`/sdlc:survey-bundles` removes any legacy per-repo bundle-survey daemon still
+installed on this host, then reports whether a dashboard Hub is reachable and
+where to find it.
 
-Use `/sdlc:cleanup-worktrees` to act on stale-worktree bundles that the survey surfaces —
-the survey shows them; cleanup removes the dangling worktree state.
+Use `/sdlc:cleanup-worktrees` to act on stale-worktree bundles that the
+classifier identifies; cleanup removes the dangling worktree state.
 
 ### Status buckets
 
-The survey reads existing-shape files (frontmatter in `implementation-plan.md` and
+The classifier reads existing-shape files (frontmatter in `implementation-plan.md` and
 `design.md`, `task-status.md`, `placeholder.md`, the branch name in `refs/heads/`) and
-classifies every bundle into exactly one of the following statuses, shown as a per-row
-badge in the timeline. No new files are required.
+classifies every bundle into exactly one of the following statuses. No new
+files are required.
 
 | Bucket | Description |
 |--------|-------------|
-| `placeholder-only` | A `placeholder.md` exists but no design or plan has been started yet; the bundle is waiting for a fresh session to pick it up via `/sdlc:create-design` or `/sdlc:create-plan`. |
+| `pending-design-creation` | A `placeholder.md` exists, no `design.md` or `implementation-plan.md` has been drafted yet, and `recommended_lifecycle` is not `plan-only`; the bundle is waiting for a fresh session to pick it up via `/sdlc:create-design`. |
 | `umbrella-child-stub` | A child bundle created by `bundle-merge --umbrella` whose own `implementation-plan.md` has not been drafted yet (`implementation_status: none`). |
 | `placeholder-only` | Legacy. Current plugin versions never emit this bucket — a placeholder is now bucketed by its `recommended_lifecycle` as `pending-design-creation` or `pending-plan-creation`. Listed because a payload from an older plugin can still carry it. |
 | `pending-design-acceptance` | A `design.md` exists at `design_status: draft` with at least one `OPEN` question, or the design is `draft` and hasn't been accepted yet. |
-| `pending-plan-creation` | Design is `accepted` but no `implementation-plan.md` exists (`implementation_status: none`). |
+| `pending-plan-creation` | Design is `accepted` but no `implementation-plan.md` exists (`implementation_status: none`) — or the bundle is a `placeholder.md`-only handoff whose `recommended_lifecycle` is `plan-only`, which skips the design phase. |
 | `pending-plan-acceptance` | An `implementation-plan.md` exists at `implementation_status: draft`; the plan hasn't been reviewed and accepted yet. |
 | `active` | `implementation_status: active` — work is ongoing. |
 | `umbrella` | `implementation_status: umbrella` — an accepted umbrella design that intentionally has no plan of its own; work lives in child bundles. |
@@ -341,27 +339,27 @@ When a bundle's implementation plan derives from a design that lives in a *diffe
 derived_from_design: 0017
 ```
 
-This field is also surfaced by `/sdlc:survey-bundles` as the `derived_from` dimension so umbrella relationships are visible in the survey view — the child's own `design_status` typically reads `accepted` (inherited from the parent per the `/create-plan` umbrella-child convention), and the `derived_from_design` field in the child's `bundle.yml` points at the bundle whose `design.md` is the actual source. Stub child bundles created by `bundle-merge --umbrella` carry the field from the moment the parent design is accepted, even before their own `implementation-plan.md` is drafted; for those, `design_status` reads `none` until the child's `/create-plan` writes the inherited value into `bundle.yml`.
+This field is also surfaced by `bundle-survey scan` as the `derived_from` dimension so umbrella relationships are visible in the classified output a dashboard Hub renders — the child's own `design_status` typically reads `accepted` (inherited from the parent per the `/create-plan` umbrella-child convention), and the `derived_from_design` field in the child's `bundle.yml` points at the bundle whose `design.md` is the actual source. Stub child bundles created by `bundle-merge --umbrella` carry the field from the moment the parent design is accepted, even before their own `implementation-plan.md` is drafted; for those, `design_status` reads `none` until the child's `/create-plan` writes the inherited value into `bundle.yml`.
 
 Status changes only update `bundle.yml`; **never move the directory between status tiers**. This keeps numbering stable and avoids breaking inbound links.
 
 ### `depends_on`
 
-An **optional scalar** field that lists sibling bundle numbers that must reach a terminal state before this bundle starts. The encoding is a **comma-joined** string of 4-digit sibling bundle numbers:
+An **optional scalar** field that lists bundle numbers that must reach a terminal state before this bundle starts. The encoding is a **comma-joined** string of 4-digit bundle numbers:
 
 ```yaml
 depends_on: 0042,0043
 ```
 
-`depends_on` is **sibling-scoped**: every target number must be a child of the same umbrella as this bundle. The field is absent by default; only umbrella children that have an explicit sequencing dependency set it.
+`depends_on` is **repo-wide**: a target may be any bundle in the repo, and the two bundles need not share an umbrella — neither needs one at all. The field is absent by default; only a bundle with an explicit sequencing dependency sets it.
 
 Authoring-time validation is performed by `bin/validate-depends-on` (run automatically during `/create-plan` and surface in `/review-plan`). The validator rejects:
 
 - **Self-edges** — a bundle that lists its own number.
-- **Missing or cross-subtree targets** — a bundle number that doesn't exist or belongs to a different umbrella.
+- **Missing targets** — a bundle number that doesn't exist.
 - **Cycles** — a dependency graph that contains a directed cycle.
 
-The field is authored via `/create-plan` — see § "What makes a good implementation plan" for the authoring guidance. The survey renders the resulting blocked/ready state for each child bundle based on this field (cross-reference: survey rendering ships in a separate child bundle).
+The field is authored via `/create-plan` — see § "What makes a good implementation plan" for the authoring guidance. `bundle-survey scan` reports the resulting blocked/ready state for each child bundle based on this field; a dashboard Hub is what renders that state for a human to read.
 
 #### Scope — repo-wide
 
@@ -455,4 +453,4 @@ When the bundle closes (`implementation_status: completed`, `archived`, or `aban
 
 ## Bundle manifest (`bundle.yml`)
 
-Each bundle directory contains a `bundle.yml` file that carries the bundle's identity and lifecycle state: `slug`, `number`, `design_status`, `implementation_status`, `autonomous_eligible`, and optional `derived_from_design` / `derived_from_graduation` / `depends_on` / `touches` / `goals` fields. This is the authoritative source file for bundle status — skills, agents, and `bundle-merge` read and write it (the lifecycle *values* the `design_status` / `implementation_status` fields take are documented in § "Status" above). Use `/sdlc:survey-bundles` for an at-a-glance view of all bundle statuses.
+Each bundle directory contains a `bundle.yml` file that carries the bundle's identity and lifecycle state: `slug`, `number`, `design_status`, `implementation_status`, `autonomous_eligible`, and optional `derived_from_design` / `derived_from_graduation` / `depends_on` / `touches` / `goals` fields. This is the authoritative source file for bundle status — skills, agents, and `bundle-merge` read and write it (the lifecycle *values* the `design_status` / `implementation_status` fields take are documented in § "Status" above). Use a dashboard Hub, or `bundle-survey scan --format json` directly, for an at-a-glance view of all bundle statuses.
