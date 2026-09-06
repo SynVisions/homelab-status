@@ -16,8 +16,9 @@
   "push_policy": "auto",
   "question_gates": "enforce",
   "review_rework_authority": "owns",
-  "schema_version": 41,
+  "schema_version": 42,
   "surface_coordination": "enforce",
   "survey_autoupgrade": true,
-  "trunk_self_heal": "persist"
+  "trunk_self_heal": "persist",
+  "autonomy_policy": "autonomous"
 }

@@ -296,6 +296,14 @@
       "decision": "accept-absence",
       "hunk_preview": "> - [ ] **Step 4 \u2014 Secret-redaction scan over the bundle.** Manually review the bundle for plaintext secrets before flipping to `completed`. Consider adding a secret scanner (e.g. gitleaks, detect-sec",
       "recorded_at": "2026-08-16T20:11:05Z"
+    },
+    {
+      "file": "docs/reference/config-settings.md",
+      "direction": "deletion",
+      "hash": "eb0a2f7a050b40c7",
+      "decision": "accept-deletion",
+      "hunk_preview": "| `question_gates` | `off` | Whether every `AskUserQuestion` call in an sdlc-plugin session is passed through a plain-language rewrite pass before the operator sees it (`enforce`), silently fit-checke",
+      "recorded_at": "2026-09-06T00:03:58Z"
     }
   ]
 }
