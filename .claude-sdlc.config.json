@@ -14,7 +14,7 @@
   "goal_gate": "advisory",
   "premise_gate": "advisory",
   "push_policy": "auto",
-  "question_gates": "enforce",
+  "question_gates": "off",
   "review_rework_authority": "owns",
   "schema_version": 44,
   "surface_coordination": "enforce",
