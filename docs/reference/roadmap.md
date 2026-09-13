@@ -58,6 +58,15 @@ Every example below uses the bare form for readability; substitute whichever you
 
 Run `sdlc-roadmap <verb> --help` for every flag; the table above covers what an operator needs day to day, not the full argument grammar.
 
+Five further verbs serve the grooming pass rather than everyday reading. `item` and `theme` add,
+change, or remove one row of the roadmap document, writing the committed copy directly from any
+checkout. `worksheet` prints every open node with the fields, the findings and the ranking a
+grooming pass needs to reason over. `check` reads back the proposal that pass produces, refuses it
+if anything about it no longer fits the repository, and writes the projection you review before
+anything is written. `apply` lands a projection you accepted as one commit. The walkthrough for all
+five arrives with the grooming skill that drives them; until then, `sdlc-roadmap <verb> --help` is
+the reference.
+
 ## Two rules that are not guessable
 
 **The document lives on the trunk branch only.** `init` and `review-stamp` both refuse to run from a linked bundle worktree, and every ranking verb reads the trunk's working-tree copy. A bundle branch can still edit `docs/roadmap.md` by hand — nothing stops that — but the edit merges like any other file and is never seen by the ranking, or by anyone reading the document, until it lands on the trunk. Edit this document from the trunk checkout.
