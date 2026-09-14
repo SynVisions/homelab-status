@@ -399,6 +399,19 @@ The field is authored via `/create-plan` — see § "What makes a good implement
 
 A `depends_on` target can name any bundle in the repository, not just one that shares a parent grouping with this bundle. The two bundles involved don't need a common umbrella, and either one can stand on its own with no `derived_from_design` at all. Some wording higher in this section may still describe the field as sibling-scoped — that restriction has been lifted, and this subsection states the current rule. Self-edges, missing targets, and cycles are still refused, and the cycle search now spans the whole repository rather than one umbrella's subtree.
 
+### `theme` and `priority`
+
+Two further **optional scalar** fields, each set on one bundle at a time with `sdlc-roadmap set <NNNN|slug> theme <value>` or `sdlc-roadmap set <NNNN|slug> priority <value>`:
+
+```yaml
+theme: platform-hardening
+priority: P1
+```
+
+Both feed the repository's ranked backlog order — one command reads every bundle's `theme`, `priority`, and `depends_on` together with this repository's roadmap document (if it has one) and computes a single ranked order of everything open. Neither field is required; an absent value simply ranks lower than a declared one.
+
+A grooming pass fills both fields, along with the roadmap document's own themes and items, across the whole open backlog in one invocation, rather than one bundle at a time by hand. See `docs/reference/roadmap.md` for the full detail: the ranking rule, the roadmap document's shape, and the grooming pass.
+
 ### touches
 
 An **optional scalar** field that lists the surfaces (hosts, resources, roles, playbooks, files) this bundle mutates. The encoding is a **semicolon-delimited** string of `<kind>:<id>` tokens:
