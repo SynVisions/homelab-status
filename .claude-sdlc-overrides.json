@@ -304,6 +304,30 @@
       "decision": "accept-deletion",
       "hunk_preview": "| `question_gates` | `off` | Whether every `AskUserQuestion` call in an sdlc-plugin session is passed through a plain-language rewrite pass before the operator sees it (`enforce`), silently fit-checke",
       "recorded_at": "2026-09-06T00:03:58Z"
+    },
+    {
+      "file": "docs/reference/config-settings.md",
+      "direction": "deletion",
+      "hash": "6772ac681f968d85",
+      "decision": "accept-deletion",
+      "hunk_preview": "| `review_panel_tiering` | `off` | Whether the plan-review persona panel is reduced based on the plan's assessed risk (`on`), or always runs the full panel (`off`). |\n",
+      "recorded_at": "2026-09-14T22:01:32Z"
+    },
+    {
+      "file": "docs/reference/config-settings.md",
+      "direction": "deletion",
+      "hash": "3f6274c0ffcc76db",
+      "decision": "accept-deletion",
+      "hunk_preview": "- **A few keys are the exception: their documented default is not itself a writable value.** `review_persona_model`'s default is *unset* \u2014 each review persona keeps its own file-level default (`opus`)",
+      "recorded_at": "2026-09-14T22:01:40Z"
+    },
+    {
+      "file": "docs/reference/config-settings.md",
+      "direction": "deletion",
+      "hash": "57509fc9fa7919cf",
+      "decision": "accept-deletion",
+      "hunk_preview": "- `merge_validators` and `surface_path_templates` are not simple scalars \u2014 they're a list and an object respectively \u2014 so there is no single \"turn it on\" value; you write out the validator commands or",
+      "recorded_at": "2026-09-14T22:01:44Z"
     }
   ]
 }

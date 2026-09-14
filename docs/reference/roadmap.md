@@ -43,7 +43,7 @@ if your shell already has the plugin's command directory on `PATH`. Otherwise:
 
 Every example below uses the bare form for readability; substitute whichever your shell needs.
 
-## The eight verbs
+## The verbs
 
 | Verb | What it does | Typical invocation | What the output means |
 | --- | --- | --- | --- |
@@ -61,22 +61,102 @@ Every example below uses the bare form for readability; substitute whichever you
 | `check` | Validates one grooming proposal against the current repository state and writes the projection an operator reviews. Writes nothing to the document. | `sdlc-roadmap check <proposal.json> --out <projection>.md` | The projection: one table row per change, with its before value, after value, and reason — or a refusal naming what moved since the worksheet, or what about the proposal is malformed. |
 | `apply` | Lands one accepted grooming proposal on the trunk as one commit, then runs the bug handoffs that commit cannot carry. | `sdlc-roadmap apply <proposal.json>` | The commit sha and the change and file counts — or, if a handoff after a landed commit failed, the `apply --resume <sha>` command that finishes the job. |
 
-Run `sdlc-roadmap <verb> --help` for every flag; the table above covers what an operator needs day to day, not the full argument grammar.
+Run `sdlc-roadmap <verb> --help` for every flag; the table above covers what an operator needs day to day, not the full argument grammar. `item`, `theme`, `worksheet`, `check`, and `apply` are covered further in § "Grooming the backlog" below, because they exist to serve one pass rather than everyday reading.
 
-Five further verbs serve the grooming pass rather than everyday reading. `item` and `theme` add,
-change, or remove one row of the roadmap document, writing the committed copy directly from any
-checkout. `worksheet` prints every open node with the fields, the findings and the ranking a
-grooming pass needs to reason over. `check` reads back the proposal that pass produces, refuses it
-if anything about it no longer fits the repository, and writes the projection you review before
-anything is written. `apply` lands a projection you accepted as one commit. The walkthrough for all
-five arrives with the grooming skill that drives them; until then, `sdlc-roadmap <verb> --help` is
-the reference.
+## Grooming the backlog
+
+One invocation dispositions the whole open backlog: every roadmap item, every
+bundle missing a `theme` or a `priority`, and every open bug report, all in one
+pass. Run it as `/sdlc:groom-roadmap`. It reads the backlog, reasons about it,
+renders one page for you to review, asks exactly one question, and — on your
+answer — lands the result as one commit.
+
+The question offers four answers:
+
+| Answer | What it does |
+| --- | --- |
+| Apply all | Lands the proposal exactly as rendered. |
+| Apply with my edits | You describe changes in free text; the pass folds them in, prints what changed, and lands the result. |
+| I will edit the file | Nothing lands. You get the proposal's path to edit by hand and a command to re-enter the pass with it. |
+| Discard | Nothing lands. Nothing changes. |
+
+**What the pass does not do.** It never creates a bundle, never starts work on
+one, and never pushes. A landed groom is a trunk commit like any other —
+`push_policy` governs whether and when it reaches `origin/main` — and it is
+reversed with an ordinary `git revert` on the trunk checkout.
+
+### The proposal file
+
+Whichever answer you give, the pass works from one proposal file — the thing
+`check` validates and `apply` lands. Its contents are **JSON**, regardless of
+the extension on disk (it is named `proposal-<timestamp>.json`). Find the
+current one, if you want to look at it or edit it by hand, with:
+
+```
+echo "$(git rev-parse --git-common-dir)/sdlc-groom"
+```
+
+No file listing in your editor or project tree shows this directory — it sits
+inside the git common directory, one level below whatever your working
+checkout is, so it is reachable from any checkout.
+
+The file carries four required header keys and a list of changes:
+
+- `fingerprint` — the digest `worksheet` printed over the `blobs` table beside
+  it.
+- `blobs` — the per-path table that digest was computed over.
+- `scope` — the worksheet scope this proposal was composed from.
+- `changes` — the list of edits, non-empty.
+
+Two more keys are optional: `review_stamp` (default `false`) and `guidance`
+(default `"none"`, or `"stub"`); a fifth, `questions`, is the reasoning agent's
+own list of what it could not decide — nothing else reads it, and the apply
+prints it back to you verbatim.
+
+Each entry in `changes` names a target, an operation, and why:
+
+```json
+{"target": "item:<slug>",        "op": "set",
+ "fields": {"priority": "P1"},   "reason": "<one line>"}
+```
+
+Targets take one of four forms — `theme:<slug>`, `item:<slug>`,
+`bundle:<NNNN or slug>`, `bug:<slug>` — and an operation is one of four:
+`add`, `set`, `remove`, or `wontfix`. `add` and `remove` are for the two
+document rows only (`theme` and `item`); `wontfix` is for a bug report only.
+Every change carries a non-empty, single-line `reason`: `check` refuses one
+that has none, because that line is what lands in the commit body.
+
+**The only part of the file you edit is the `changes` list.** Leave
+`fingerprint` and `blobs` alone. They are the header the tool uses to notice
+the repository moved since the worksheet was printed — not something you
+compute or maintain by hand. If the repository moves before you land the
+file, `check` and `apply` both refuse with a stale-blob message rather than
+silently applying against stale state; re-running the worksheet and
+re-grounding the header costs one extra question, never a hand edit to a
+digest.
+
+### Two things worth knowing before your first pass
+
+**Write your own grooming guidance.** The `## Grooming guidance` section on
+`docs/roadmap.md` is the only repository-specific judgment a grooming pass
+reads, and it ships pre-filled with generic, illustrative rules. The tool
+checks only that the section is present, never that its content has been
+edited — so an unedited stub steers every pass silently, and nothing reports
+that it happened. Replace the stub with your own rules before you rely on the
+pass's judgment.
+
+**The worksheet has a node cap.** `worksheet` refuses to emit a selection
+above 120 nodes. A backlog larger than that must be groomed in several
+narrower passes — by theme, or with `--limit` in ranked order — and a
+`review_stamp` (which the proposal can only set on a full-scope pass) stays
+out of reach until enough theme passes bring the whole backlog under the cap.
 
 ## Two rules that are not guessable
 
-**The document lives on the trunk branch only.** `init` and `review-stamp` both refuse to run from a linked bundle worktree, and every ranking verb reads the trunk's working-tree copy. A bundle branch can still edit `docs/roadmap.md` by hand — nothing stops that — but the edit merges like any other file and is never seen by the ranking, or by anyone reading the document, until it lands on the trunk. Edit this document from the trunk checkout.
+**`init` and `review-stamp` refuse a linked worktree; `item`, `theme`, and `apply` do not.** Both `init` and `review-stamp` write the shared checkout's working tree directly, so both refuse to run from inside a bundle worktree — run them from the trunk checkout. `item`, `theme`, and `apply` read and write the committed trunk blob instead, so all three run correctly from **any** checkout, a linked bundle worktree included. A hand edit to `docs/roadmap.md` still has to happen on the trunk checkout, the same as any other file only the trunk branch tracks; only these three verbs bypass that requirement.
 
-**`review-stamp` leaves an uncommitted change.** It writes the new date straight to the working tree and stops there; it does not commit. Commit it yourself, the same way you would after hand-editing the document.
+**`item`, `theme`, and `apply` each land their own commit; `review-stamp` and a hand edit do not.** `review-stamp` writes the new date straight to the working tree and stops there — it does not commit, and neither does a hand edit to the document. Commit either yourself. `item`, `theme`, and `apply` are different: each is a locked compare-and-swap write against the trunk blob that lands as its own commit, with nothing left uncommitted afterward.
 
 ## Refusals and findings
 
