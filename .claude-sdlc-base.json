@@ -1,0 +1,53 @@
+{
+  "files": {
+    "docs/README.md": {
+      "base": "d562ef5c25f1f103d6556cb22eecdcccad7e3d6120f4106040cca0ccf3c098bd",
+      "method": "seed",
+      "plugin_version": "2.18.0",
+      "reconciled_at": "2026-09-19T22:17:44Z"
+    },
+    "docs/bundles/TEMPLATE/bundle.yml": {
+      "base": "00ea0acaae66faccba28b7b4d0af488b9f525ce77249d27e367d3c27bc0bfa06",
+      "method": "seed",
+      "plugin_version": "2.18.0",
+      "reconciled_at": "2026-09-19T22:17:44Z"
+    },
+    "docs/bundles/TEMPLATE/design.md": {
+      "base": "ad4b2691f57c332ae22c6157f9231d6aa563c3eabe0f6ae933804e6c762d02a5",
+      "method": "seed",
+      "plugin_version": "2.18.0",
+      "reconciled_at": "2026-09-19T22:17:44Z"
+    },
+    "docs/bundles/TEMPLATE/followup.md": {
+      "base": "2c5728daa00df4034be4ce089071b4700958701b48eff23a5105ff2125c46e74",
+      "method": "seed",
+      "plugin_version": "2.18.0",
+      "reconciled_at": "2026-09-19T22:17:44Z"
+    },
+    "docs/bundles/TEMPLATE/placeholder.md": {
+      "base": "cb9514e45009335ba1ab334827aa431880a4bea89ce07dcde1ae3ab604b360a7",
+      "method": "seed",
+      "plugin_version": "2.18.0",
+      "reconciled_at": "2026-09-19T22:17:44Z"
+    },
+    "docs/bundles/TEMPLATE/task-status.md": {
+      "base": "60aaa978e7c35edd219c0e95eb7c1eef0f25d62a6b4cd3735e479c1feb1749ab",
+      "method": "seed",
+      "plugin_version": "2.18.0",
+      "reconciled_at": "2026-09-19T22:17:44Z"
+    },
+    "docs/reference/README.md": {
+      "base": "c72002d3525d344249cde50493cca005c3cdf1f6401df6a8fd6d7965ce1b6767",
+      "method": "seed",
+      "plugin_version": "2.18.0",
+      "reconciled_at": "2026-09-19T22:17:44Z"
+    },
+    "docs/reference/roadmap.md": {
+      "base": "8051be8d1c9ab441daf0af0574928e4f2756c05acbb37926523c4794b9054d41",
+      "method": "seed",
+      "plugin_version": "2.18.0",
+      "reconciled_at": "2026-09-19T22:17:44Z"
+    }
+  },
+  "version": 1
+}
