@@ -66,6 +66,36 @@ Snapshot of how the relevant parts of the system work today — only enough for 
 > ```
 
 none
+
+## Operator experience
+
+<!--
+REQUIRED — what the operator will run, answer, or look at, written down before the code.
+Replace this comment with ONE table when this design adds or changes an operator-facing
+interactive surface: a command the operator runs (kind `cli`), a question an agent puts to
+them (kind `question`), or a screen they read and act on (kind `ui`). A helper only agents
+call is not a surface; neither is a config file, a runbook, or a log line.
+
+| Surface | Kind | Change | Mockup |
+| --- | --- | --- | --- |
+| <one sentence naming the surface> | cli \| question \| ui | new \| modified | `mockups/<surface>.md` |
+
+The `Mockup` cell is a backticked path relative to this bundle directory, or — for a `ui`
+surface — a markdown link whose text is that backticked path and whose target is the
+published page. Each mockup file holds the exact words and the exact screen the operator
+will see, so that Accept binds them instead of binding prose.
+
+When this design touches no such surface, delete the table and write only this line:
+
+No operator-facing interactive surface because <reason>.
+
+Formats, the exhaustiveness list, the screen-mockup build rules, the lock, and the
+amendment procedure are all in one shared contract. Read it before writing a mockup, and
+do not restate it here:
+
+  "$HOME/.local/bin/sdlc-asset" cat references/operator-mockups.md
+-->
+
 ## Design
 
 **This is the body of the document.** Describe the architecture you are committing to, in enough detail that an implementation-plan drafter could draft from this section alone, without re-reading the appendix. Use the subsections below; add others as needed; mark a subsection N/A with a one-line reason if it genuinely doesn't apply (e.g. a pure-greenfield design has no migration path).

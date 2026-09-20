@@ -171,6 +171,7 @@ files are required.
 - **Cross-cutting impact.** The change spans multiple components, services, or layers of the system.
 - **Spawns more than one implementation plan.** The work will eventually break into multiple sub-bundles (umbrella case).
 - **Hard-to-reverse choices.** Data migration, irreversible topology changes, vendor or technology lock-in.
+- **Operator-facing interactive surface.** The change adds or changes a command, a question, or a screen that the operator uses, and the design carries the mockup that the operator approves.
 
 If none apply, a short "scope of this bundle" paragraph at the top of `implementation-plan.md` is sufficient context — no separate design needed.
 
