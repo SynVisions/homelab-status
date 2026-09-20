@@ -43,10 +43,10 @@
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
     "docs/reference/roadmap.md": {
-      "base": "de336607ddae21f303952761aaf6ebf4232161ec6442f9cb97e80347c1e1ebdb",
+      "base": "b8e3f20e43a8ab0bd875569707f4805de86119e69cf74971ee2dc5c281d54b82",
       "method": "keep",
-      "plugin_version": "2.24.0",
-      "reconciled_at": "2026-09-20T17:38:07Z"
+      "plugin_version": "2.27.0",
+      "reconciled_at": "2026-09-20T22:17:04Z"
     }
   },
   "version": 1
