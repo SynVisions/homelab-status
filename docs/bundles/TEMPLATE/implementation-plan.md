@@ -63,6 +63,84 @@ human-facing surface, add the operator-experience delta as one bullet (surface /
 > ```
 
 none
+
+## Operator experience
+
+<!--
+REQUIRED only when this plan has no preceding design (`bundle.yml` carries no
+`derived_from_design:`). Delete this section — the heading and this comment — when this
+plan derives from a design: the design's own `## Operator experience` section already
+carries it, and there is nothing left for this plan to add.
+
+When the section stays, replace this comment with ONE table when this plan adds or
+changes an operator-facing interactive surface: a command the operator runs (kind `cli`),
+a question an agent puts to them (kind `question`), or a screen they read and act on
+(kind `ui`). A helper only agents call is not a surface; neither is a config file, a
+runbook, or a log line.
+
+| Surface | Kind | Change | Mockup |
+| --- | --- | --- | --- |
+| <one sentence naming the surface> | cli \| question \| ui | new \| modified | `mockups/<surface>.md` |
+
+The `Mockup` cell is a backticked path relative to this bundle directory, or — for a `ui`
+surface — a markdown link whose text is that backticked path and whose target is the
+published page. Each mockup file holds the exact words and the exact screen the operator
+will see, so that Accept binds them instead of binding prose.
+
+When this plan touches no such surface, delete the table and write only this line:
+
+No operator-facing interactive surface because <reason>.
+
+Formats, the exhaustiveness list, the screen-mockup build rules, the lock, and the
+amendment procedure are all in one shared contract. Read it before writing a mockup, and
+do not restate it here:
+
+  "$HOME/.local/bin/sdlc-asset" cat references/operator-mockups.md
+-->
+
+## Operator experience contract
+
+<!--
+REQUIRED whenever the bundle behind this plan has approved mockups — this plan's own
+`mockups/` directory with an `approval.lock.json`, or (for a plan derived from a design)
+the design bundle's. Replace this comment with ONE table that says which of the approved
+states this plan builds, so a plan carrying one slice of a design is measured against its
+own slice rather than against the whole. When the bundle has no approved mockups,
+`operator-mockup coverage` has nothing to measure against and this section stays as-is.
+
+| Surface | States this bundle builds | States a sibling builds |
+| --- | --- | --- |
+| `mockups/fleet-queue.md` | `s04`, `s07` | `s01`–`s03` |
+| `mockups/queue-page/` | none | `a01`, `a02` |
+
+Column 1 names the surface — the mockup file's stem, the screen mockup directory's name,
+or the full path; the tool reduces a path to its key. Column 2 names the states this plan
+builds; every further column is prose the tool ignores. A column-2 cell names a state with
+an inline code span, and a span takes one of three forms:
+
+| Form | Example | Means |
+| --- | --- | --- |
+| A full state id | `` `s04-empty-result` `` | That one state. |
+| A state-id prefix | `` `s04` `` | The one state whose id starts with that prefix. Two matches is an error. |
+| A range over two spans | `` `s01`–`s03` `` | Every state from the first to the second, in inventory order, ends included. |
+
+A column-2 cell holding the bare word `none`, with no code span, means this plan builds
+none of that surface. A plan that builds every state of every surface writes the single
+word `all` in place of the whole table. A plan with no such section owns every state of
+every surface, because a design that spawns one plan has no split to declare.
+
+A task claims a state by naming it inside its own `*Verification:*` clause, with the
+token `mockup:<surface>#<state-id>` written in full — unlike a column-2 cell, the state id
+here does not resolve against the inventory, so it is never abbreviated.
+`operator-mockup coverage` reads this table and refuses a plan that leaves an owned state
+uncited.
+
+Full grammar, the citation format, and the artifact-resolution rule are one shared
+contract. Read it before writing a note, and do not restate it here:
+
+  "$HOME/.local/bin/sdlc-asset" cat references/operator-mockups.md
+-->
+
 ## Structural notes
 
 Cross-task decisions or shape choices that apply to more than one task — anything an executor should know before running any task in this plan. Per-task files reference these rather than restating them. Examples: a shared abstraction approach, a load-bearing module pin, a dispatch convention. Drop the section if there's nothing cross-cutting.
