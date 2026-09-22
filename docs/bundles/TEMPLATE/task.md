@@ -72,7 +72,7 @@ Steps are checkboxes. Each step is one concrete action with a verification. Upda
 >
 > ## Steps
 >
-> - [ ] **Step 1 — Verify every row in `../task-status.md` is `completed`.** Concrete check: `grep -E '^\| (0[0-9]|[1-9][0-9]|F[0-9]+) ' ../task-status.md | grep -vE '\|\s*completed\s*\|'` returns no rows.
+> - [ ] **Step 1 — Verify every row in `../task-status.md` is `completed`, except this closeout row.** This row stays `in_progress` until Step T3 flips it. Concrete check: `grep -E '^\| (0[0-9]|[1-9][0-9]|F[0-9]+) ' ../task-status.md | grep -vE '\|\s*completed\s*\|' | grep -vE 'task-[0-9]+-closeout\.md'` returns no rows.
 > - [ ] **Step 2 — Deviation sweep.** For every `tasks/*.md` (work-task and follow-up) in this bundle, the `## Deviations` table contains zero `open` rows and zero `workaround` rows lacking an `F<N>` pointer that is itself `completed` in `../task-status.md`. Concrete grep: `grep -hEA200 '^## Deviations' tasks/*.md | grep -E '^\|\s*D[0-9]+\s*\|.*\|\s*(open|workaround)\s*\|'` returns only `workaround` rows whose paired F-id row in `../task-status.md` is `completed`. Read each surviving `workaround` row by hand to confirm the pairing.
 > - [ ] **Step 3 — Resolve bundle-scoped symlinks.** Every bundle-scoped symlink under the project's runtime/config tree pointing into this bundle is resolved (removed if temporary; underlying file `git mv`'d to its permanent location if it must persist).
 > - [ ] **Step 4 — Secret-redaction scan over the bundle.** gitleaks is clean over the bundle: `gitleaks detect --source docs/bundles/<NNNN-slug> --no-banner` and `gitleaks detect --log-opts=--all --source docs/bundles/<NNNN-slug> --no-banner`.

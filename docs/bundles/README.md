@@ -105,7 +105,7 @@ routes deviations through `triage-deviation` without nesting, runs the mandatory
 `advisor()` call inline, fast-forward merges to the trunk, and tears down the worktree.
 Two entry points: invoke `/sdlc:exec-bundle <NNNN>` from inside Claude Code, or run
 the plugin-shipped `exec-bundle <NNNN>` shim (or `claude-schedule "<time>" --worktree
-<NNNN> -- --model opus --effort xhigh "/sdlc:exec-bundle <NNNN>"` for scheduled runs)
+<NNNN> -- --model opus --effort high "/sdlc:exec-bundle <NNNN>"` for scheduled runs)
 from a shell. The `--worktree <NNNN>` flag tells `claude-schedule` to call
 `wt-prepare` at fire time so the spawned `claude` session runs with cwd inside
 `.claude/worktrees/<NNNN-slug>`, which the orchestrator's pre-flight requires.
@@ -364,7 +364,7 @@ A bundle is **disqualified** from autonomous execution if any of the following a
 
 Bundles that pass all three checks are eligible. Eligibility is a deliberate judgment made at drafting (`/create-plan`) and ratified at acceptance (`/review-plan`). It is not a heuristic scan; it is a decision the strong-model drafter / reviewer makes once, with their reasoning recorded in the "Scope of this bundle" paragraph of `implementation-plan.md`.
 
-A project may set `autonomy_policy: autonomous`, in which case `/sdlc:exec-bundle` does not read this field at all — the criteria above still decide what the field should honestly say, regardless.
+A project may set `autonomy_policy: autonomous`, in which case this field no longer selects the execution mode — but `/sdlc:exec-bundle` still reads it, and a `false` value makes the run print one disclosure line before the first task starts. The criteria above decide what the field should honestly say under either setting.
 
 ### `derived_from_design`
 

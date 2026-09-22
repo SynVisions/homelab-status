@@ -6,11 +6,17 @@
       "plugin_version": "2.18.0",
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
+    "docs/bundles/README.md": {
+      "base": "45bd3b02314405532da9c4704e95db26a41b8324530b8897b6d2eefef9696ec3",
+      "method": "judge",
+      "plugin_version": "2.29.1",
+      "reconciled_at": "20260922T211557.26218"
+    },
     "docs/bundles/TEMPLATE/bundle.yml": {
-      "base": "00ea0acaae66faccba28b7b4d0af488b9f525ce77249d27e367d3c27bc0bfa06",
-      "method": "seed",
-      "plugin_version": "2.18.0",
-      "reconciled_at": "2026-09-19T22:17:44Z"
+      "base": "14d9ea79bdc10b4f7f14805660fd488e17eede3886f388198344ac200f488e33",
+      "method": "fast-forward",
+      "plugin_version": "2.29.1",
+      "reconciled_at": "20260922T211557.26218"
     },
     "docs/bundles/TEMPLATE/design.md": {
       "base": "960c2f29cba69e7eb8473f79649126333111852076d9769c425aff73ede7661a",
@@ -24,6 +30,18 @@
       "plugin_version": "2.18.0",
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
+    "docs/bundles/TEMPLATE/implementation-plan.md": {
+      "base": "7a766c47f2679c357891703196676b3da7429ecb2795e2608a3a7facf27c78b4",
+      "method": "judge",
+      "plugin_version": "2.29.1",
+      "reconciled_at": "20260922T211557.26218"
+    },
+    "docs/bundles/TEMPLATE/open-questions.md": {
+      "base": "559f255b35b569028b92b4a98c2da9619af9f66c947c54b98c9331a41271b49e",
+      "method": "judge",
+      "plugin_version": "2.29.1",
+      "reconciled_at": "20260922T211557.26218"
+    },
     "docs/bundles/TEMPLATE/placeholder.md": {
       "base": "cb9514e45009335ba1ab334827aa431880a4bea89ce07dcde1ae3ab604b360a7",
       "method": "seed",
@@ -36,17 +54,35 @@
       "plugin_version": "2.18.0",
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
+    "docs/bundles/TEMPLATE/task.md": {
+      "base": "f04d3c96013fb436248b548fdf3395377cf03f25bdbbecf43283dfecb2e8a4ed",
+      "method": "judge",
+      "plugin_version": "2.29.1",
+      "reconciled_at": "20260922T211557.26218"
+    },
+    "docs/bundles/TEMPLATE/worklog.md": {
+      "base": "7d66e438a578689e72c75880af34bd00837ae7e6c585000ea8b337f9ea614afd",
+      "method": "judge",
+      "plugin_version": "2.29.1",
+      "reconciled_at": "20260922T211557.26218"
+    },
     "docs/reference/README.md": {
       "base": "c72002d3525d344249cde50493cca005c3cdf1f6401df6a8fd6d7965ce1b6767",
       "method": "seed",
       "plugin_version": "2.18.0",
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
+    "docs/reference/config-settings.md": {
+      "base": "7206141edad3727eef89d73842f688e5f27f5d83789a1734aa37c0362cefcc2e",
+      "method": "judge",
+      "plugin_version": "2.29.1",
+      "reconciled_at": "20260922T211557.26218"
+    },
     "docs/reference/roadmap.md": {
-      "base": "b8e3f20e43a8ab0bd875569707f4805de86119e69cf74971ee2dc5c281d54b82",
-      "method": "keep",
-      "plugin_version": "2.27.0",
-      "reconciled_at": "2026-09-20T22:17:04Z"
+      "base": "432c0a3a268f3da45c9d5373a46d2e58fc58df0283945c87b2ed766575acfe49",
+      "method": "fast-forward",
+      "plugin_version": "2.29.1",
+      "reconciled_at": "20260922T211557.26218"
     }
   },
   "version": 1
