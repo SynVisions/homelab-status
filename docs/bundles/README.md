@@ -216,6 +216,13 @@ A report gets one of three dispositions:
 - **Decline it** — `sdlc-bug wontfix <slug> --reason "<why>"` closes it with
   a reason on record.
 
+**`sdlc-bug fix` now requires a judgment before it starts.** It refuses a
+report that carries no assessment, naming `sdlc-bug assess <slug>` as the
+command that clears it, and it refuses again on a report whose assessment
+says the tactical fix waits for a structural fix elsewhere. Both refusals
+name a command that clears them and a flag that crosses them with a reason on
+record; see `docs/runbooks/bug-intake.md` for the full procedure.
+
 A fix lands like any other change: commit the fix with a `Fixes-Bug: <slug>`
 commit trailer and merge the branch normally. The merge reads the trailer and
 marks the report fixed on the same trunk advance.

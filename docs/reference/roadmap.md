@@ -65,6 +65,13 @@ Every example below uses the bare form for readability; substitute whichever you
 
 Run `sdlc-roadmap <verb> --help` for every flag; the table above covers what an operator needs day to day, not the full argument grammar. `item`, `theme`, `worksheet`, `check`, and `apply` are covered further in § "Grooming the backlog" below, because they exist to serve one pass rather than everyday reading.
 
+A bug report's `cause` field, checked against the `## Causes` registry above,
+does not fill itself in. `sdlc-bug fix` now requires a judgment first: it
+refuses to start on a report that carries no assessment, naming
+`sdlc-bug assess <slug>` as the command that clears it, and it refuses again
+on a report whose assessment says the tactical fix waits for a structural fix.
+See `docs/runbooks/bug-intake.md` for the full gate procedure.
+
 ## Grooming the backlog
 
 One invocation dispositions the whole open backlog: every roadmap item, every
