@@ -221,7 +221,9 @@ report that carries no assessment, naming `sdlc-bug assess <slug>` as the
 command that clears it, and it refuses again on a report whose assessment
 says the tactical fix waits for a structural fix elsewhere. Both refusals
 name a command that clears them and a flag that crosses them with a reason on
-record; see `docs/runbooks/bug-intake.md` for the full procedure.
+record; see `docs/runbooks/bug-intake.md` for the full procedure. It also
+refuses a report with an operator note that no assessment answered yet, and
+sdlc-bug assess <slug> clears that refusal.
 
 A fix lands like any other change: commit the fix with a `Fixes-Bug: <slug>`
 commit trailer and merge the branch normally. The merge reads the trailer and

@@ -70,7 +70,9 @@ does not fill itself in. `sdlc-bug fix` now requires a judgment first: it
 refuses to start on a report that carries no assessment, naming
 `sdlc-bug assess <slug>` as the command that clears it, and it refuses again
 on a report whose assessment says the tactical fix waits for a structural fix.
-See `docs/runbooks/bug-intake.md` for the full gate procedure.
+It also refuses a report with an operator note that no assessment answered
+yet, and sdlc-bug assess <slug> clears that refusal. See
+`docs/runbooks/bug-intake.md` for the full gate procedure.
 
 ## Grooming the backlog
 
