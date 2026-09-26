@@ -33,6 +33,16 @@ This doc is a flat reference: every optional key, its default when absent, and w
 | `bug_stale_days` | `30` (days) | How long an open bug report (filed with `sdlc-bug file`) may go without a disposition or a landed fix before `sdlc-bug lint` flags it as stale, and the age threshold `sdlc-bug lint --prune` uses to decide which terminal (fixed or declined) reports are eligible for deletion. |
 | `codex_model_map` | unset — the plugin's shipped map applies | Replaces the model-and-effort pair for one or more Claude aliases (`sonnet`, `opus`, `haiku`) when a bundle executor or review panel runs under `--codex`. The same alias override changes both surfaces. Each alias you name must carry both a `model` and an `effort` — an override replaces the whole pair, so a half-written entry is refused rather than merged onto the shipped one. Aliases you do not name keep their shipped pair. The shipped pairs live in `plugins/sdlc/schemas/codex-model-map.json`; check what a run will actually use with `codex-executor resolve <alias>`. |
 
+## Machine-level settings
+
+These keys live in `$XDG_CONFIG_HOME/sdlc/config.json`, which is normally `~/.config/sdlc/config.json`. They do not live in `.claude-sdlc.config.json`. `/sdlc:migrate-config` does not manage them.
+
+| Key | Default when absent | Value and purpose |
+| --- | --- | --- |
+| `page_publisher` | No default; the file is absent | A string that contains an absolute executable path or a bare command name. The empty string `""` disables publishing and uses the local question-page server. |
+
+The `SDLC_PAGE_PUBLISHER` environment variable overrides the file. A non-empty value selects that publisher. An empty value disables publishing.
+
 ## Notes on reading this table
 
 - **"Default when absent" is what happens today**, on a config file that has never mentioned the key — every optional key was designed so an unmigrated or freshly-set-up project behaves exactly as if the key were explicitly set to its documented default.
