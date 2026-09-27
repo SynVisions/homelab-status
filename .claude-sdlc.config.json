@@ -16,7 +16,7 @@
   "push_policy": "auto",
   "question_gates": "off",
   "review_rework_authority": "owns",
-  "schema_version": 47,
+  "schema_version": 48,
   "surface_coordination": "enforce",
   "trunk_self_heal": "persist",
   "autonomy_policy": "autonomous",
