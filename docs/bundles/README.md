@@ -480,19 +480,6 @@ Valid disposition classes:
 
 **Review panel tiering.** The `review_panel_tiering` config key controls whether the review persona panels are resolved against a rubric, so that a reviewer whose lens has no target in the artifact is skipped (`on`), or whether every panel always runs its full roster (`off`). It governs **both** review phases: `/review-plan` and `/review-design` alike. **Absent from config ⇒ `on` at runtime** — the rubric runs by default; an explicit `off` is unchanged from pre-rubric behavior, where every panel always runs its full roster with no classifier and no provenance record. When `on`, the `plan-risk-profile` classifier reads the artifact and `panel-resolve` applies the rubric against a non-reducible floor of four reviewers per phase that a destructive or unrecognized artifact grows further, up to the whole roster on a degraded resolve, and every skip is recorded with a reason code in the bundle's `panel-provenance.md`. The companion key `review_panel_overrides` lets you force a named reviewer always-on or always-off for this repository. See `plugins/sdlc/references/review-personas.md` § "Persona-panel dispatch contract" for the full contract. <!-- asset-path-ok -->
 
-### `pipeline_policy`
-
-An **optional scalar** field that controls how the Flow Conductor handles acceptance gates for this bundle. Valid values:
-
-- `stop` (default when absent) — the Conductor surfaces every acceptance gate (plan-acceptance, design-acceptance) and waits for an explicit keypress. Absent ⇒ byte-identical to today's stop-at-every-gate behavior.
-- `auto` — the Conductor auto-advances an eligible `plan-acceptance` gate when the open-question floor is clear and no blocking finding is present.
-
-**Flow-Conductor-only.** This field is read exclusively by `/sdlc:flow`'s Conductor logic (`bin/flow-gate-policy`). It is inert for `/exec-task`, `/review-plan`, `/exec-bundle`, and every other skill.
-
-**Absent ⇒ stop.** A bundle with no `pipeline_policy:` declaration behaves byte-identically to `pipeline_policy: stop` — no existing bundle is affected by the field's introduction.
-
-Full contract — eligible-set, structural always-stop floor, fail-closed semantics — in the plugin's `references/pipeline-gates.md`.
-
 ## Persistent vs. bundle-scoped files
 
 - **Persistent project artifacts** (things the project should durably keep): live in their natural location within the repo.
