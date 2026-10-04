@@ -13,10 +13,10 @@
       "reconciled_at": "20260927T230114.89466"
     },
     "docs/bundles/TEMPLATE/bundle.yml": {
-      "base": "5a88675386b9d565d204106173567f90f641e8b49964f860224168819a818a09",
+      "base": "c4657eb531dcfa8dcd00ed71481bfbf2a208c2d01388edcb9e7c169bcd43a424",
       "method": "fast-forward",
-      "plugin_version": "3.0.0",
-      "reconciled_at": "20260927T230114.89466"
+      "plugin_version": "3.3.0",
+      "reconciled_at": "20261004T174611.34925"
     },
     "docs/bundles/TEMPLATE/design.md": {
       "base": "960c2f29cba69e7eb8473f79649126333111852076d9769c425aff73ede7661a",
@@ -79,10 +79,10 @@
       "reconciled_at": "20260927T230114.89466"
     },
     "docs/reference/roadmap.md": {
-      "base": "67f47186f881bc2f367b6977ffa04a2b81c8bea38a9e79c76a48d17408653a6f",
+      "base": "68a6604f4f320bd32b2b3e620d4557dede797559e80f49d1f033d872eeee807b",
       "method": "fast-forward",
-      "plugin_version": "2.38.0",
-      "reconciled_at": "20260927T165550.82425"
+      "plugin_version": "3.3.0",
+      "reconciled_at": "20261004T174611.34925"
     }
   },
   "version": 1

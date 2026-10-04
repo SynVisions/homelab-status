@@ -76,6 +76,87 @@ It also refuses a report with an operator note that no assessment answered
 yet, and sdlc-bug assess <slug> clears that refusal. See
 `docs/runbooks/bug-intake.md` for the full gate procedure.
 
+## The north star and the grooming rules
+
+The north star in `docs/north-star.md` states this repository's direction, tenets, and work that it does not do.
+`docs/north-star-changelog.md` records changes and retired anchors in a `Retired` table column.
+The statement has anchor `north-star`. Tenets use `T<N>`. Work that the repository does not do uses `N<N>`.
+An `@docs/north-star.md` line in `CLAUDE.md` imports the document into the project's instructions.
+The interview command that creates the first north star comes in a later release.
+Until then, you can write the document by hand.
+
+```bash
+sdlc-roadmap north-star show
+sdlc-roadmap north-star show --format json
+sdlc-roadmap north-star stamp
+```
+
+`show` reads the current checkout and reports an absent document without a failure.
+`stamp` commits today's UTC date as `reviewed` on the trunk.
+It refuses an absent document and does not create one.
+The north star's `review-every` period defaults to 90 days.
+
+### Read and change a rule
+
+The optional `## Grooming rules` section in `docs/roadmap.md` holds a fenced YAML list.
+Each rule records a condition, a result, and the decision that supports it:
+
+```yaml
+- id: r1
+  when: work removes a repeated defect
+  then: P1
+  source: operator
+  said: 2026-10-03
+```
+
+`when` is text for the agent to judge. `then` is `P0`, `P1`, `P2`, `P3`, `hold`, or `not-done`.
+`source` names `operator` or comma-joined north star anchors.
+A `not-done` result requires only `N<N>` source anchors.
+A rule is live when it has no `removed` key and its source anchors still exist.
+Without a north star, only a rule with `source: operator` can be live.
+Earlier rows take precedence over later rows.
+
+```bash
+sdlc-roadmap rule add --when "work removes a repeated defect" --then P1 --source operator
+sdlc-roadmap rule move r1 --to 1
+sdlc-roadmap rule replace r1 --when "work removes a repeated defect" --then P0 --source operator
+sdlc-roadmap rule remove r2
+```
+
+Each command commits on the trunk from any checkout.
+`add` allocates a new identifier and defaults to the last position; `--at <N>` selects another position.
+`move --to <N>` counts rows without a `removed` key, starting at 1.
+`remove` adds a removal date and keeps the row.
+`replace` marks the old row as removed and inserts a new identifier beside it.
+A rule never changes its meaning under the same identifier.
+`add` and `replace` accept `--said <YYYY-MM-DD>` and `--note "<text>"`.
+
+A rule placed above other rules clears their decisions in the same commit.
+The command clears `priority_by` on matching items and trunk bundle manifests, but keeps their priority values.
+The next pass must decide their basis again. Your own decisions stay in place.
+The existing grooming skill does not yet use these records; its update comes in a later release.
+
+### Record a priority and select the order
+
+`sdlc-roadmap set <target> priority <band>` now records `priority_by: operator`: the value is yours.
+`sdlc-roadmap check` refuses a grooming proposal that changes such a priority.
+`item set <slug> priority <band>` records the same basis for an item.
+To record a rule's decision instead, use `sdlc-roadmap set <target> priority <band> --by <rule>`.
+The rule must be live, and its `then` must equal the band.
+For an item, use `item set <slug> priority_by <rule>` after its priority matches the rule.
+
+The header key `rank-by` selects `themes` (the default) or `rules`.
+Rules mode ignores theme horizons and states; held and dropped nodes keep their separate bands.
+At the same effective band and priority, your decisions precede rule decisions, then undecided nodes.
+Rule decisions follow rule order. A removed rule or a missing source makes its decision undecided.
+A block that does not parse uses theme order. `list`, `next`, and `why` print this fallback line:
+
+```text
+sdlc-roadmap: rank-by: rules is not in effect: the grooming rules block does not parse; ranking by themes (see sdlc-roadmap lint)
+```
+
+Run `sdlc-roadmap lint` to see invalid rules, missing anchors, retired-anchor reuse, or an invalid `rank-by` value.
+
 ## Grooming the backlog
 
 One invocation dispositions the whole open backlog: every roadmap item, every
