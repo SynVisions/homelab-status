@@ -230,6 +230,64 @@ silently applying against stale state; re-running the worksheet and
 re-grounding the header costs one extra question, never a hand edit to a
 digest.
 
+#### Proposals with a basis
+
+A proposal enters basis mode through `answers`, `north_star`, `rechecked`,
+a change with `basis`, or a `rule:` or `header:` target.
+Every change in that mode needs a `basis`.
+The `changes` list can be empty when the proposal carries other operations.
+Keep the worksheet's `blobs` entries for `docs/roadmap.md` and `docs/north-star.md`.
+The check requires both entries, including `absent` for a missing north star.
+
+| Basis | Permitted changes |
+| --- | --- |
+| `rule:<id>` | Set `priority` to the named rule's band. Set `theme` when `rank-by` is `themes`. A `not-done` rule permits a bug closure or an item's `state: dropped`; the reason names a source anchor. |
+| `answer:<n>` | Make a change that the recorded operator answer permits. This basis is required for rules, the rank header, and the north star. |
+| `housekeeping` | Remove shipped, redundant, or orphan item rows. Set only `recommended_lifecycle` on an item. Remove entries from a cause's `symptoms` list. |
+| `verdict` | Set only a bug's `cause` and `tactical_fix`, or close it with `wontfix`. An assessment or closure entry must name that report. |
+| `class` | Add, set, or remove a cause. Add its item node. Set only a bug's `cause` and `tactical_fix`. |
+
+The tool derives `priority_by` from a priority change's basis.
+Do not put `priority_by` in the field map of a basis-mode change.
+An operator priority decision needs an `answer:` basis for another priority or close change.
+Basis mode refuses `guidance: "stub"`.
+
+Two more targets record the rules and the rank mode:
+
+| Target | Operations and fields |
+| --- | --- |
+| `rule:r<N>` | `add`, `remove`, `replace`, or `move`. An `add` or `replace` supplies `when`, `then`, and `source` in `fields`. A `replace` names the new identifier in `replacement`. A `move` supplies a positive integer `position`; an `add` can also supply it. |
+| `header:rank-by` | `set` with `fields: {"value": "rules"}` or `fields: {"value": "themes"}`. |
+
+The tool assigns each added rule the next identifier.
+A proposal must name that identifier.
+The answer's date supplies the rule's `said` date.
+
+The top-level keys record operator answers and guidance changes:
+
+| Key | Value |
+| --- | --- |
+| `answers` | A list, which can be empty. Each entry has a positive integer `n`, `question`, `choice`, and a `date` in `YYYY-MM-DD` format. Optional `text` holds the free-form answer. Answer numbers must be unique. |
+| `north_star` | An object with `file`, `summary`, and `basis: "answer:<n>"`. Optional `import` defaults to `false`. The file path is relative to the proposal's directory. |
+| `rechecked` | A list of `bundle:<id>`, `bug:<slug>`, or `item:<slug>` targets. These decisions remain valid when the proposal overtakes their rules. |
+
+The north star write lands the checked document and one change log row.
+The row records the summary, retired anchors, and the answer that the basis names.
+With `import: true`, the same commit adds `@docs/north-star.md` to `CLAUDE.md` when needed.
+Rules and node changes land in that commit too.
+The apply compares both guidance blobs again under the trunk lock.
+A changed blob causes exit 4 and no write.
+
+A valid basis-mode proposal needs no acceptance answer or receipt.
+After a successful check, `check` prints one gate line:
+
+```
+sdlc-roadmap: check: gate: none
+```
+
+A legacy proposal uses the grammar above and keeps its acceptance gate.
+Its successful check prints `sdlc-roadmap: check: gate: accept`.
+
 ### Two things worth knowing before your first pass
 
 **Write your own grooming guidance.** The `## Grooming guidance` section on
