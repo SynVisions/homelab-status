@@ -82,8 +82,8 @@ The north star in `docs/north-star.md` states this repository's direction, tenet
 `docs/north-star-changelog.md` records changes and retired anchors in a `Retired` table column.
 The statement has anchor `north-star`. Tenets use `T<N>`. Work that the repository does not do uses `N<N>`.
 An `@docs/north-star.md` line in `CLAUDE.md` imports the document into the project's instructions.
-The interview command that creates the first north star comes in a later release.
-Until then, you can write the document by hand.
+Run `/sdlc:north-star` to write or refresh the north star.
+A hand edit stays valid.
 
 ```bash
 sdlc-roadmap north-star show
@@ -134,7 +134,7 @@ A rule never changes its meaning under the same identifier.
 A rule placed above other rules clears their decisions in the same commit.
 The command clears `priority_by` on matching items and trunk bundle manifests, but keeps their priority values.
 The next pass must decide their basis again. Your own decisions stay in place.
-The existing grooming skill does not yet use these records; its update comes in a later release.
+The grooming pass uses these rules to decide priorities.
 
 ### Record a priority and select the order
 
@@ -159,20 +159,21 @@ Run `sdlc-roadmap lint` to see invalid rules, missing anchors, retired-anchor re
 
 ## Grooming the backlog
 
-One invocation dispositions the whole open backlog: every roadmap item, every
-bundle missing a `theme` or a `priority`, and every open bug report, all in one
-pass. Run it as `/sdlc:groom-roadmap`. It reads the backlog, reasons about it,
-renders one page for you to review, asks exactly one question, and — on your
-answer — lands the result as one commit.
+Run `/sdlc:north-star` first when the repository has no grooming rules.
+The interview asks about five rounds of questions, with one page for each round.
+It saves the north star and the rules in one commit after your confirmation.
+The save report gives the undo command, `git revert <sha>`.
 
-The question offers four answers:
+Run `/sdlc:groom-roadmap` to apply those rules to the open backlog.
+It sets each priority from a rule.
+It asks one round of four questions at most about items that no rule decides.
+It lands one commit with no accept page.
+Its short report shows the result and the undo command, `git revert <sha>`.
 
-| Answer | What it does |
-| --- | --- |
-| Apply all | Lands the proposal exactly as rendered. |
-| Apply with my edits | You describe changes in free text; the pass folds them in, prints what changed, and lands the result. |
-| I will edit the file | Nothing lands. You get the proposal's path to edit by hand and a command to re-enter the pass with it. |
-| Discard | Nothing lands. Nothing changes. |
+`sdlc-roadmap set <NNNN|slug> priority <band>` records the value as your decision.
+No later pass changes that priority without your answer.
+Use `--unattended` on either skill when no operator can answer.
+The interview does not start; the grooming pass writes only decided changes and reports what waits.
 
 **What the pass does not do.** It never creates a bundle, never starts work on
 one, and never pushes. A landed groom is a trunk commit like any other —
@@ -290,16 +291,12 @@ Its successful check prints `sdlc-roadmap: check: gate: accept`.
 
 ### Two things worth knowing before your first pass
 
-**Write your own grooming guidance.** The `## Grooming guidance` section on
-`docs/roadmap.md` is the only repository-specific judgment a grooming pass
-reads, and it ships pre-filled with generic, illustrative rules. The tool
-checks only that the section is present, never that its content has been
-edited — so an unedited stub steers every pass silently, and nothing reports
-that it happened. Replace the stub with your own rules before you rely on the
-pass's judgment.
+**Run the interview first.** `/sdlc:north-star` writes the north star and the rules that the pass uses.
+With no rules, the pass makes housekeeping changes only; it changes no priority.
 
 **The worksheet has a node cap.** `worksheet` refuses to emit a selection
-above 120 nodes. A backlog larger than that must be groomed in several
+above 120 nodes. Each pass decides the first 120 items in ranked order.
+A backlog larger than that must be groomed in several
 narrower passes — by theme, or with `--limit` in ranked order — and a
 `review_stamp` (which the proposal can only set on a full-scope pass) stays
 out of reach until enough theme passes bring the whole backlog under the cap.
