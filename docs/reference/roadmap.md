@@ -246,7 +246,7 @@ The check requires both entries, including `absent` for a missing north star.
 | `answer:<n>` | Make a change that the recorded operator answer permits. This basis is required for rules, the rank header, and the north star. |
 | `housekeeping` | Remove shipped, redundant, or orphan item rows. Set only `recommended_lifecycle` on an item. Remove entries from a cause's `symptoms` list. |
 | `verdict` | Set only a bug's `cause` and `tactical_fix`, or close it with `wontfix`. An assessment or closure entry must name that report. |
-| `class` | Add, set, or remove a cause. Add its item node. Set only a bug's `cause` and `tactical_fix`. |
+| `class` | Add a cause with its open rework node, merge causes into a class, or set or remove a cause. Add its item node. Set only a bug's `cause` and `tactical_fix`. |
 
 The tool derives `priority_by` from a priority change's basis.
 Do not put `priority_by` in the field map of a basis-mode change.
