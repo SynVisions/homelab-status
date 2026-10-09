@@ -86,9 +86,17 @@ Steps are checkboxes. Each step is one concrete action with a verification. Upda
 > - [ ] **Step T1 — Mandatory `advisor()` call.** Before flipping `implementation_status: completed`, invoke the advisor and embed its verdict in the closeout commit message. The advisor sees the full conversation (every deviation, every triage outcome, every follow-up's resolution) and probes for strategic gaps the grep can't catch (e.g. success criteria not actually met, deviations that taken together amount to scope failure). If `advisor()` returns no usable verdict (empty / rate-limited / timeout / unparseable), the **closeout skill section governs** — `/exec-task` § "Bundle closeout — mandatory `advisor()` call" and `/exec-bundle` § "Closeout phase 2" carry the retry-once-then-record-`gate degraded`-line procedure; this body step does not restate it.
 > - [ ] **Step T2 — Flip `implementation_status: active → completed`** in `../bundle.yml` via `bundle-manifest set <bundle-dir> implementation_status completed`.
 > - [ ] **Step T3 — Flip the closeout row in `../task-status.md` to `completed`** via `bundle-task status <bundle-dir> NN completed`.
-> - [ ] **Step T4 — `bundle-merge --teardown`** (run from inside the worktree). The helper rebases, atomically advances `main` via `git update-ref` CAS, removes the worktree, and deletes the branch — all under the same flock. Do not push `origin main` from the closeout — the user pushes whenever they want, separately.
-> - [ ] **Step T5 — `ExitWorktree`** to re-anchor the harness session out of the now-deleted worktree path. (`bundle-merge --teardown` already removed the worktree and deleted the branch.)
-> - [ ] **Step T6 — Post-teardown verification.** From the primary checkout (post-`ExitWorktree`), confirm `bundle-merge --teardown` actually cleaned up state:
+> - [ ] **Step T4 — `sdlc-teardown`** (run from inside the worktree):
+>
+>       ```bash
+>       "$HOME/.local/bin/sdlc-asset" exec bin/sdlc-teardown
+>       ```
+>
+>       The helper runs `bundle-merge --teardown`, or the repository's `closeout_merge_command`.
+>       It prints `LANDED`, `ASK`, or `PRESERVED`; follow `closeout-cwd-teardown.md` before the next step.
+>       On `LANDED`, move the shell to the printed path as the immediate next Bash call.
+> - [ ] **Step T5 — `ExitWorktree`** to re-anchor the harness session out of the now-deleted worktree path. (`sdlc-teardown` reported that the merge landed; complete any cleanup that its warning lines require.)
+> - [ ] **Step T6 — Post-teardown verification.** From the primary checkout (post-`ExitWorktree`), confirm `sdlc-teardown` actually cleaned up state:
 >
 >       ```bash
 >       test ! -e "<worktrees_dir>/<NNNN>-<slug>"      # dir absent
