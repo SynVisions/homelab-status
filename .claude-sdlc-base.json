@@ -79,10 +79,10 @@
       "reconciled_at": "20261009T200314.22316"
     },
     "docs/reference/roadmap.md": {
-      "base": "67b801fb6cb7473a0aed2d886aa32c8fcf233b8eb9c2822a835fb1a7425699ba",
+      "base": "76622cad8d7465fde1c5dc9786f574890f15af015f618bb011d4c4adbb3f56b0",
       "method": "fast-forward",
-      "plugin_version": "3.12.0",
-      "reconciled_at": "20261006T035146.5949"
+      "plugin_version": "3.17.0",
+      "reconciled_at": "20261010T210713.61928"
     }
   },
   "version": 1
