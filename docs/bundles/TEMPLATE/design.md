@@ -29,6 +29,26 @@ acceptance (bin/validate-digest). A genuinely compromise-free design uses the on
 human-facing surface, add the operator-experience delta as one bullet (surface / today → after / regret).
 -->
 
+## Rules this work adds
+
+<!--
+List each rule that this work adds or changes. Use these six columns:
+# | Rule | Kind | Where | Source | Basis.
+# is the row number. Rule states who does what and when.
+Where names the artifact section that states the rule.
+Basis gives evidence for the source.
+Kind is refusal, gate, limit, wait, prompt, or default.
+Source is operator, code, or agent.
+For operator, use Q<N>, prompt, or "<text>" (<repository path>) as the basis.
+In a plan, D-Q<N> names a question in the design's open-questions file.
+A question needs User Feedback. A prompt must not be a placeholder.
+A quotation comes from User Feedback, a strategy Decision, or docs/north-star.md.
+For code, use a repository path with an optional :<line> as the basis.
+For agent, state why the agent chose the rule.
+Escape a literal pipe in a cell as \|.
+If this work adds no rule, write: No new rule because <reason>.
+-->
+
 ## Goals
 
 - One bullet per goal. Each goal is something the design must achieve.
