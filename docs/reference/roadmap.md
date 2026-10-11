@@ -273,7 +273,8 @@ The top-level keys record operator answers and guidance changes:
 | Key | Value |
 | --- | --- |
 | `answers` | A list, which can be empty. Each entry has a positive integer `n`, `question`, `choice`, and a `date` in `YYYY-MM-DD` format. Optional `text` holds the free-form answer. Answer numbers must be unique. |
-| `north_star` | An object with `file`, `summary`, and `basis: "answer:<n>"`. Optional `import` defaults to `false`. The file path is relative to the proposal's directory. |
+| `north_star` | An object with `file`, `summary`, and `basis: "answer:<n>"`. Optional `import` defaults to `false`. Optional `keep_anchors` defaults to `false`; when `true`, `check` refuses a draft that drops an anchor of the trunk's north star or changes its `reviewed:` date. The file path is relative to the proposal's directory. |
+| `documents` | A list of objects with `path`, `file`, and `basis: "answer:<n>"`. Each writes a strategy record, a file at `docs/strategy/<date>.md`, in the same commit. A record is create-only: `check` refuses a `path` that already exists on the trunk. The `file` path is relative to the proposal's directory. A proposal with `documents` can carry an empty `changes` list. |
 | `rechecked` | A list of `bundle:<id>`, `bug:<slug>`, or `item:<slug>` targets. These decisions remain valid when the proposal overtakes their rules. |
 
 The north star write lands the checked document and one change log row.
@@ -304,6 +305,31 @@ A backlog larger than that must be groomed in several
 narrower passes — by theme, or with `--limit` in ranked order — and a
 `review_stamp` (which the proposal can only set on a full-scope pass) stays
 out of reach until enough theme passes bring the whole backlog under the cap.
+
+## The strategy sweep
+
+Run `/sdlc:strategy-sweep` about once a quarter, and after a north-star refresh.
+It reads the completed and open work against your north star, asks you to confirm that read, and pitches a few large ideas that move it.
+Each accepted idea lands as a roadmap item in the `idea` state with a next step, and no work starts until you run that step.
+It needs a north star, so run `/sdlc:north-star` first when the repository has none.
+
+One commit holds the sweep result: a record at `docs/strategy/<date>.md`, the accepted items, and any north star, rule, or theme change that you confirmed.
+The record carries the assessment, each pitch with your decision, and your answers.
+The dashboard's Docs tab shows it under `strategy/`.
+Undo a landed sweep with `git revert <sha>` on the trunk checkout.
+
+Print the pitch of an accepted item with `sdlc-strategy pitch <slug>`.
+`/sdlc:create-design <slug>` and `/sdlc:create-plan <slug>` start from that pitch.
+The sweep saves through `sdlc-roadmap apply` with the `documents` key and `keep_anchors: true` on its north star change, so a sweep can reword the north star but cannot retire an anchor; only `/sdlc:north-star` retires one.
+The record entry of its proposal looks like this:
+
+```json
+"documents": [
+  {"path": "docs/strategy/2026-11-01.md", "file": "record.md", "basis": "answer:1"}
+]
+```
+
+A save that waits on a held lock keeps its proposal, and `/sdlc:strategy-sweep --apply <path>` lands it later.
 
 ## Two rules that are not guessable
 
