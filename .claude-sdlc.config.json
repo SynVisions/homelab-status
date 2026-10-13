@@ -15,9 +15,10 @@
   "premise_gate": "advisory",
   "push_policy": "auto",
   "question_gates": "off",
-  "schema_version": 49,
+  "schema_version": 50,
   "surface_coordination": "enforce",
   "trunk_self_heal": "persist",
   "autonomy_policy": "autonomous",
-  "roadmap_offer": "create"
+  "roadmap_offer": "create",
+  "run_brief": "enforce"
 }
