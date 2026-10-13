@@ -109,7 +109,7 @@ Each rule records a condition, a result, and the decision that supports it:
   said: 2026-10-03
 ```
 
-`when` is text for the agent to judge. `then` is `P0`, `P1`, `P2`, `P3`, `hold`, or `not-done`.
+`when` is text for the agent to judge. A rule can split `when` into two optional keys: `facts`, one plain line that a tool decides from the record of a node, and `judgment`, the part that no fact decides. A rule with neither key counts as all judgment. `then` is `P0`, `P1`, `P2`, `P3`, `hold`, or `not-done`.
 `source` names `operator` or comma-joined north star anchors.
 A `not-done` result requires only `N<N>` source anchors.
 A rule is live when it has no `removed` key and its source anchors still exist.
@@ -121,6 +121,7 @@ sdlc-roadmap rule add --when "work removes a repeated defect" --then P1 --source
 sdlc-roadmap rule move r1 --to 1
 sdlc-roadmap rule replace r1 --when "work removes a repeated defect" --then P0 --source operator
 sdlc-roadmap rule remove r2
+sdlc-roadmap rule split r1 [--facts <line>] [--judgment <line>]
 ```
 
 Each command commits on the trunk from any checkout.
@@ -128,8 +129,9 @@ Each command commits on the trunk from any checkout.
 `move --to <N>` counts rows without a `removed` key, starting at 1.
 `remove` adds a removal date and keeps the row.
 `replace` marks the old row as removed and inserts a new identifier beside it.
-A rule never changes its meaning under the same identifier.
-`add` and `replace` accept `--said <YYYY-MM-DD>` and `--note "<text>"`.
+`when` and `then` never change under the same identifier; `facts` and `judgment` may change.
+`add` and `replace` accept `--said <YYYY-MM-DD>`, `--note "<text>"`, `--facts <line>`, and `--judgment <line>`.
+`split` sets or clears the `facts` and `judgment` of a live rule in place; an empty value clears a key.
 
 A rule placed above other rules clears their decisions in the same commit.
 The command clears `priority_by` on matching items and trunk bundle manifests, but keeps their priority values.
@@ -261,7 +263,7 @@ Two more targets record the rules and the rank mode:
 
 | Target | Operations and fields |
 | --- | --- |
-| `rule:r<N>` | `add`, `remove`, `replace`, or `move`. An `add` or `replace` supplies `when`, `then`, and `source` in `fields`. A `replace` names the new identifier in `replacement`. A `move` supplies a positive integer `position`; an `add` can also supply it. |
+| `rule:r<N>` | `add`, `remove`, `replace`, `move`, or `set`. An `add` or `replace` supplies `when`, `then`, and `source` in `fields`. A `set` supplies `facts`, `judgment`, or both in `fields` and needs an answer basis. A `replace` names the new identifier in `replacement`. A `move` supplies a positive integer `position`; an `add` can also supply it. |
 | `header:rank-by` | `set` with `fields: {"value": "rules"}` or `fields: {"value": "themes"}`. |
 
 The tool assigns each added rule the next identifier.
