@@ -47,6 +47,9 @@ Every example below uses the bare form for readability; substitute whichever you
 
 | Verb | What it does | Typical invocation | What the output means |
 | --- | --- | --- | --- |
+| `arrive run` | Ranks eligible new work through the rules and a bounded model call. | `sdlc-roadmap arrive run` | The pass result; an absent setting stays off until dashboard support ships. |
+| `arrive status` | Reads the arrival state, spend, alarms, placements, and refusal reasons. | `sdlc-roadmap arrive status` | Placement IDs identify changes that the operator can revert. |
+| `arrive revert` | Restores one placement's previous value and basis. | `sdlc-roadmap arrive revert <id>` | The restore commit, or a refusal when a later decision changed the field. |
 | `next` | Prints the first few nodes in ranked order — bundles and roadmap items together, one list. | `sdlc-roadmap next` (add `-n <count>`; default 5) | Each line is one node: its bundle number or item slug, its band and priority, its status (`ready`, `blocked by <target>`, `cycle`, or `waits for <node>` for a bug report whose tactical fix is deliberately held for that node's structural fix), its slug, and, for a blocked node, what is blocking it. |
 | `list` | Prints every node in ranked order. | `sdlc-roadmap list` (`--ready` to drop a blocked, cycled, or waiting node; `-n <count>` to cap the list) | Same line shape as `next`, for the whole backlog rather than the first few. |
 | `why` | Explains one node's position. | `sdlc-roadmap why <NNNN\|slug>` | Its own band and priority, its effective band and priority after inheriting from what it blocks, what raised it if anything did, its critical-path depth, and — unless it is ready — what blocks it, that it sits in a dependency cycle, or, for a waiting bug report, the node it waits for, the cause it names, and that node's own state. |
