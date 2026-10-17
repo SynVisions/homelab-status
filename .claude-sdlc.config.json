@@ -15,7 +15,7 @@
   "premise_gate": "advisory",
   "push_policy": "auto",
   "question_gates": "off",
-  "schema_version": 52,
+  "schema_version": 53,
   "surface_coordination": "enforce",
   "trunk_self_heal": "persist",
   "autonomy_policy": "autonomous",
