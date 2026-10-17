@@ -146,6 +146,7 @@ files are required.
 | Bucket | Description |
 |--------|-------------|
 | `pending-fix` | A `placeholder.md` exists and `recommended_lifecycle` is `fix` — a filed bug report waiting to be picked up with `sdlc-bug fix <slug>`. |
+| `pending-change` | A change lifecycle bundle has no plan state and has `placeholder.md` or `change.md`. Run `/sdlc:change <slug>`. |
 | `pending-design-creation` | A `placeholder.md` exists, no `design.md` or `implementation-plan.md` has been drafted yet, and `recommended_lifecycle` is not `plan-only`; the bundle is waiting for a fresh session to pick it up via `/sdlc:create-design`. |
 | `umbrella-child-stub` | A child bundle created by `bundle-merge --umbrella` whose own `implementation-plan.md` has not been drafted yet (`implementation_status: none`). |
 | `placeholder-only` | Legacy. Current plugin versions never emit this bucket — a placeholder is now bucketed by its `recommended_lifecycle` as `pending-design-creation` or `pending-plan-creation`. Listed because a payload from an older plugin can still carry it. |
@@ -211,8 +212,9 @@ A report gets one of three dispositions:
 - **Fix it** — `sdlc-bug fix <slug>` creates a `fix/<slug>` branch and its
   worktree for the fix itself.
 - **Hand it to the plan lifecycle** — `sdlc-bug bundle <slug> --lifecycle
-  plan-only` (or `--lifecycle design+plan`) turns it into an ordinary draft
-  bundle that `/sdlc:create-plan` or `/sdlc:create-design` picks up.
+  plan-only` (or `--lifecycle design+plan`) creates a draft bundle for
+  `/sdlc:create-plan` or `/sdlc:create-design`. Use `--lifecycle change` for a
+  change that `/sdlc:change` picks up.
 - **Decline it** — `sdlc-bug wontfix <slug> --reason "<why>"` closes it with
   a reason on record.
 

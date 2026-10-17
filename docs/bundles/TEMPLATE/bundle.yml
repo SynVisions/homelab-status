@@ -7,7 +7,7 @@ autonomous_eligible: false           # false → supervised; true → autonomous
 # but /sdlc:exec-bundle still reads it and a false value makes the run print one disclosure line
 # derived_from_design:                 # NNNN of the design's bundle when this plan derives from a design in a different bundle (umbrella child)
 # derived_from_graduation:             # NNNN of the originating bundle when this bundle was graduated from a deviation
-# recommended_lifecycle:               # design+plan | plan-only — hint for a graduated/placeholder bundle's next phase (not a gate)
+# recommended_lifecycle:               # design+plan | plan-only | change — change selects the change kind of the accept gate; see references/sizing-ladder.md
 # theme:                               # optional: a theme slug from this repository's docs/roadmap.md; an umbrella child with no theme takes its parent's theme when the ranking runs; `sdlc-roadmap set` writes this field and this `#` line stays in place after a write — see plugins/sdlc/references/roadmap.md
 # priority:                            # optional: P0 | P1 | P2 | P3 | hold; an absent value sorts after P3, and hold parks the bundle at the bottom without a lifecycle change; `sdlc-roadmap set` writes this field and this `#` line stays in place after a write — see plugins/sdlc/references/roadmap.md
 # priority_by:                         # optional: r<N> | operator; `sdlc-roadmap set` writes operator; a grooming pass writes a rule; this `#` line stays in place after a write

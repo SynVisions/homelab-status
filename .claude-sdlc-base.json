@@ -7,16 +7,16 @@
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
     "docs/bundles/README.md": {
-      "base": "1224b8c45582ca7a8d3b967b1c9368d970f79168259e3ab2bfdafde38441262b",
+      "base": "690fd3cbf2919151730deaae77eed45a468ec52a30bee1c5c09205940ca37b35",
       "method": "merge",
-      "plugin_version": "3.0.0",
-      "reconciled_at": "20260927T230114.89466"
+      "plugin_version": "3.33.0",
+      "reconciled_at": "20261017T235945.86794"
     },
     "docs/bundles/TEMPLATE/bundle.yml": {
-      "base": "c4657eb531dcfa8dcd00ed71481bfbf2a208c2d01388edcb9e7c169bcd43a424",
+      "base": "05b53f82b8443ba94c0684b1c89a3bb0e2da1904ae719cfba14920a4d8c189c9",
       "method": "fast-forward",
-      "plugin_version": "3.3.0",
-      "reconciled_at": "20261004T174611.34925"
+      "plugin_version": "3.33.0",
+      "reconciled_at": "20261017T235945.86794"
     },
     "docs/bundles/TEMPLATE/design.md": {
       "base": "960c2f29cba69e7eb8473f79649126333111852076d9769c425aff73ede7661a",
@@ -43,10 +43,10 @@
       "reconciled_at": "20260922T211557.26218"
     },
     "docs/bundles/TEMPLATE/placeholder.md": {
-      "base": "cb9514e45009335ba1ab334827aa431880a4bea89ce07dcde1ae3ab604b360a7",
-      "method": "seed",
-      "plugin_version": "2.18.0",
-      "reconciled_at": "2026-09-19T22:17:44Z"
+      "base": "764c42238ea09a2cddde828608799442e76b7a74d37f0db4172886a5d07bcb54",
+      "method": "fast-forward",
+      "plugin_version": "3.33.0",
+      "reconciled_at": "20261017T235945.86794"
     },
     "docs/bundles/TEMPLATE/task-status.md": {
       "base": "60aaa978e7c35edd219c0e95eb7c1eef0f25d62a6b4cd3735e479c1feb1749ab",
@@ -79,10 +79,10 @@
       "reconciled_at": "20261015T164336.36544"
     },
     "docs/reference/roadmap.md": {
-      "base": "6947ee634a03089edcb0ec3d94ed1586670f750e4c3cf35d385e9525ceef2a8f",
+      "base": "020dac06bbdce9b1ab6e09b5ba13f81cd3ab7f7791cc54fd875cc1d4ee13168a",
       "method": "fast-forward",
-      "plugin_version": "3.26.0",
-      "reconciled_at": "20261013T231830.97331"
+      "plugin_version": "3.33.0",
+      "reconciled_at": "20261017T235945.86794"
     }
   },
   "version": 1

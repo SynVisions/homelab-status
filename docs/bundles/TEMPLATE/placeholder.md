@@ -8,10 +8,10 @@
 > handoff narrative. A **placeholder bundle** is simply a directory with a
 > `bundle.yml` and no `design.md`/`implementation-plan.md` yet; identity
 > (`slug`, `number`) and the next-phase hint (`recommended_lifecycle`:
-> `design+plan` | `plan-only`) live in that `bundle.yml`, not here. Fill every
+> `design+plan` | `plan-only` | `change`) live in that `bundle.yml`, not here. Fill every
 > section below from your current working context while you still have it. A
-> fresh session picks this up with `/sdlc:create-design <slug>` or
-> `/sdlc:create-plan <slug>`.
+> fresh session picks this up with `/sdlc:create-design <slug>`,
+> `/sdlc:create-plan <slug>`, or `/sdlc:change <slug>`.
 >
 > Do NOT paste secrets — credentials, API keys, tokens — into any section.
 > This file is committed to a branch.
@@ -43,8 +43,9 @@
 
 ## Suggested scope & next phase
 
-> Design or plan, and why (mirror the bundle's `bundle.yml` `recommended_lifecycle`). Sketch
-> a rough scope. If a design phase is unnecessary, say why.
+> Choose `design+plan`, `plan-only`, or `change`. Explain the choice.
+> Match `recommended_lifecycle` in `bundle.yml`. State the scope.
+> If a design phase is unnecessary, say why.
 
 ## Open questions for the fresh session
 
