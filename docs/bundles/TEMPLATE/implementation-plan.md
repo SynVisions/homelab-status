@@ -30,15 +30,15 @@ writes the one-line escape: "none — no human-facing surface declared; N/A."
 ## Before you approve
 
 <!--
-REQUIRED — the honest-compromise digest; if you only read one section before deciding, read this one.
-Replace this comment with a ~30-second-scannable digest (target ≤ ~150 words / ≤ ~6 bullets) of this
-plan's BIGGEST compromises, hard tradeoffs, and DEFERRED / deliberately-not-done items — each stated
-as RESIDUAL, NOT dissolved into "mitigated by X". The drafter authors it; the compromise-auditor adversary
-validates it at /sdlc:review-plan and folds in any material item you missed. Leaving it empty BLOCKS
-the draft → active flip (bin/validate-digest). A genuinely compromise-free plan uses the one-line honest
-escape: "No material compromises because <reason>." Do NOT delete the heading. When this plan changes a
-human-facing surface, add the operator-experience delta as one bullet (surface / today → after / regret).
+A separate writer agent fills both subsections from this document and its review.
+"Done, but" uses one or two sentences.
+The calls part holds one to three calls or "No call that you would likely question, because <reason>."
+validate-digest checks this shape when bundle.yml carries before_you_approve: calls.
 -->
+
+### Done, but not what you wanted
+
+### Calls I made for you
 
 ## Preconditions
 

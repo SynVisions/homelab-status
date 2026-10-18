@@ -5,6 +5,7 @@ implementation_status: none          # none | draft | active | umbrella | comple
 autonomous_eligible: false           # false → supervised; true → autonomous (opt-in, justified at drafting, ratified at review)
 # note: when the project's autonomy_policy is set to autonomous, this field no longer selects the mode,
 # but /sdlc:exec-bundle still reads it and a false value makes the run print one disclosure line
+# before_you_approve:                  # calls enables the two-part section and its check; drafting skills write this field
 # derived_from_design:                 # NNNN of the design's bundle when this plan derives from a design in a different bundle (umbrella child)
 # derived_from_graduation:             # NNNN of the originating bundle when this bundle was graduated from a deviation
 # recommended_lifecycle:               # design+plan | plan-only | change — change selects the change kind of the accept gate; see references/sizing-ladder.md
