@@ -193,7 +193,7 @@ the extension on disk (it is named `proposal-<timestamp>.json`). Find the
 current one, if you want to look at it or edit it by hand, with:
 
 ```
-echo "$(git rev-parse --git-common-dir)/sdlc-groom"
+"$HOME/.local/bin/sdlc-asset" exec bin/sdlc-common-path sdlc-groom
 ```
 
 No file listing in your editor or project tree shows this directory — it sits
