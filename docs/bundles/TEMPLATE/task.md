@@ -77,7 +77,7 @@ Steps are checkboxes. Each step is one concrete action with a verification. Upda
 > - [ ] **Step 3 — Resolve bundle-scoped symlinks.** Every bundle-scoped symlink under the project's runtime/config tree pointing into this bundle is resolved (removed if temporary; underlying file `git mv`'d to its permanent location if it must persist).
 > - [ ] **Step 4 — Secret-redaction scan over the bundle.** gitleaks is clean over the bundle: `gitleaks detect --source docs/bundles/<NNNN-slug> --no-banner` and `gitleaks detect --log-opts=--all --source docs/bundles/<NNNN-slug> --no-banner`.
 > - [ ] **Step 5 — Runbook deliverable (human-facing surfaces).** When `../bundle.yml` declares a non-empty `human_facing_surfaces:` field, resolve the surface to **one of three dispositions**: (1) `runbook: none` — the surface is declared but no standalone runbook is warranted; (2) author a **topic-named** operator-facing usage runbook at `docs/runbooks/<topic>.md` (no `NNNN-` prefix — name it for the subject, not this bundle) covering how a human uses what this bundle built (entry point, commands/flags, where state lives), commit it, and set `runbook: <path>` (via `set_bundle_field`) to it; or (3) append the operator content to an **existing** runbook under `docs/runbooks/` and set `runbook: <path>` to it. Commit the runbook (new or appended) before the gate runs. Then run `"$HOME/.local/bin/sdlc-asset" exec bin/validate-runbook docs/bundles/<NNNN>-<slug>` (from the worktree root). The gate must print `OK:` or `SKIP:` — it must **not** print `BLOCK:`; `validate-runbook` accepts the `runbook:` target(s) when each names an existing, non-empty file touched by this bundle (or the `none` sentinel). N/A escape: if `../bundle.yml` declares no `human_facing_surfaces:` (field absent or empty list), this step takes the `SKIP:` path and no runbook is required. The gate reads the persisted field — not the executor's self-judgment — so a declared surface cannot be N/A-escaped by the executor once written.
-> - [ ] **Step 6+ — (optional) Custom pre-finalization work.** Anything the bundle author wants the executor to do in phase-1 that isn't one of the four canonical sweeps above. Examples: a mid-task `bundle-merge` (no `--teardown`) to publish a default-branch-resolved artifact (e.g. a GitHub Actions workflow that must be on the default branch before subsequent steps fire), a rehearsal step authored as `needs-user-input` round-trips, a custom hygiene scan beyond the project's standard secret review. Drop the section entirely if there is no custom work.
+> - [ ] **Step 6+ — (optional) Custom pre-finalization work.** A task that needs `main` to move before a later task returns `trunk_request:` in its result. Other examples include a `needs-user-input` round-trip or a custom hygiene scan. Drop this step when no custom work is needed.
 >
 > ## Orchestrator finalization
 >
@@ -86,16 +86,20 @@ Steps are checkboxes. Each step is one concrete action with a verification. Upda
 > - [ ] **Step T1 — Mandatory `advisor()` call.** Before flipping `implementation_status: completed`, invoke the advisor and embed its verdict in the closeout commit message. The advisor sees the full conversation (every deviation, every triage outcome, every follow-up's resolution) and probes for strategic gaps the grep can't catch (e.g. success criteria not actually met, deviations that taken together amount to scope failure). If `advisor()` returns no usable verdict (empty / rate-limited / timeout / unparseable), the **closeout skill section governs** — `/exec-task` § "Bundle closeout — mandatory `advisor()` call" and `/exec-bundle` § "Closeout phase 2" carry the retry-once-then-record-`gate degraded`-line procedure; this body step does not restate it.
 > - [ ] **Step T2 — Flip `implementation_status: active → completed`** in `../bundle.yml` via `bundle-manifest set <bundle-dir> implementation_status completed`.
 > - [ ] **Step T3 — Flip the closeout row in `../task-status.md` to `completed`** via `bundle-task status <bundle-dir> NN completed`.
-> - [ ] **Step T4 — `sdlc-teardown`** (run from inside the worktree):
+> - [ ] **Step T4 — Leave the worktree.** Call `ExitWorktree(action: "keep")`, then run `"$HOME/.local/bin/sdlc-asset" exec bin/sdlc-stable-root`. Run a separate Bash call with a literal `cd` to the printed path. Follow § "Integrate after the exit" in `"$HOME/.local/bin/sdlc-asset" cat references/closeout-cwd-teardown.md`.
+> - [ ] **Step T5 — Merge and teardown from the main checkout.**
 >
 >       ```bash
->       "$HOME/.local/bin/sdlc-asset" exec bin/sdlc-teardown
+>       "$HOME/.local/bin/sdlc-asset" exec bin/sdlc-teardown --branch bundle/<NNNN>-<slug>
 >       ```
 >
->       The helper runs `bundle-merge --teardown`, or the repository's `closeout_merge_command`.
->       It prints `LANDED`, `ASK`, or `PRESERVED`; follow `closeout-cwd-teardown.md` before the next step.
->       On `LANDED`, move the shell to the printed path as the immediate next Bash call.
-> - [ ] **Step T5 — `ExitWorktree`** to re-anchor the harness session out of the now-deleted worktree path. (`sdlc-teardown` reported that the merge landed; complete any cleanup that its warning lines require.)
+>       | Output | Action |
+>       | --- | --- |
+>       | `LANDED <stable-root>` | Stay in the main checkout and complete any cleanup. |
+>       | `ASK <path>` | Follow the shared reference's question relay, then rerun with the branch and selected step. |
+>       | `PRESERVED rc=<n>` | Call `EnterWorktree` with the retained worktree path and fix the cause. Exit again before the next trunk verb. |
+>
+>       Follow the shared reference for a second line `AWAIT <command>`.
 > - [ ] **Step T6 — Post-teardown verification.** From the primary checkout (post-`ExitWorktree`), confirm `sdlc-teardown` actually cleaned up state:
 >
 >       ```bash

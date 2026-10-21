@@ -90,7 +90,14 @@ for each child bundle:
 
 ### Parallel-agent-safe flow
 
-**Closeout** for every bundle — `/exec-task`-driven and `/exec-bundle`-driven alike — runs `bundle-merge --teardown` from inside the worktree. The helper acquires a workstation-local flock on the primary `.git/bundle-merge.lock`, rebases the branch onto the configured trunk branch (default `main`), atomically advances the trunk via `git update-ref` compare-and-swap, removes the worktree, and deletes the branch — all under the same lock. The orchestrator (or the user, for `/exec-task`) then calls `ExitWorktree` to re-anchor the session, and the run summary prints. The operator never runs `git checkout <trunk> && git merge --ff-only && git push origin <trunk>` manually; `bundle-merge` does not push to `origin`, so push cadence is the user's call.
+**Closeout** leaves the worktree before the merge, for both `/exec-task` and `/exec-bundle`.
+Call `ExitWorktree(action: "keep")`, resolve `sdlc-stable-root`, then run a separate literal `cd` to the main checkout.
+Run `sdlc-teardown --branch bundle/<NNNN>-<slug>` from there.
+Follow § "Integrate after the exit" in `"$HOME/.local/bin/sdlc-asset" cat references/closeout-cwd-teardown.md`.
+The helper runs the configured closeout command or `bundle-merge --branch bundle/<NNNN>-<slug> --teardown`.
+The merge rebases and advances the trunk under its lock, then removes the worktree and branch.
+The push follows `push_policy`.
+
 
 **Drafting and acceptance** also run through `bundle-merge`:
 
