@@ -340,7 +340,7 @@ Each entry is a flat-keyed map in one fenced ` ```yaml ` block:
 | `timeout` | no | Per-probe timeout override in seconds (may lower, never raise the global budget). |
 | `observed` / `observed_at` | no | Written **only** by `verify-premises stamp`; hand-edited values are overwritten on the next stamp. |
 
-**Gate behavior.** The `premise_gate` config key (`off | advisory | enforce`, **absent ⇒ `off`**) controls whether a `DRIFT` blocks a lifecycle flip (`enforce`), warns-and-proceeds (`advisory`), or the whole track is skipped (`off`). Grammar/safety defects (`MALFORMED`, `DENIED`, stray bare-prose `(verified`) block acceptance under both `advisory` and `enforce`; `UNREACHABLE` (timeout, agentless session, budget-exhausted) warns loudly but never blocks at any venue. The full contract — entry grammar, predicate forms, the deny-table, exit codes, and which venue runs which mode — is `plugins/sdlc/references/premise-ledger.md` in the plugin source.
+**Gate behavior.** The `premise_gate` config key (`off | advisory | enforce`, **absent ⇒ `advisory`**) controls whether a `DRIFT` blocks a lifecycle flip (`enforce`), warns-and-proceeds (`advisory`), or the whole track is skipped (`off`). Grammar/safety defects (`MALFORMED`, `DENIED`, stray bare-prose `(verified`) block acceptance under both `advisory` and `enforce`; `UNREACHABLE` (timeout, agentless session, budget-exhausted) warns loudly but never blocks at any venue. The full contract — entry grammar, predicate forms, the deny-table, exit codes, and which venue runs which mode — is `plugins/sdlc/references/premise-ledger.md` in the plugin source.
 ## Status
 
 A bundle's lifecycle is tracked by two independent fields — `design_status` (the design phase) and `implementation_status` (the implementation phase). Both live in the bundle's **`bundle.yml`** manifest (see § "Bundle manifest (`bundle.yml`)" for the file that holds them); the content documents (`design.md`, `implementation-plan.md`, `placeholder.md`) carry no status frontmatter. This section documents the lifecycle *values*; `bundle.yml` is where they are stored. The two fields look like this in the manifest (a flat, scalar-only document — plain `key: value` lines, no `---` fence):
@@ -382,7 +382,7 @@ A bundle is **disqualified** from autonomous execution if any of the following a
 
 Bundles that pass all three checks are eligible. Eligibility is a deliberate judgment made at drafting (`/create-plan`) and ratified at acceptance (`/review-plan`). It is not a heuristic scan; it is a decision the strong-model drafter / reviewer makes once, with their reasoning recorded in the "Scope of this bundle" paragraph of `implementation-plan.md`.
 
-A project may set `autonomy_policy: autonomous`, in which case this field no longer selects the execution mode — but `/sdlc:exec-bundle` still reads it, and a `false` value makes the run print one disclosure line before the first task starts. The criteria above decide what the field should honestly say under either setting.
+Under `autonomy_policy: autonomous`, the default, this field does not select the execution mode. `/sdlc:exec-bundle` still reads it, and a `false` value makes the run print one disclosure line before the first task starts. A project that sets `autonomy_policy: plan` lets this field select the mode. The criteria above decide what the field should honestly say under either setting.
 
 ### `derived_from_design`
 
