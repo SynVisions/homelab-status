@@ -6,13 +6,12 @@
 >
 > Save as `tasks/task-NN-<slug>.md` inside the bundle. The closeout task uses the same shape — see the "Closeout task" note at the bottom of this template.
 
-> **Optional frontmatter — recognized keys only.** A per-task file may carry a YAML frontmatter block that overrides bundle/project defaults for this task's wall-clock budget and/or the executor subagent's model. Only the three recognized keys are permitted:
+> **Optional frontmatter — recognized keys only.** A per-task file may carry a YAML frontmatter block that overrides bundle/project defaults for this task's wall-clock budget and/or the executor subagent's model. Only three keys are recognized: the two in this example, and `executor_model`, which the paragraph below describes:
 >
 > ```yaml
 > ---
 > task_timeout_minutes: 45   # optional; positive integer; overrides project + hardcoded default
 > no_progress_minutes: 25    # optional; positive integer; overrides project + hardcoded default
-> executor_model: opus       # optional; one of sonnet | opus | haiku; overrides project + hardcoded default (sonnet)
 > ---
 > ```
 >

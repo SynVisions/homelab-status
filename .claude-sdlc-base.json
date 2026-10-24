@@ -55,10 +55,10 @@
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
     "docs/bundles/TEMPLATE/task.md": {
-      "base": "6ab22f8aab9162ef5eefc535ac740125d487ca82275b441316eb7390603683fb",
+      "base": "7a863b07e0c43a7f6899be61ccef7abcd763b58f17ce1e447139c611b07a19bb",
       "method": "merge",
-      "plugin_version": "3.41.0",
-      "reconciled_at": "20261021T021333.83054"
+      "plugin_version": "4.1.2",
+      "reconciled_at": "20261024T224933.27439"
     },
     "docs/bundles/TEMPLATE/worklog.md": {
       "base": "7d66e438a578689e72c75880af34bd00837ae7e6c585000ea8b337f9ea614afd",
