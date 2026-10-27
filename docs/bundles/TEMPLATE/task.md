@@ -96,6 +96,7 @@ Steps are checkboxes. Each step is one concrete action with a verification. Upda
 >       | --- | --- |
 >       | `LANDED <stable-root>` | Stay in the main checkout and complete any cleanup. |
 >       | `ASK <path>` | Follow the shared reference's question relay, then rerun with the branch and selected step. |
+>       | `DENIED rc=8` | Follow `closeout-cwd-teardown.md` § "When `sdlc-teardown` prints `DENIED rc=8`". |
 >       | `PRESERVED rc=<n>` | Call `EnterWorktree` with the retained worktree path and fix the cause. Exit again before the next trunk verb. |
 >
 >       Follow the shared reference for a second line `AWAIT <command>`.
