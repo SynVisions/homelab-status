@@ -58,7 +58,7 @@ Every example below uses the bare form for readability; substitute whichever you
 | `adopt` | Copies a matching roadmap item's fields onto a newly created bundle. Runs automatically at bundle creation — you do not type this yourself. | (automatic) | One `set <field>=<value>` line per field it copied. Nothing printed means the repository has no roadmap, or no item's slug matched the new bundle. |
 | `review-stamp` | Stamps today's date onto the document's review header, so a stale roadmap is flagged. | `sdlc-roadmap review-stamp` (`--date <YYYY-MM-DD>` to backdate or override) | The old and new dates, then a line reminding you the write is an uncommitted change to a tracked file. |
 | `init` | Creates this repository's roadmap document from the shipped starter, with both sections empty. | `sdlc-roadmap init` | The path it created. Refuses outright if the document already exists — it never overwrites, and there is no override flag. |
-| `item` | Adds, changes, or removes one roadmap item row on the trunk copy of the document, as its own commit, from any checkout. | `sdlc-roadmap item add <slug> --title <text> --delivers <text> --recommended-lifecycle <design+plan\|plan-only\|change\|fix>` (or `item set <slug> <field> <value>`, `item remove <slug>`) | The row it wrote or dropped, landed on the trunk. No uncommitted change is left behind. |
+| `item` | Adds, changes, or removes one roadmap item row on the trunk copy of the document, as its own commit, from any checkout. | `sdlc-roadmap item add <slug> --title <text> --delivers <text> --recommended-lifecycle <design+plan\|plan-only\|change\|fix>` (or `item set <slug> <field> <value>`, `item set <slug> <field> --clear`, `item remove <slug>`) | The row it wrote or dropped, landed on the trunk. No uncommitted change is left behind. |
 | `theme` | Adds, changes, or removes one roadmap theme row on the trunk copy of the document, as its own commit, from any checkout. | `sdlc-roadmap theme add <slug> --title <text>` (or `theme set <slug> <field> <value>`, `theme remove <slug>`) | The row it wrote or dropped, landed on the trunk. No uncommitted change is left behind. |
 | `cause` | Changes or removes one row in the document's `## Causes` registry. A cause names a class of defects that one rework removes. Only a grooming pass creates a cause. These verbs commit on the trunk from any checkout. | `sdlc-roadmap cause add` refuses and names the grooming pass. `cause set <slug> <field> <value>` and `cause remove <slug>` change a cause that exists. | The row it wrote or dropped, landed on the trunk. Two fields are derived rather than written: setting `state` to `retired` stamps `retired_on` with today's date and setting it back to `active` or `tolerated` clears it, and setting `node` clears `fix_requested_on`. `remove` refuses while any bug report on the trunk still names the slug, and names the reports that do. |
 | `causes` | Prints the cause table: one row per cause in the `## Causes` registry, showing how many defects it has produced and where its structural fix stands. Read-only — it writes no file, takes no lock, and makes no commit. | `sdlc-roadmap causes` (`--window-days <N>` to change the counting window; `--format json` for a parseable payload) | One row per cause, in the compute's own order (active causes first, then tolerated, then retired; within each group the most symptoms first): its title and state, the open, waiting, fixed, resolved-by-structural-fix and dropped symptom counts, the repositories the symptoms were filed from, the date of the last symptom and of the oldest waiting report, and the bundle or item where the structural fix would land with that node's state and rank. Then three closing counts over the reports that name no cause at all, the window in days, and a line for any cause slug a report names that the registry does not hold. The window bounds fixed symptoms only: an open, waiting, dropped or resolved-by-structural-fix symptom counts whatever its date. |
@@ -226,6 +226,18 @@ Targets take one of four forms — `theme:<slug>`, `item:<slug>`,
 document rows only (`theme` and `item`); `wontfix` is for a bug report only.
 Every change carries a non-empty, single-line `reason`: `check` refuses one
 that has none, because that line is what lands in the commit body.
+
+A `set` on a `theme:` or `item:` target can clear an optional field. Give
+the field the JSON value `null`, for example `"fields": {"depends_on": null}`,
+and the apply removes the field from the row. `slug` and `title` never clear.
+A field of a `bundle:` or `bug:` target never clears. A clear of `priority`
+also clears `priority_by`. Under `rank-by: rules`, a clear of `priority`
+needs an answer.
+
+`check` refuses a proposal that makes a bug report wait on a node when that
+node depends on the report, directly or through other nodes. The report and
+the node would then wait on each other. To break the loop in the same
+proposal, remove the report from the node's `depends_on`.
 
 **The only part of the file you edit is the `changes` list.** Leave
 `fingerprint` and `blobs` alone. They are the header the tool uses to notice
