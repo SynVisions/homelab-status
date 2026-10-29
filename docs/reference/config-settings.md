@@ -46,6 +46,7 @@ This doc is a flat reference: every optional key, its default when absent, and w
 | `test_ratchet_floor_seconds` | `190` (seconds) | The smallest growth in either measure that can deny a merge. No upgrade question asks about this key. |
 | `test_ratchet_timeout_minutes` | `60` (minutes) | The longest time that one test run can hold the trunk lock. The helper stops the command and its child processes at this limit. No upgrade question asks about this key. |
 | `test_ratchet_exclusions` | unset — bundle files except templates are excluded | The path of a file of patterns that replaces the default exclusions for the code key. The default excludes `<bundles_dir>/**` except `<bundles_dir>/TEMPLATE/**`. No upgrade question asks about this key. |
+| `finish_check` | `on` | Whether a draft design, plan, or change gets the finish check before you read it. With `on`, an agent lists the work that the draft leaves undone, does that work or asks you about it, and the "Before you approve" section reports what it did. With `off`, the check and its fixes do not run, and the "Before you approve" section is still written. Any other value means `on`. No upgrade question asks about this key. |
 
 ## Base settings
 
