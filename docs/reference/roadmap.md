@@ -316,12 +316,13 @@ Its successful check prints `sdlc-roadmap: check: gate: accept`.
 **Run the interview first.** `/sdlc:north-star` writes the north star and the rules that the pass uses.
 With no rules, the pass makes housekeeping changes only; it changes no priority.
 
-**The worksheet has a node cap.** `worksheet` refuses to emit a selection
-above 120 nodes. Each pass decides the first 120 items in ranked order.
-A backlog larger than that must be groomed in several
-narrower passes — by theme, or with `--limit` in ranked order — and a
-`review_stamp` (which the proposal can only set on a full-scope pass) stays
-out of reach until enough theme passes bring the whole backlog under the cap.
+**The worksheet has a size cap.** `worksheet` refuses a selection whose
+markdown sheet is above 400,000 bytes. The refusal names two `--limit` values:
+one for the whole selection, and one for the part that fits under the cap.
+Any `--limit` crosses the cap. A sheet that `--limit` cuts writes a `narrowed
+to …` line. Under `--scope all`, that sheet prints the scope `all-partial`, and
+`check` refuses a `review_stamp` on it. Only a pass that reads the whole backlog
+earns the stamp.
 
 ## The strategy sweep
 
