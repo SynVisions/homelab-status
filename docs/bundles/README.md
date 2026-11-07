@@ -467,25 +467,24 @@ An absent or empty field is always valid.
 An **optional scalar** field that declares the primary-goal dispositions for this bundle. The encoding is a **semicolon-delimited** string of `<goal-slug>:<disposition>` tokens:
 
 ```yaml
-goals: perf-budget:achieved_by:task-03;auth-rework:deferred:blocked-by-upstream
+goals: perf-budget:achieved_by:task-03;mint-release-pat:deferred:human-secret
 ```
 
-Valid disposition classes:
+Valid dispositions:
 
 | Disposition | Meaning |
 | ----------- | ------- |
-| `achieved_by:task-NN` | Goal is satisfied by a specific task completing. |
-| `achieved_by:task-NN+task-MM` | Goal requires multiple tasks. |
-| `deferred:blocked-by-upstream` | Legitimately deferred — external dependency. |
-| `deferred:descoped` | Legitimately deferred — consciously moved out of scope. |
-| `deferred:split-to-followup` | Legitimately deferred — tracked in a follow-up bundle. |
-| `deferred:suspect` | Deferred with no legitimate classification (triggers a gate block under `enforce`). |
+| `achieved_by:task-NN` | A specific task makes the goal real. |
+| `achieved_by:task-NN+task-MM` | The goal needs more than one task. |
+| `deferred:human-secret`, `deferred:human-policy`, `deferred:human-physical`, `deferred:human-approval` | A person must do the step. The goal blocks until the user ratifies it. |
+| `deferred:manual`, `deferred:followup`, `deferred:artifact` | A suspect deferral. The goal blocks until the user ratifies it. |
+| `failed:task-NN` | The bundle tried to achieve the goal and missed it. The task is the one that measured the miss. The goal blocks until the user signs off on closing the bundle as failed. A failure is never a deferral. |
 
 **Absent by default.** The field is entirely optional; a bundle with no `goals:` declaration is never blocked by the goal gate. This preserves backwards compatibility for all existing bundles.
 
 **Goal gate.** The `goal_gate` config key controls whether `validate-goals` blocks lifecycle flips (`enforce`), warns-and-proceeds (`advisory`), or is skipped entirely (`off`). Absent from config ⇒ `advisory` at runtime.
 
-**`goals_ratified:`** — a parallel optional scalar field. A deferred goal whose `<goal-slug>:<disposition>` token appears in `goals_ratified:` is treated as explicitly ratified by the user and satisfies the gate even under `enforce`.
+**`goals_ratified:`** — a parallel optional scalar field. A deferred or failed goal whose `<goal-slug>:<disposition>` token appears in `goals_ratified:` is treated as explicitly ratified by the user and satisfies the gate even under `enforce`. A ratified failed goal still closes the bundle as failed: the closeout commit and the run brief name it.
 
 **Review panel tiering.** The `review_panel_tiering` config key controls whether the review persona panels are resolved against a rubric, so that a reviewer whose lens has no target in the artifact is skipped (`on`), or whether every panel always runs its full roster (`off`). It governs **both** review phases: `/review-plan` and `/review-design` alike. **Absent from config ⇒ `on` at runtime** — the rubric runs by default; an explicit `off` is unchanged from pre-rubric behavior, where every panel always runs its full roster with no classifier and no provenance record. When `on`, the `plan-risk-profile` classifier reads the artifact and `panel-resolve` applies the rubric against a non-reducible floor of four reviewers per phase that a destructive or unrecognized artifact grows further, up to the whole roster on a degraded resolve, and every skip is recorded with a reason code in the bundle's `panel-provenance.md`. The companion key `review_panel_overrides` lets you force a named reviewer always-on or always-off for this repository. See `plugins/sdlc/references/review-personas.md` § "Persona-panel dispatch contract" for the full contract. <!-- asset-path-ok -->
 
