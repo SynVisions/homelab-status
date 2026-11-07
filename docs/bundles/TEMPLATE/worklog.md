@@ -20,7 +20,7 @@ Notes / verification result.
 
 ## Deviations
 
-Two-file split: this file carries the **narrative** (what happened, root cause, commands run, recovery taken). The matching `tasks/task-NN-<slug>.md` § Deviations carries the **status** (fixed / workaround / deferred / not-a-bug / open) and a follow-up pointer (`paired with F<N>` for workarounds; `—` otherwise — fix-in-flight rides the per-task commit, no sha to chase). Cross-link by D-number — e.g. write a `### D1 — <title>` heading here and reference `D1` in the task-file row.
+Two-file split: this file carries the **narrative** (what happened, root cause, commands run, recovery taken). The matching `tasks/task-NN-<slug>.md` § Deviations carries the **status** (fixed / workaround / not-a-bug / open / graduated / failed) and a follow-up pointer (`paired with F<N>` for workarounds; `—` otherwise — fix-in-flight rides the per-task commit, no sha to chase). Cross-link by D-number — e.g. write a `### D1 — <title>` heading here and reference `D1` in the task-file row.
 
 Real-time update rule: add the D-row to the task file *and* the matching narrative section here in the same turn the deviation occurs. Never batch deviations to the end of the task.
 
