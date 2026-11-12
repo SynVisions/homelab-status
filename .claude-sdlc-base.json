@@ -7,10 +7,10 @@
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
     "docs/bundles/README.md": {
-      "base": "ec111d3525c11d28188e45021d4f5669e02286fcbc26cea2798dffe8e731e8cc",
+      "base": "731f8fdfa2ba7a049f6527ab2695ee0a51dfed5660cf10461d842e05065ff51d",
       "method": "merge",
-      "plugin_version": "4.14.0",
-      "reconciled_at": "20261107T211350.33160"
+      "plugin_version": "4.18.1",
+      "reconciled_at": "20261112T060822.88762"
     },
     "docs/bundles/TEMPLATE/bundle.yml": {
       "base": "81e3cdcd4f2beceef3752a0f67fef63565bc328184dcbda9236890644676b7e8",

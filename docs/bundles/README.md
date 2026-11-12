@@ -110,10 +110,9 @@ An eligible bundle (frontmatter `autonomous_eligible: true`, see § Status →
 instead of running `/exec-task` per task. The orchestrator spawns per-task executors,
 routes deviations through `triage-deviation` without nesting, runs the mandatory
 `advisor()` call inline, fast-forward merges to the trunk, and tears down the worktree.
-Two entry points: invoke `/sdlc:exec-bundle <NNNN>` from inside Claude Code, or run
-the plugin-shipped `exec-bundle <NNNN>` shim (or `claude-schedule "<time>" --worktree
-<NNNN> -- --model opus --effort high "/sdlc:exec-bundle <NNNN>"` for scheduled runs)
-from a shell. The `--worktree <NNNN>` flag tells `claude-schedule` to call
+Invoke `/sdlc:exec-bundle <NNNN>` from inside Claude Code, or schedule a run from a
+shell with `claude-schedule "<time>" --worktree <NNNN> -- --model opus --effort high
+"/sdlc:exec-bundle <NNNN>"`. The `--worktree <NNNN>` flag tells `claude-schedule` to call
 `wt-prepare` at fire time so the spawned `claude` session runs with cwd inside
 `.claude/worktrees/<NNNN-slug>`, which the orchestrator's pre-flight requires.
 `/sdlc:exec-bundle` enforces a per-task watchdog (`--task-timeout`, `--no-progress-window`; defaults `25m` / `12m`) that terminates a runaway executor cleanly. See the `exec-bundle` skill in the plugin for the full flag reference.
@@ -135,10 +134,6 @@ state — no server, no background process. A glance-able rendering of that
 classification across the repo is the sdlc-dashboard Hub's job; see
 `docs/reference/sdlc-dashboard-architecture-2026-08-01/README.md` for how a
 Hub is commissioned.
-
-`/sdlc:survey-bundles` removes any legacy per-repo bundle-survey daemon still
-installed on this host, then reports whether a dashboard Hub is reachable and
-where to find it.
 
 Use `/sdlc:cleanup-worktrees` to act on stale-worktree bundles that the
 classifier identifies; cleanup removes the dangling worktree state.
