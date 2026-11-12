@@ -73,10 +73,10 @@
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
     "docs/reference/config-settings.md": {
-      "base": "362b3e2cea99ae27ba53dd3056bb78b047bc4feaea9732b8188696bbe46bb7b1",
+      "base": "ba8d505572e1ad54ceeadd6957911560e2a88d7f4ca5ca5afb9b2b19ae6e87bb",
       "method": "fast-forward",
-      "plugin_version": "4.19.0",
-      "reconciled_at": "20261112T151126.67991"
+      "plugin_version": "4.19.1",
+      "reconciled_at": "20261112T171328.69961"
     },
     "docs/reference/roadmap.md": {
       "base": "5ae044d3f15f548e46a8d2aba13c7a7b36bd1dff05bffef3b4654d5bde756337",
