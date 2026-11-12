@@ -44,6 +44,7 @@ This doc is a flat reference: every optional key, its default when absent, and w
 | `test_runner_setup` | `[]` | Shell lines that `runner-job setup` runs before the suite. |
 | `test_runner_labels` | `["self-hosted","linux","x64","shared-ci"]` | The labels that select the runner set. |
 | `test_runner_guard_commands` | `[]` | Other commands that run the full suite and that the agent guard denies. |
+| `unused_parts_command` | unset | Names a command of the repository that reports its unused parts to the strategy sweep. |
 | `test_command` | unset — the ratchet is unarmed | The command that runs the tests at merge. The fleet offers the detected command as one decision. `/sdlc:migrate-config` and `/sdlc:setup` offer it in a session. No generic upgrade question asks about this key. |
 | `test_report` | unset — only CPU-seconds are checked | The path of the JUnit XML report that the test command writes. The report adds the test-seconds measure and cost by file. The fleet offers the detected command and report as one decision. `/sdlc:migrate-config` and `/sdlc:setup` offer them in a session. No generic upgrade question asks about this key. |
 | `test_ratchet_ratio` | `2.0` | The multiplier of the recent median that sets the cost limit. Growth must also reach `test_ratchet_floor_seconds` before a merge can be denied. No upgrade question asks about this key. |
