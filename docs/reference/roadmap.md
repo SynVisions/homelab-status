@@ -70,14 +70,11 @@ Run `sdlc-roadmap <verb> --help` for every flag; the table above covers what an 
 
 An item whose `recommended_lifecycle` is `fix` is retired automatically: `bundle-merge` removes an open item from the trunk document the moment the bundle branch `fix/<slug>` lands, because that landing is the fix the item asked for.
 
-A bug report's `cause` field, checked against the `## Causes` registry above,
-does not fill itself in. `sdlc-bug fix` now requires a judgment first: it
-refuses to start on a report that carries no assessment, naming
-`sdlc-bug assess <slug>` as the command that clears it, and it refuses again
-on a report whose assessment says the tactical fix waits for a structural fix.
-It also refuses a report with an operator note that no assessment answered
-yet, and sdlc-bug assess <slug> clears that refusal. See
-`docs/runbooks/bug-intake.md` for the full gate procedure.
+An area holds its reports at P2 or lower while it needs your decision, has an open work item, or stays frozen.
+After the work item completes, those reports wait for a closure check.
+Select **Fix it now** in the dashboard, or run `sdlc-bug set <slug> tactical_fix now`, to release one report.
+`sdlc-bug fix` also refuses a report with an unread operator note.
+The next grooming pass reads the note and records an answer before it marks the note as read.
 
 ## The north star and the grooming rules
 
@@ -265,9 +262,8 @@ The check requires both entries, including `absent` for a missing north star.
 | `rule:<id>` | Set `priority` to the named rule's band. Set `theme` when `rank-by` is `themes`. A `not-done` rule permits a bug closure or an item's `state: dropped`; the reason names a source anchor. |
 | `answer:<n>` | Make a change that the recorded operator answer permits. This basis is required for rules, the rank header, and the north star. |
 | `housekeeping` | Remove shipped, redundant, or orphan item rows. Set only `recommended_lifecycle` on an item. Remove entries from a cause's `symptoms` list. |
-| `verdict` | Set only a bug's `cause` and `tactical_fix`, or close it with `wontfix`. An assessment or closure entry must name that report. |
+| `brief` | Set only `theme` on an open bug report from an area with a brief in this proposal. The destination must name an existing theme. |
 | `describe` | Set only `delivers` on an `item:` or `bug:` target that has no valid description. |
-| `class` | Add a cause with its open rework node, merge causes into a class, or set or remove a cause. Add its item node. Set only a bug's `cause` and `tactical_fix`. |
 
 The tool derives `priority_by` from a priority change's basis.
 Do not put `priority_by` in the field map of a basis-mode change.
