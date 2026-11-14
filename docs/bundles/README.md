@@ -115,7 +115,7 @@ shell with `claude-schedule "<time>" --worktree <NNNN> -- --model opus --effort 
 "/sdlc:exec-bundle <NNNN>"`. The `--worktree <NNNN>` flag tells `claude-schedule` to call
 `wt-prepare` at fire time so the spawned `claude` session runs with cwd inside
 `.claude/worktrees/<NNNN-slug>`, which the orchestrator's pre-flight requires.
-`/sdlc:exec-bundle` enforces a per-task watchdog (`--task-timeout`, `--no-progress-window`; defaults `25m` / `12m`) that terminates a runaway executor cleanly. See the `exec-bundle` skill in the plugin for the full flag reference.
+`/sdlc:exec-bundle` enforces per-task time limits (`--task-timeout`, `--no-progress-window`). See the `exec-bundle` skill in the plugin for the defaults and the full flag reference.
 
 `/create-plan` may pause partway through drafting if it proposes a task list with N > 6 tasks (the reason-and-act sizing checkpoint). At that point `/create-plan` reasons about decomposability and then asks the user to pick one of two paths: proceed as one bundle, or split in place — promoting the current bundle to an umbrella and spawning child bundles without re-invoking `/create-design`. See § "What makes a good implementation plan" → `### Bundle sizing` for the rubric drafters use *before* the checkpoint fires.
 

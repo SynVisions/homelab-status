@@ -7,10 +7,10 @@
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
     "docs/bundles/README.md": {
-      "base": "731f8fdfa2ba7a049f6527ab2695ee0a51dfed5660cf10461d842e05065ff51d",
+      "base": "6dba7c1270000b9f6d5d30e1971d5d5d5bacbee6565a0538aa68217ae3f52d41",
       "method": "merge",
-      "plugin_version": "4.18.1",
-      "reconciled_at": "20261112T060822.88762"
+      "plugin_version": "4.25.1",
+      "reconciled_at": "20261114T003456.16294"
     },
     "docs/bundles/TEMPLATE/bundle.yml": {
       "base": "81e3cdcd4f2beceef3752a0f67fef63565bc328184dcbda9236890644676b7e8",
@@ -73,10 +73,10 @@
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
     "docs/reference/config-settings.md": {
-      "base": "ba8d505572e1ad54ceeadd6957911560e2a88d7f4ca5ca5afb9b2b19ae6e87bb",
+      "base": "383db4d415675e10b4e1e8c47b93ae5570957df7f91dcb8aaac7d13c0384aa68",
       "method": "fast-forward",
-      "plugin_version": "4.19.1",
-      "reconciled_at": "20261112T171328.69961"
+      "plugin_version": "4.25.1",
+      "reconciled_at": "20261114T003456.16294"
     },
     "docs/reference/roadmap.md": {
       "base": "564940036b09fcfcb4e16a2063fe1d7eb8420b6cb6ff6f68fcff690d5774260f",
