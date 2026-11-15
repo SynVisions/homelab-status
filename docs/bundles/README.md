@@ -393,21 +393,29 @@ Status changes only update `bundle.yml`; **never move the directory between stat
 
 ### `depends_on`
 
-An **optional scalar** field that lists bundle numbers that must reach a terminal state before this bundle starts. The encoding is a **comma-joined** string of 4-digit bundle numbers:
+An **optional scalar** field lists bundles that must reach a terminal state before this bundle starts. Targets can be four-digit bundle numbers or bundle slugs, joined by commas:
 
 ```yaml
-depends_on: 0042,0043
+depends_on: 0042,some-report
 ```
 
 `depends_on` is **repo-wide**: a target may be any bundle in the repo, and the two bundles need not share an umbrella — neither needs one at all. The field is absent by default; only a bundle with an explicit sequencing dependency sets it.
 
-Authoring-time validation is performed by `bin/validate-depends-on` (run automatically during `/create-plan` and surface in `/review-plan`). The validator rejects:
+When `store-rule` names `depends_on`, a present roadmap row value supplies every effective edge.
+A present `depends_on: ''` means no prerequisites and overrides the manifest.
+Without a row key, the read uses the manifest.
+`sdlc-roadmap set <NNNN|slug> depends_on <targets>` writes the store that this rule names.
+A worktree bundle creates the row value when absent; a trunk bundle with no row value writes its manifest.
+An explicit empty value under the rule always writes to the row.
 
-- **Self-edges** — a bundle that lists its own number.
-- **Missing targets** — a bundle number that doesn't exist.
+`bin/validate-depends-on` checks effective edges under that header key and manifest edges otherwise.
+It runs during `/create-plan` and `/review-plan`. The validator rejects:
+
+- **Self-edges** — a bundle that lists its own number or slug.
+- **Missing targets** — a number or slug that names no bundle in any worktree.
 - **Cycles** — a dependency graph that contains a directed cycle.
 
-The field is authored via `/create-plan` — see § "What makes a good implementation plan" for the authoring guidance. `bundle-survey scan` reports the resulting blocked/ready state for each child bundle based on this field; a dashboard Hub is what renders that state for a human to read.
+`/create-plan` uses `sdlc-roadmap set` for these edges. See § "What makes a good implementation plan" for authoring guidance. `bundle-survey scan` reports the effective blocked/ready state. The dashboard Hub shows that state.
 
 #### Scope — repo-wide
 
