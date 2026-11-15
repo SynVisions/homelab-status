@@ -147,8 +147,8 @@ One paragraph: shape, single biggest reason it lost. Optionally call out blast r
 
 Identify the `implementation-plan.md` file(s) that will derive from this design once it's `accepted`.
 
-- **Single-bundle case:** one `implementation-plan.md` lives in this same task directory. State that here and outline the major task-list shape it will take.
-- **Umbrella case:** enumerate the new task numbers and slugs that will be created, each with its own bundle linking back via `derived_from_design: NNNN` in that bundle's `bundle.yml`. Briefly describe each sub-task's scope.
+- **Single-bundle case:** one `implementation-plan.md` lives in this same task directory. State that here and outline the major task-list shape it will take. Set `spawns:` in `bundle.yml` to `none`.
+- **Umbrella case:** enumerate the new task numbers and slugs that will be created, each with its own bundle linking back via `derived_from_design: NNNN` in that bundle's `bundle.yml`. Briefly describe each sub-task's scope. Write each child slug as a token in square brackets: `[<child-slug>]`. The acceptance step finds child plans only in that form. Write the same list in `spawns:` of `bundle.yml`.
 
 ## References
 

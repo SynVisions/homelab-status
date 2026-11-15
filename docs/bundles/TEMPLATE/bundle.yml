@@ -7,6 +7,7 @@ autonomous_eligible: false           # false → supervised; true → autonomous
 # but /sdlc:exec-bundle still reads it and a false value makes the run print one disclosure line
 # before_you_approve:                  # calls enables the two-part section and its check; drafting skills write this field
 # derived_from_design:                 # NNNN of the design's bundle when this plan derives from a design in a different bundle (umbrella child)
+# spawns:                              # child plans as semicolon-joined slugs, or none for a design with one plan. create-design writes it. validate-spawns compares it with the design's [<child-slug>] tokens before the acceptance page.
 # derived_from_graduation:             # NNNN of the originating bundle when this bundle was graduated from a deviation
 # recommended_lifecycle:               # design+plan | plan-only | change — change selects the change kind of the accept gate; see references/sizing-ladder.md
 # theme:                               # optional: a theme slug from docs/roadmap.md; an umbrella child with no theme takes its parent's theme. `sdlc-roadmap set` writes the store that the roadmap names. A value in the row takes effect when the roadmap names that store.

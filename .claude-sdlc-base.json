@@ -13,16 +13,16 @@
       "reconciled_at": "20261115T185609.75523"
     },
     "docs/bundles/TEMPLATE/bundle.yml": {
-      "base": "767bd28d9dd40faeef0e55634b7be31144aa73b8b86011320ae83f0b16bf3277",
+      "base": "aaf252f8d0a00c7d49d08b69d01a1359d175e0c4c139b51d98eee7b58751c4d6",
       "method": "fast-forward",
-      "plugin_version": "4.31.0",
-      "reconciled_at": "20261115T185609.75523"
+      "plugin_version": "4.32.0",
+      "reconciled_at": "20261115T220332.83914"
     },
     "docs/bundles/TEMPLATE/design.md": {
-      "base": "8478567fecb5361fcf204416518665cd378b4e2e36439dc1ef5d4d7a54c4fa77",
+      "base": "136ae16a2648536c348fd8d61c525afb2fc25c1f650db683fcb3e9e0bb18b935",
       "method": "fast-forward",
-      "plugin_version": "3.34.0",
-      "reconciled_at": "20261018T020150.52731"
+      "plugin_version": "4.32.0",
+      "reconciled_at": "20261115T220332.83914"
     },
     "docs/bundles/TEMPLATE/followup.md": {
       "base": "2c5728daa00df4034be4ce089071b4700958701b48eff23a5105ff2125c46e74",
