@@ -20,12 +20,13 @@ What are we trying to solve, and why now? State the success criteria concretely 
 
 <!--
 A separate writer agent fills both subsections from this document and its review.
-"Done, but" uses one or two sentences.
-The calls part holds one to three calls or "No call that you would likely question, because <reason>."
+The bottom line uses one of four forms.
+The calls part holds zero to three calls.
+With zero calls, it uses "No call that you would likely question, because <reason>."
 validate-digest checks this shape when bundle.yml carries before_you_approve: calls.
 -->
 
-### Done, but not what you wanted
+### Bottom line
 
 ### Calls I made for you
 
