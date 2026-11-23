@@ -5,6 +5,8 @@
 > **Identity and lifecycle state live in `bundle.yml`, not here.** This document is pure content — it carries no frontmatter. The bundle's `number`, `slug`, `design_status`, `implementation_status`, `autonomous_eligible`, and `derived_from_design` are recorded in the sibling `bundle.yml` (see `docs/bundles/README.md` § Status). Skills resolve identity from `bundle.yml` plus the directory path.
 >
 > **This file is the plan overview, not the execution surface.** Per-task steps live in `tasks/task-NN-<slug>.md`. Live status lives in `task-status.md`. Per-task worklogs live in `worklogs/task-NN-<slug>.md`. `/exec-task` reads `task-status.md` first to pick a task, then loads only that task's file — keep this overview short so it isn't reloaded for every iteration.
+>
+> **Draw each diagram in a ```` ```mermaid ```` fenced block, never as ASCII art.** The operator's pages and the SDLC dashboard render that block as a diagram. A directory tree is not a diagram; keep it in a plain fenced block.
 
 ## Original user prompt
 

@@ -7,6 +7,8 @@
 > **The body of this document is `## Design`.** That's where the architecture, lifecycle, failure modes, and walkthroughs live. The earlier sections (Problem / Goals / Requirements / Current state) frame what's being designed; the later sections (Why this design / Alternatives considered) defend the chosen shape after the fact. If you find yourself spending most of your effort in `## Alternatives considered`, you are writing an option-selection memo, not a design — stop and shift the weight.
 >
 > **Be ruthless about tangents.** Only material that informs or articulates the design belongs here. Past-considered-and-discarded ideas, parallel tracks, and "for completeness" prose are noise; cut them. Git history is the audit trail for rejected options — the design body is not.
+>
+> **Draw each diagram in a ```` ```mermaid ```` fenced block, never as ASCII art.** The operator's pages and the SDLC dashboard render that block as a diagram. A directory tree is not a diagram; keep it in a plain fenced block.
 
 ## Original user prompt
 
@@ -105,7 +107,7 @@ The design document MUST stand on its own. A reader should be able to understand
 
 ### Architecture
 
-The components of the proposed system and how they fit together. Name the pieces (services, scripts, roles, modules, files), describe each one's responsibility in one or two sentences, and show the boundaries between them. A diagram is welcome but not required; clear named components with crisp responsibilities are.
+The components of the proposed system and how they fit together. Name the pieces (services, scripts, roles, modules, files), describe each one's responsibility in one or two sentences, and show the boundaries between them. A Mermaid diagram is welcome but not required; clear named components with crisp responsibilities are.
 
 ### Lifecycle / data flow
 
