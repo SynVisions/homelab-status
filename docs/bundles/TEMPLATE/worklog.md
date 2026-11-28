@@ -20,13 +20,13 @@ Notes / verification result.
 
 ## Deviations
 
-Two-file split: this file carries the **narrative** (what happened, root cause, commands run, recovery taken). The matching `tasks/task-NN-<slug>.md` § Deviations carries the **status** (fixed / workaround / not-a-bug / open / graduated / failed) and a follow-up pointer (`paired with F<N>` for workarounds; `—` otherwise — fix-in-flight rides the per-task commit, no sha to chase). Cross-link by D-number — e.g. write a `### D1 — <title>` heading here and reference `D1` in the task-file row.
+Two-file split: this file carries the **narrative** (what happened, root cause, commands run, recovery taken). The matching `tasks/task-NN-<slug>.md` § Deviations carries the **status** (fixed / workaround / not-a-bug / open / graduated / failed) and a follow-up pointer. Use `paired with F<N>` for an in-bundle follow-up and `—` for a fix in the task commit. For graduations, use `→ draft-<grad-slug>/`, `→ item:<slug>`, or `→ bug:<slug>` as applicable. For findings in operator mode, use `→ bug:<slug>`, `→ finding:<id>`, or `→ declined:<decline-id>`. Cross-link by D-number — e.g. write a `### D1 — <title>` heading here and reference `D1` in the task-file row.
 
 Real-time update rule: add the D-row to the task file *and* the matching narrative section here in the same turn the deviation occurs. Never batch deviations to the end of the task.
 
 *Atomic helper:* `bundle-task worklog <bundle-dir> NN --step N --title "<step title>" --body @file` inserts a step section in this worklog or appends the body to an existing one; `bundle-task deviation <bundle-dir> NN --title … --status … [--narrative @file]` writes both the Deviations row and the narrative section atomically. Manual same-turn `Edit` is the fail-soft fallback when these verbs are unavailable.
 
-Recovery via MCP, manual edit, or other out-of-band action is `workaround` status, not `fixed`. A `workaround` deviation must be paired with a `deferred` row that points at a follow-up bundle (`docs/bundles/<NNNN-<slug>>/`) before the task can flip to `completed`. See `docs/bundles/TEMPLATE/task.md` § Deviations for the full status enum.
+Recovery via MCP, manual edit, or other out-of-band action is `workaround` status, not `fixed`. A `workaround` deviation needs a pointer to its follow-up or finding outcome. At closeout, `bundle-task finding check` verifies the pointer. See `docs/bundles/TEMPLATE/task.md` § Deviations for the full status enum.
 
 ### D1 — <one-line title>
 
