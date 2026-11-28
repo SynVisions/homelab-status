@@ -145,7 +145,8 @@ To record a rule's decision instead, use `sdlc-roadmap set <target> priority <ba
 The rule must be live, and its `then` must equal the band.
 For an item, use `item set <slug> priority_by <rule>` after its priority matches the rule.
 
-The header key `rank-by` selects `themes` (the default) or `rules`.
+The header key `rank-by` selects `themes` (the default), `rules`, or `operator`.
+With `rank-by: operator`, only your priorities admit work. The roadmap groups open work as Admitted, Inbox, or Parked. Use `sdlc-roadmap mode set` to preview a change into or out of this mode.
 Rules mode ignores theme horizons and states; held and dropped nodes keep their separate bands.
 At the same effective band and priority, your decisions precede rule decisions, then undecided nodes.
 Rule decisions follow rule order. A removed rule or a missing source makes its decision undecided.
@@ -273,7 +274,7 @@ Two more targets record the rules and the rank mode:
 | Target | Operations and fields |
 | --- | --- |
 | `rule:r<N>` | `add`, `remove`, `replace`, `move`, or `set`. An `add` or `replace` supplies `when`, `then`, and `source` in `fields`. A `set` supplies `facts`, `judgment`, or both in `fields` and needs an answer basis. A `replace` names the new identifier in `replacement`. A `move` supplies a positive integer `position`; an `add` can also supply it. |
-| `header:rank-by` | `set` with `fields: {"value": "rules"}` or `fields: {"value": "themes"}`. |
+| `header:rank-by` | `set` with `fields: {"value": "rules"}` or `fields: {"value": "themes"}` outside operator mode. A proposal cannot set `operator`. |
 
 The tool assigns each added rule the next identifier.
 A proposal must name that identifier.
