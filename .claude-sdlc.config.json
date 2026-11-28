@@ -14,7 +14,7 @@
   "goal_gate": "advisory",
   "premise_gate": "advisory",
   "push_policy": "auto",
-  "schema_version": 58,
+  "schema_version": 59,
   "surface_coordination": "enforce",
   "trunk_self_heal": "persist",
   "autonomy_policy": "autonomous",
