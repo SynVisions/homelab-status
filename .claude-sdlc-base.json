@@ -73,16 +73,16 @@
       "reconciled_at": "2026-09-19T22:17:44Z"
     },
     "docs/reference/config-settings.md": {
-      "base": "660a109d7cdc51c0b6708434d46b6b27041f50fc1444d601d541a11815ad7c49",
+      "base": "11d701873d67ee880fc7907128e2d09a84ef675227569d8824e3ddb0525d7b09",
       "method": "fast-forward",
-      "plugin_version": "4.39.0",
-      "reconciled_at": "20261128T203824.69949"
+      "plugin_version": "4.43.0",
+      "reconciled_at": "20261129T014916.97377"
     },
     "docs/reference/roadmap.md": {
-      "base": "ea5aa8753482a1c52af30a3d549e639eb8a2d9525c7f7a029729e1b43023c820",
+      "base": "23ea6b3190435eeb86870c8efcafe4673091137c94469ab0413d86b76823a9a8",
       "method": "fast-forward",
-      "plugin_version": "4.40.0",
-      "reconciled_at": "20261128T213920.91634"
+      "plugin_version": "4.43.0",
+      "reconciled_at": "20261129T014916.97377"
     }
   },
   "version": 1

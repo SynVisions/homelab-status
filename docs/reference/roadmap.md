@@ -147,6 +147,11 @@ For an item, use `item set <slug> priority_by <rule>` after its priority matches
 
 The header key `rank-by` selects `themes` (the default), `rules`, or `operator`.
 With `rank-by: operator`, only your priorities admit work. The roadmap groups open work as Admitted, Inbox, or Parked. Use `sdlc-roadmap mode set` to preview a change into or out of this mode.
+
+Set `inbox_advisor` on the trunk to name an advisor file for a normal `/sdlc:groom-roadmap` pass in operator mode.
+`sdlc-roadmap inbox` lists the work. The pass uses `advice prepare` to gather inputs and `advice record` to save suggestions outside the ranking.
+Use `advice show` to read the current set, `advice accept --set <set>` to apply your choices, or `advice dismiss` to drop the set.
+
 Rules mode ignores theme horizons and states; held and dropped nodes keep their separate bands.
 At the same effective band and priority, your decisions precede rule decisions, then undecided nodes.
 Rule decisions follow rule order. A removed rule or a missing source makes its decision undecided.
