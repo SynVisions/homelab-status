@@ -6,21 +6,20 @@
     "slug": "plex",
     "status": "up",
     "uptime": "99.88%",
-    "uptimeDay": "99.87%",
-    "uptimeWeek": "99.98%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "99.88%",
     "time": 294,
-    "timeDay": 1205,
-    "timeWeek": 530,
-    "timeMonth": 299,
+    "timeDay": 1202,
+    "timeWeek": 533,
+    "timeMonth": 305,
     "timeYear": 294,
     "dailyMinutesDown": {
       "2026-05-16": 40,
       "2026-05-31": 35,
       "2026-06-20": 40,
-      "2026-06-22": 254,
-      "2026-12-06": 2
+      "2026-06-22": 254
     }
   },
   {
@@ -35,8 +34,8 @@
     "uptimeMonth": "100.00%",
     "uptimeYear": "99.87%",
     "time": 263,
-    "timeDay": 273,
-    "timeWeek": 302,
+    "timeDay": 287,
+    "timeWeek": 286,
     "timeMonth": 279,
     "timeYear": 263,
     "dailyMinutesDown": {
