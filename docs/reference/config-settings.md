@@ -45,6 +45,7 @@ This doc is a flat reference: every optional key, its default when absent, and w
 | `test_host` | `local` | `runner` sends the merge-time suite to the runners. |
 | `test_runner_setup` | `[]` | Shell lines that `runner-job setup` runs before the suite. |
 | `test_runner_labels` | `["self-hosted","linux","x64","shared-ci"]` | The labels that select the runner set. |
+| `test_runner_preferred_label` | `"samonroe-linux"` | A runner label that a run tries first. The run moves to the pool when no online runner carries the label, or when the run stays queued for 60 seconds. After a move, runs go to the pool for 30 minutes. `""` turns it off. |
 | `test_runner_guard_commands` | `[]` | Other commands that run the full suite and that the agent guard denies. |
 | `unused_parts_command` | unset | Names a command of the repository that reports its unused parts to the strategy sweep. |
 | `test_command` | unset — the ratchet is unarmed | The command that runs the tests at merge. The fleet offers the detected command as one decision. `/sdlc:migrate-config` and `/sdlc:setup` offer it in a session. No generic upgrade question asks about this key. |
