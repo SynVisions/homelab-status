@@ -3,6 +3,7 @@
 reviewed:
 review-every: 45
 store-rule: theme, priority, depends_on
+rank-by: acts
 
 This file holds one repository's strategy. It lives on the trunk branch only.
 A bundle branch never edits it.
