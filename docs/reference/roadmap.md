@@ -54,6 +54,8 @@ Every example below uses the bare form for readability; substitute whichever you
 | `list` | Prints every node in ranked order. | `sdlc-roadmap list` (`--ready` to drop a blocked, cycled, or waiting node; `-n <count>` to cap the list) | Same line shape as `next`, for the whole backlog rather than the first few. |
 | `why` | Explains one node's position. | `sdlc-roadmap why <NNNN\|slug>` | Shows its own and effective priority, inherited urgency, critical-path depth, and blocker or cycle. For a held report, it explains the area hold and names the work item when one exists. |
 | `lint` | Prints every finding the ranking reported. | `sdlc-roadmap lint` | Findings grouped under headings: document-parse errors, unknown themes, dangling `depends_on` targets, targets that ended without completing, cycles, a `no next step` group for an open item with no bundle and no valid `recommended_lifecycle`, and a bound breach if ranking had to give up. `OK: no findings` when the document and the backlog are both clean. Exits `1` on any finding — treat this as the health check for the roadmap document and the fields on it. |
+| `place` | Record your request for an open item. | `sdlc-roadmap place <slug> --words "<quote>"` | The command checks at least 20 characters and four words against your typed turns. It uses the newest match from the past 24 hours in this session. Use `--session <id>` for an older session. |
+| `unplace` | Remove an item from your list and keep it open. | `sdlc-roadmap unplace <slug>` | In `acts`, this also clears the band and its source. A later act can put the item back. The command refuses removal in `operator` mode. |
 | `set` | Assigns `theme`, `priority`, or `depends_on` to a bundle. | `sdlc-roadmap set <NNNN\|slug> theme <value>` (or `priority`, or `depends_on`) | With `store-rule: theme, priority, depends_on`, each field uses its roadmap row value. A worktree bundle creates that value when absent. A trunk bundle with no row value uses its manifest. The command names the store that it wrote. Without the key, `set` keeps its manifest route. When the key names `depends_on`, every row target takes effect, including bundle slugs. A present `depends_on: ''` means no prerequisites and always writes to the row. A row write lands one trunk commit; a manifest write stays uncommitted. |
 | `adopt` | Keeps prerequisites in the roadmap row when `store-rule` names `depends_on`. Runs automatically at bundle creation. | (automatic) | All three fields stay in the row under the full header key. Otherwise `adopt` fills an empty manifest dependency from the matching item. A `set depends_on=<value>` line reports that fallback copy. |
 | `review-stamp` | Stamps today's date onto the document's review header, so a stale roadmap is flagged. | `sdlc-roadmap review-stamp` (`--date <YYYY-MM-DD>` to backdate or override) | The old and new dates, then a line reminding you the write is an uncommitted change to a tracked file. |
@@ -145,7 +147,14 @@ To record a rule's decision instead, use `sdlc-roadmap set <target> priority <ba
 The rule must be live, and its `then` must equal the band.
 For an item, use `item set <slug> priority_by <rule>` after its priority matches the rule.
 
-The header key `rank-by` selects `themes` (the default), `rules`, or `operator`.
+The header key `rank-by` selects `themes` (the default), `rules`, `acts`, or `operator`.
+
+With `rank-by: acts`, only a place record puts a row on your list. Holds take precedence.
+The band order is P0, P1, no band, P2, P3. Within each band, the newest act comes first.
+Now shows the first 10 ready rows. Next shows the next 20 ready rows.
+More holds all other admitted rows, including work that must wait.
+The same sections apply to admitted rows in operator mode.
+
 With `rank-by: operator`, only your priorities admit work. The roadmap groups open work as Admitted, Inbox, or Parked. Use `sdlc-roadmap mode set` to preview a change into or out of this mode.
 
 Set `inbox_advisor` on the trunk to name an advisor file for a normal `/sdlc:groom-roadmap` pass in operator mode.
@@ -279,7 +288,7 @@ Two more targets record the rules and the rank mode:
 | Target | Operations and fields |
 | --- | --- |
 | `rule:r<N>` | `add`, `remove`, `replace`, `move`, or `set`. An `add` or `replace` supplies `when`, `then`, and `source` in `fields`. A `set` supplies `facts`, `judgment`, or both in `fields` and needs an answer basis. A `replace` names the new identifier in `replacement`. A `move` supplies a positive integer `position`; an `add` can also supply it. |
-| `header:rank-by` | `set` with `fields: {"value": "rules"}` or `fields: {"value": "themes"}` outside operator mode. A proposal cannot set `operator`. |
+| `header:rank-by` | `set` with a value of `rules`, `themes`, or `acts` outside operator mode. A proposal cannot set `operator`. |
 
 The tool assigns each added rule the next identifier.
 A proposal must name that identifier.
