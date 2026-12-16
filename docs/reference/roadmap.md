@@ -47,9 +47,8 @@ Every example below uses the bare form for readability; substitute whichever you
 
 | Verb | What it does | Typical invocation | What the output means |
 | --- | --- | --- | --- |
-| `arrive run` | Ranks eligible new work through the rules and a bounded model call. | `sdlc-roadmap arrive run` | The pass result; an absent setting turns on in a repository with a north star and grooming rules. |
-| `arrive status` | Reads the arrival state, spend, alarms, placements, and refusal reasons. | `sdlc-roadmap arrive status` | Placement IDs identify changes that the operator can revert. |
-| `arrive revert` | Restores one placement's previous value and basis. | `sdlc-roadmap arrive revert <id>` | The restore commit, or a refusal when a later decision changed the field. |
+| `arrive run` | Reads requests and writes summaries for new work. | `sdlc-roadmap arrive run` | The pass runs by default in repositories with a roadmap. |
+| `arrive status` | Reads the arrival state, spend, alarms, and past placements. | `sdlc-roadmap arrive status` | The current status and history. |
 | `next` | Prints the first few nodes in ranked order. | `sdlc-roadmap next` (add `-n <count>`; default 5) | Each line names the node, band, priority, status, slug, and blocker when one exists. Reports with area holds do not rank. |
 | `list` | Prints every node in ranked order. | `sdlc-roadmap list` (`--ready` to drop a blocked, cycled, or waiting node; `-n <count>` to cap the list) | Same line shape as `next`, for the whole backlog rather than the first few. |
 | `why` | Explains one node's position. | `sdlc-roadmap why <NNNN\|slug>` | Shows its own and effective priority, inherited urgency, critical-path depth, and blocker or cycle. For a held report, it explains the area hold and names the work item when one exists. |
@@ -76,7 +75,7 @@ Select **Fix it now** in the dashboard, or run `sdlc-bug set <slug> tactical_fix
 `sdlc-bug fix` also refuses a report with an unread operator note.
 The next grooming pass reads the note and records an answer before it marks the note as read.
 
-## The north star and the grooming rules
+## The north star
 
 The north star in `docs/north-star.md` states this repository's direction, tenets, and work that it does not do.
 `docs/north-star-changelog.md` records changes and retired anchors in a `Retired` table column.
@@ -96,58 +95,12 @@ sdlc-roadmap north-star stamp
 It refuses an absent document and does not create one.
 The north star's `review-every` period defaults to 90 days.
 
-### Read and change a rule
+### Record a priority
 
-The optional `## Grooming rules` section in `docs/roadmap.md` holds a fenced YAML list.
-Each rule records a condition, a result, and the decision that supports it:
+The default mode is `acts`. To set a band, include your request with `--words "<your words>"`.
+Use `sdlc-roadmap set <target> priority <band>` for a bundle or `sdlc-roadmap item set <slug> priority <band>` for an item.
+Both commands record `priority_by: operator`.
 
-```yaml
-- id: r1
-  when: work removes a repeated defect
-  then: P1
-  source: operator
-  said: 2026-10-03
-```
-
-`when` is text for the agent to judge. A rule can split `when` into two optional keys: `facts`, one plain line that a tool decides from the record of a node, and `judgment`, the part that no fact decides. A rule with neither key counts as all judgment. `then` is `P0`, `P1`, `P2`, `P3`, `hold`, or `not-done`.
-`source` names `operator` or comma-joined north star anchors.
-A `not-done` result requires only `N<N>` source anchors.
-A rule is live when it has no `removed` key and its source anchors still exist.
-Without a north star, only a rule with `source: operator` can be live.
-Earlier rows take precedence over later rows.
-
-```bash
-sdlc-roadmap rule add --when "work removes a repeated defect" --then P1 --source operator
-sdlc-roadmap rule move r1 --to 1
-sdlc-roadmap rule replace r1 --when "work removes a repeated defect" --then P0 --source operator
-sdlc-roadmap rule remove r2
-sdlc-roadmap rule split r1 [--facts <line>] [--judgment <line>]
-```
-
-Each command commits on the trunk from any checkout.
-`add` allocates a new identifier and defaults to the last position; `--at <N>` selects another position.
-`move --to <N>` counts rows without a `removed` key, starting at 1.
-`remove` adds a removal date and keeps the row.
-`replace` marks the old row as removed and inserts a new identifier beside it.
-`when` and `then` never change under the same identifier; `facts` and `judgment` may change.
-`add` and `replace` accept `--said <YYYY-MM-DD>`, `--note "<text>"`, `--facts <line>`, and `--judgment <line>`.
-`split` sets or clears the `facts` and `judgment` of a live rule in place; an empty value clears a key.
-
-A rule placed above other rules clears their decisions in the same commit.
-The command clears `priority_by` on matching items and trunk bundle manifests, but keeps their priority values.
-The next pass must decide their basis again. Your own decisions stay in place.
-The grooming pass uses these rules to decide priorities.
-
-### Record a priority and select the order
-
-`sdlc-roadmap set <target> priority <band>` now records `priority_by: operator`: the value is yours.
-`sdlc-roadmap check` refuses a grooming proposal that changes such a priority.
-`item set <slug> priority <band>` records the same basis for an item.
-To record a rule's decision instead, use `sdlc-roadmap set <target> priority <band> --by <rule>`.
-The rule must be live, and its `then` must equal the band.
-For an item, use `item set <slug> priority_by <rule>` after its priority matches the rule.
-
-The header key `rank-by` selects `themes` (the default), `rules`, `acts`, or `operator`.
 
 With `rank-by: acts`, only a place record puts a row on your list. Holds take precedence.
 The band order is P0, P1, no band, P2, P3. Within each band, the newest act comes first.
@@ -155,40 +108,18 @@ Now shows the first 10 ready rows. Next shows the next 20 ready rows.
 More holds all other admitted rows, including work that must wait.
 The same sections apply to admitted rows in operator mode.
 
-With `rank-by: operator`, only your priorities admit work. The roadmap groups open work as Admitted, Inbox, or Parked. Use `sdlc-roadmap mode set` to preview a change into or out of this mode.
+With `rank-by: operator`, only your priorities admit work. The roadmap groups open work as Admitted, Inbox, or Parked.
 
-Set `inbox_advisor` on the trunk to name an advisor file for a normal `/sdlc:groom-roadmap` pass in operator mode.
-`sdlc-roadmap inbox` lists the work. The pass uses `advice prepare` to gather inputs and `advice record` to save suggestions outside the ranking.
+`sdlc-roadmap inbox` lists the work. The repository's own pass uses `advice record` to save suggestions outside the ranking.
 Use `advice show` to read the current set, `advice accept --set <set>` to apply your choices, or `advice dismiss` to drop the set.
-
-Rules mode ignores theme horizons and states; held and dropped nodes keep their separate bands.
-At the same effective band and priority, your decisions precede rule decisions, then undecided nodes.
-Rule decisions follow rule order. A removed rule or a missing source makes its decision undecided.
-A block that does not parse uses theme order. `list`, `next`, and `why` print this fallback line:
-
-```text
-sdlc-roadmap: rank-by: rules is not in effect: the grooming rules block does not parse; ranking by themes (see sdlc-roadmap lint)
-```
-
-Run `sdlc-roadmap lint` to see invalid rules, missing anchors, retired-anchor reuse, or an invalid `rank-by` value.
 
 ## Grooming the backlog
 
-Run `/sdlc:north-star` first when the repository has no grooming rules.
-The interview asks about five rounds of questions, with one page for each round.
-It saves the north star and the rules in one commit after your confirmation.
-The save report gives the undo command, `git revert <sha>`.
-
-Run `/sdlc:groom-roadmap` to apply those rules to the open backlog.
-It sets each priority from a rule.
-It asks one round of four questions at most about items that no rule decides.
+Run `/sdlc:groom-roadmap` to review problem areas, check closures, and clean up the open backlog.
 It lands one commit with no accept page.
 Its short report shows the result and the undo command, `git revert <sha>`.
 
-`sdlc-roadmap set <NNNN|slug> priority <band>` records the value as your decision.
-No later pass changes that priority without your answer.
-Use `--unattended` on either skill when no operator can answer.
-The interview does not start; the grooming pass writes only decided changes and reports what waits.
+Use `--unattended` when no operator can answer. The pass reports which decisions still need an answer.
 
 **What the pass does not do.** It never creates a bundle, never starts work on
 one, and never pushes. A landed groom is a trunk commit like any other —
@@ -218,10 +149,7 @@ The file carries four required header keys and a list of changes:
 - `scope` — the worksheet scope this proposal was composed from.
 - `changes` — the list of edits, non-empty.
 
-Two more keys are optional: `review_stamp` (default `false`) and `guidance`
-(default `"none"`, or `"stub"`); a fifth, `questions`, is the reasoning agent's
-own list of what it could not decide — nothing else reads it, and the apply
-prints it back to you verbatim.
+The optional `review_stamp` defaults to `false`. The pass reports open questions from `questions`.
 
 Each entry in `changes` names a target, an operation, and why:
 
@@ -241,8 +169,7 @@ A `set` on a `theme:` or `item:` target can clear an optional field. Give
 the field the JSON value `null`, for example `"fields": {"depends_on": null}`,
 and the apply removes the field from the row. `slug` and `title` never clear.
 A field of a `bundle:` or `bug:` target never clears. A clear of `priority`
-also clears `priority_by`. Under `rank-by: rules`, a clear of `priority`
-needs an answer.
+also clears `priority_by`.
 
 `check` refuses a proposal that makes a bug report wait on a node when that
 node depends on the report, directly or through other nodes. The report and
@@ -263,8 +190,7 @@ The `describe` scope selects rows with no valid plain description, with at most 
 
 #### Proposals with a basis
 
-A proposal enters basis mode through `answers`, `north_star`, `rechecked`,
-a change with `basis`, or a `rule:` or `header:` target.
+A proposal enters basis mode through `answers`, `north_star`, `rechecked`, `documents`, `briefs`, or a change with `basis`.
 Every change in that mode needs a `basis`.
 The `changes` list can be empty when the proposal carries other operations.
 Keep the worksheet's `blobs` entries for `docs/roadmap.md` and `docs/north-star.md`.
@@ -272,8 +198,7 @@ The check requires both entries, including `absent` for a missing north star.
 
 | Basis | Permitted changes |
 | --- | --- |
-| `rule:<id>` | Set `priority` to the named rule's band. Set `theme` when `rank-by` is `themes`. A `not-done` rule permits a bug closure or an item's `state: dropped`; the reason names a source anchor. |
-| `answer:<n>` | Make a change that the recorded operator answer permits. This basis is required for rules, the rank header, and the north star. |
+| `answer:<n>` | Make a change that the recorded operator answer permits. A north star change requires this basis. |
 | `housekeeping` | Remove shipped, redundant, or orphan item rows. Set only `recommended_lifecycle` on an item. |
 | `brief` | Set only `theme` on an open bug report from an area with a brief in this proposal. The destination must name an existing theme. |
 | `describe` | Set only `delivers` on an `item:` or `bug:` target that has no valid description. |
@@ -281,33 +206,21 @@ The check requires both entries, including `absent` for a missing north star.
 The tool derives `priority_by` from a priority change's basis.
 Do not put `priority_by` in the field map of a basis-mode change.
 An operator priority decision needs an `answer:` basis for another priority or close change.
-Basis mode refuses `guidance: "stub"`.
 
-Two more targets record the rules and the rank mode:
-
-| Target | Operations and fields |
-| --- | --- |
-| `rule:r<N>` | `add`, `remove`, `replace`, `move`, or `set`. An `add` or `replace` supplies `when`, `then`, and `source` in `fields`. A `set` supplies `facts`, `judgment`, or both in `fields` and needs an answer basis. A `replace` names the new identifier in `replacement`. A `move` supplies a positive integer `position`; an `add` can also supply it. |
-| `header:rank-by` | `set` with a value of `rules`, `themes`, or `acts` outside operator mode. A proposal cannot set `operator`. |
-
-The tool assigns each added rule the next identifier.
-A proposal must name that identifier.
-The answer's date supplies the rule's `said` date.
-
-The top-level keys record operator answers and guidance changes:
+The top-level keys record operator answers and document changes.
 
 | Key | Value |
 | --- | --- |
 | `answers` | A list, which can be empty. Each entry has a positive integer `n`, `question`, `choice`, and a `date` in `YYYY-MM-DD` format. Optional `text` holds the free-form answer. Answer numbers must be unique. |
 | `north_star` | An object with `file`, `summary`, and `basis: "answer:<n>"`. Optional `import` defaults to `false`. Optional `keep_anchors` defaults to `false`; when `true`, `check` refuses a draft that drops an anchor of the trunk's north star or changes its `reviewed:` date. The file path is relative to the proposal's directory. |
 | `documents` | A list of objects with `path`, `file`, and `basis: "answer:<n>"`. Each writes a strategy record, a file at `docs/strategy/<date>.md`, in the same commit. A record is create-only: `check` refuses a `path` that already exists on the trunk. The `file` path is relative to the proposal's directory. A proposal with `documents` can carry an empty `changes` list. |
-| `rechecked` | A list of `bundle:<id>`, `bug:<slug>`, or `item:<slug>` targets. These decisions remain valid when the proposal overtakes their rules. |
+| `rechecked` | A list of `bundle:<id>`, `bug:<slug>`, or `item:<slug>` targets. |
 
 The north star write lands the checked document and one change log row.
 The row records the summary, retired anchors, and the answer that the basis names.
 With `import: true`, the same commit adds `@docs/north-star.md` to `CLAUDE.md` when needed.
-Rules and node changes land in that commit too.
-The apply compares both guidance blobs again under the trunk lock.
+Node changes land in that commit too.
+The apply compares the roadmap and north star blobs again under the trunk lock.
 A changed blob causes exit 4 and no write.
 
 A valid basis-mode proposal needs no acceptance answer or receipt.
@@ -320,10 +233,7 @@ sdlc-roadmap: check: gate: none
 A legacy proposal uses the grammar above and keeps its acceptance gate.
 Its successful check prints `sdlc-roadmap: check: gate: accept`.
 
-### Two things worth knowing before your first pass
-
-**Run the interview first.** `/sdlc:north-star` writes the north star and the rules that the pass uses.
-With no rules, the pass makes housekeeping changes only; it changes no priority.
+### Worksheet size
 
 **The worksheet has a size cap.** `worksheet` refuses a selection whose
 markdown sheet is above 400,000 bytes. The refusal names two `--limit` values:
@@ -340,7 +250,7 @@ It reads the completed and open work against your north star, asks you to confir
 Each accepted idea lands as a roadmap item in the `idea` state with a next step, and no work starts until you run that step.
 It needs a north star, so run `/sdlc:north-star` first when the repository has none.
 
-One commit holds the sweep result: a record at `docs/strategy/<date>.md`, the accepted items, and any north star, rule, or theme change that you confirmed.
+One commit holds the sweep result: a record at `docs/strategy/<date>.md`, the accepted items, and any north star or theme change that you confirmed.
 The record carries the assessment, each pitch with your decision, and your answers.
 The dashboard's Docs tab shows it under `strategy/`.
 Undo a landed sweep with `git revert <sha>` on the trunk checkout.
