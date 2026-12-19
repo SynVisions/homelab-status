@@ -108,8 +108,8 @@ The push follows `push_policy`.
 An eligible bundle (frontmatter `autonomous_eligible: true`, see § Status →
 `autonomous_eligible` for the criteria) can be driven end-to-end by `/exec-bundle <NNNN>`
 instead of running `/exec-task` per task. The orchestrator spawns per-task executors,
-routes deviations through `triage-deviation` without nesting, runs the mandatory
-`advisor()` call inline, fast-forward merges to the trunk, and tears down the worktree.
+routes deviations through `triage-deviation` without nesting,
+runs the mandatory closeout review, fast-forward merges to the trunk, and tears down the worktree.
 Invoke `/sdlc:exec-bundle <NNNN>` from inside Claude Code, or schedule a run from a
 shell with `claude-schedule "<time>" --worktree <NNNN> -- --model opus --effort high
 "/sdlc:exec-bundle <NNNN>"`. The `--worktree <NNNN>` flag tells `claude-schedule` to call
