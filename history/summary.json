@@ -4,16 +4,16 @@
     "url": "https://plex.syntheticvisions.net/identity",
     "icon": "https://icons.duckduckgo.com/ip3/plex.syntheticvisions.net.ico",
     "slug": "plex",
-    "status": "down",
+    "status": "up",
     "uptime": "99.86%",
-    "uptimeDay": "99.98%",
-    "uptimeWeek": "99.36%",
-    "uptimeMonth": "99.85%",
+    "uptimeDay": "99.28%",
+    "uptimeWeek": "99.26%",
+    "uptimeMonth": "99.83%",
     "uptimeYear": "99.86%",
     "time": 291,
-    "timeDay": 281,
-    "timeWeek": 241,
-    "timeMonth": 292,
+    "timeDay": 220,
+    "timeWeek": 233,
+    "timeMonth": 288,
     "timeYear": 291,
     "dailyMinutesDown": {
       "2026-05-16": 40,
@@ -22,7 +22,7 @@
       "2026-06-22": 254,
       "2026-12-17": 39,
       "2026-12-16": 25,
-      "2026-12-19": 0
+      "2026-12-19": 10
     }
   },
   {
@@ -32,9 +32,9 @@
     "slug": "overseerr",
     "status": "down",
     "uptime": "99.86%",
-    "uptimeDay": "99.99%",
-    "uptimeWeek": "99.35%",
-    "uptimeMonth": "99.85%",
+    "uptimeDay": "99.28%",
+    "uptimeWeek": "99.24%",
+    "uptimeMonth": "99.83%",
     "uptimeYear": "99.86%",
     "time": 260,
     "timeDay": 177,
@@ -48,7 +48,7 @@
       "2026-06-22": 254,
       "2026-12-17": 41,
       "2026-12-16": 25,
-      "2026-12-19": 0
+      "2026-12-19": 10
     }
   }
 ]
