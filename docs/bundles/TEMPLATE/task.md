@@ -68,7 +68,7 @@ Steps are checkboxes. Each step is one concrete action with a verification. Upda
 
 ---
 
-> **Closeout task shape.** The last task in every plan implements the bundle's closeout — the gates that flip `implementation_status: active → completed`. The body splits into two regions separated by a level-2 boundary heading (`## Orchestrator finalization`); under `/exec-bundle`, the executor runs every Step above the heading and emits `result: ready-for-advisor`, and the orchestrator runs the Steps below. Under `/exec-task`, the heading is informational and the executor reads the body fully and runs every Step in order.
+> **Closeout task shape.** The last task in every plan implements the bundle's closeout — the gates that flip `implementation_status: active → completed`. The body splits into two regions separated by a level-2 boundary heading (`## Orchestrator finalization`); under `/exec-bundle`, the executor runs every Step above the heading and emits `result: ready-for-advisor`, and the orchestrator runs the Steps below. Under `/exec-task`, the heading is informational and the executor reads the body fully and runs every Step in order. Step T5 and every Step after it run in the main checkout after the merge lands. `bundle-task after-merge` prints those Steps, and the `bundle-complete` run brief must record the outcome of each one.
 >
 > ## Steps
 >
@@ -104,11 +104,4 @@ Steps are checkboxes. Each step is one concrete action with a verification. Upda
 >       | `PRESERVED rc=<n>` | Call `EnterWorktree` with the retained worktree path and fix the cause. Exit again before the next trunk verb. |
 >
 >       Follow the shared reference for a second line `AWAIT <command>`.
-> - [ ] **Step T6 — Post-teardown verification.** From the primary checkout (post-`ExitWorktree`), confirm `sdlc-teardown` actually cleaned up state:
->
->       ```bash
->       test ! -e "<worktrees_dir>/<NNNN>-<slug>"      # dir absent
->       git show-ref --verify --quiet "refs/heads/bundle/<NNNN>-<slug>" && echo PRESENT || echo absent
->       ```
->
->       The first command exits 0; the second prints `absent`. If either fails, the teardown left straggler state — see `/sdlc:cleanup-worktrees` for recovery.
+> - [ ] **Step T6+ — (optional) Work that needs the merged trunk.** Examples: install a job that runs from the main checkout, or apply a change from `main`. Put this work here, not above the boundary, so that it runs against the merged code. Drop this step when no such work is needed.
