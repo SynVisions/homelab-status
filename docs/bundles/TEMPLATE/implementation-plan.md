@@ -85,10 +85,10 @@ runbook, or a log line.
 | --- | --- | --- | --- |
 | <one sentence naming the surface> | cli \| question \| ui | new \| modified | `mockups/<surface>.md` |
 
-The `Mockup` cell is a backticked path relative to this bundle directory, or — for a `ui`
-surface — a markdown link whose text is that backticked path and whose target is the
-published page. Each mockup file holds the exact words and the exact screen the operator
-will see, so that Accept binds them instead of binding prose.
+In the `Mockup` cell, put the bundle-relative path in backticks.
+For an inline screen preview, use `mockups/<surface>/`.
+If the screen has a stable private URL, you can link the path to it.
+Acceptance binds the exact mockup files.
 
 When this plan touches no such surface, delete the table and write only this line:
 
