@@ -84,7 +84,7 @@ call is not a surface; neither is a config file, a runbook, or a log line.
 | <one sentence naming the surface> | cli \| question \| ui | new \| modified | `mockups/<surface>.md` |
 
 In the `Mockup` cell, put the bundle-relative path in backticks.
-For an inline screen preview, use `mockups/<surface>/`.
+For a screen, use `mockups/<surface>/`.
 If the screen has a stable private URL, you can link the path to it.
 Acceptance binds the exact mockup files.
 
