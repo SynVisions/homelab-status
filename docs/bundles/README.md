@@ -505,7 +505,7 @@ When the bundle closes (`implementation_status: completed`, `archived`, or `aban
 - Bundles must not commit plaintext secrets in any bundle file.
 - This project doesn't have an encrypted-secrets pattern wired into bundles. If a bundle needs runtime secrets, surface them via the project's existing secret store (env vars, secret manager, etc.) rather than committing encrypted blobs to the bundle.
 - Inventory tables in worklogs record variable **names** and source paths only — never values.
-- A bundle moving to `implementation_status: completed` requires the project's secret-redaction tool to report clean over the bundle's contents, in both working-tree and full-history (`--git`) scopes. The pre-commit hook handles the staged-file case on every commit; the closeout requires the unscoped working-tree and full-history runs to verify nothing slipped past.
+- A bundle moving to `implementation_status: completed` requires the project's secret-redaction tool to report clean over the bundle's files, uncommitted files included, and over the bundle's own commits. The pre-commit hook handles the staged-file case on every commit; the closeout runs verify nothing slipped past. A scan that could not run is not a clean scan.
 - A bundle-scoped script that the broader project sources via an env-file or runtime config cannot move to `completed` until either (a) the project-side reference is removed and the symlink under the persistent tree is `git rm`'d, or (b) the script graduates into its permanent location.
 
 ## Bundle manifest (`bundle.yml`)
