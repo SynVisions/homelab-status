@@ -456,7 +456,7 @@ Token kinds and their Gate-A surface rules (as registered in `bin/surfaces.tsv`)
 
 **Absent by default.** The field is entirely optional; a bundle with no `touches:` declaration runs without any surface claim and is never blocked by Gate A. This preserves backwards compatibility for all existing bundles (FR5).
 
-**Gate A** (the `/exec-bundle` admission gate) acts only on `exclusive`-rule surfaces (`host:` and `resource:`). When two concurrent bundles both declare an exclusive surface token, the second to reach Gate 3 is refused until the first merges. `advisory`-kind tokens (`role:`, `playbook:`, `file:`) are reported in the plan-time overlap warning but never drive exclusion — git merge handles those collisions.
+**Gate A** (the `/exec-bundle` admission gate) acts only on `exclusive`-rule surfaces (`host:` and `resource:`). When two concurrent bundles both declare an exclusive surface token, the second to reach Gate 3 waits in its session until the first merges. It asks you when no live session runs the first, or after 4 hours. `advisory`-kind tokens (`role:`, `playbook:`, `file:`) are reported in the plan-time overlap warning but never drive exclusion — git merge handles those collisions.
 
 **Fail-open at runtime.** Any unparseable `touches:` value, missing helper, or `sdlc-surface` error degrades to "this bundle declares nothing / runs unguarded" with a warning — never a hard block (NFR5).
 
