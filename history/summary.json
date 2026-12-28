@@ -11,9 +11,9 @@
     "uptimeMonth": "99.85%",
     "uptimeYear": "99.87%",
     "time": 289,
-    "timeDay": 105,
-    "timeWeek": 165,
-    "timeMonth": 276,
+    "timeDay": 65,
+    "timeWeek": 142,
+    "timeMonth": 274,
     "timeYear": 289,
     "dailyMinutesDown": {
       "2026-05-16": 40,
@@ -31,13 +31,13 @@
     "slug": "overseerr",
     "status": "up",
     "uptime": "99.86%",
-    "uptimeDay": "99.68%",
-    "uptimeWeek": "99.95%",
-    "uptimeMonth": "99.84%",
+    "uptimeDay": "100.00%",
+    "uptimeWeek": "100.00%",
+    "uptimeMonth": "99.85%",
     "uptimeYear": "99.86%",
     "time": 258,
-    "timeDay": 194,
-    "timeWeek": 221,
+    "timeDay": 208,
+    "timeWeek": 212,
     "timeMonth": 236,
     "timeYear": 258,
     "dailyMinutesDown": {
@@ -46,8 +46,7 @@
       "2026-06-20": 39,
       "2026-06-22": 254,
       "2026-12-17": 41,
-      "2026-12-16": 25,
-      "2026-12-27": 5
+      "2026-12-16": 25
     }
   }
 ]
