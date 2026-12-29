@@ -29,15 +29,15 @@
     "url": "https://overseer.syntheticvisions.net/api/v1/status",
     "icon": "https://icons.duckduckgo.com/ip3/overseer.syntheticvisions.net.ico",
     "slug": "overseerr",
-    "status": "down",
-    "uptime": "99.87%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "100.00%",
-    "uptimeMonth": "99.85%",
-    "uptimeYear": "99.87%",
+    "status": "up",
+    "uptime": "99.86%",
+    "uptimeDay": "99.85%",
+    "uptimeWeek": "99.98%",
+    "uptimeMonth": "99.84%",
+    "uptimeYear": "99.86%",
     "time": 258,
-    "timeDay": 192,
-    "timeWeek": 210,
+    "timeDay": 234,
+    "timeWeek": 215,
     "timeMonth": 237,
     "timeYear": 258,
     "dailyMinutesDown": {
@@ -46,7 +46,8 @@
       "2026-06-20": 39,
       "2026-06-22": 254,
       "2026-12-17": 41,
-      "2026-12-16": 25
+      "2026-12-16": 25,
+      "2026-12-29": 2
     }
   }
 ]
