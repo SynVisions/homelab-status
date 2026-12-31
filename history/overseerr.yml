@@ -1,7 +1,7 @@
 url: https://overseer.syntheticvisions.net/api/v1/status
-status: up
-code: 200
-responseTime: 333
-lastUpdated: 2026-12-31T03:23:34.421Z
+status: down
+code: 530
+responseTime: 37
+lastUpdated: 2026-12-31T13:00:37.011Z
 startTime: 2026-05-11T18:58:27.437Z
 generator: Upptime <https://github.com/upptime/upptime>
